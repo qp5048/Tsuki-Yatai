@@ -27,30 +27,69 @@ export function createCrumple({ seed = 7, cells = 150, width = 1, height = 1.4, 
     seeds.push(best);
   }
 
+  // ---- folds: a smooth field over the sheet, so neighbouring facets bend
+  // together into ridges and valleys instead of bristling one by one ----
+  const waves = Array.from({ length: 6 }, () => {
+    const ang = rand() * Math.PI, f = 5 + rand() * 11;
+    return { kx: Math.cos(ang) * f, ky: Math.sin(ang) * f, ph: rand() * Math.PI * 2, amp: 0.5 + rand() * 0.5 };
+  });
+  const ampSum = waves.reduce((a, w) => a + w.amp, 0);
+  // smooth noise in -1..1 for anything that must vary without tearing the sheet
+  const field = (count, fmin, fmax) => {
+    const ws = Array.from({ length: count }, () => {
+      const ang = rand() * Math.PI * 2, f = fmin + rand() * (fmax - fmin);
+      return [Math.cos(ang) * f, Math.sin(ang) * f, rand() * Math.PI * 2];
+    });
+    return (x, y) => ws.reduce((a, [kx, ky, ph]) => a + Math.sin(kx * x + ky * y + ph), 0) / Math.sqrt(count * 0.5) / 2;
+  };
+  const lumpField = field(6, 6, 16), heightField = field(5, 8, 20), lateField = field(3, 2, 5);
+  // the fine crumple: ridges a couple of facets apart, still continuous
+  const fineWaves = Array.from({ length: 7 }, () => {
+    const ang = rand() * Math.PI, f = 26 + rand() * 22;
+    return { kx: Math.cos(ang) * f, ky: Math.sin(ang) * f, ph: rand() * Math.PI * 2 };
+  });
+  const fine = (x, y) => {
+    let v = 0, gx = 0, gy = 0;
+    for (const w of fineWaves) {
+      const arg = w.kx * x + w.ky * y + w.ph;
+      v += Math.sin(arg); gx += w.kx * Math.cos(arg); gy += w.ky * Math.cos(arg);
+    }
+    return { v: v / Math.sqrt(fineWaves.length * 0.5) / 2, gx, gy };
+  };
+  const fold = (x, y) => {
+    let v = 0, gx = 0, gy = 0;
+    for (const w of waves) {
+      const arg = w.kx * x + w.ky * y + w.ph;
+      v += w.amp * Math.sin(arg);
+      gx += w.amp * w.kx * Math.cos(arg);
+      gy += w.amp * w.ky * Math.cos(arg);
+    }
+    return { v: v / ampSum, gx, gy };
+  };
+
   // ---- crumpled pose of every facet ----
-  const R = 0.22 * Math.max(width, height);
-  const order = seeds.map((s, i) => i).sort((a, b) => Math.hypot(...seeds[a]) - Math.hypot(...seeds[b]));
-  const poses = new Array(cells);
-  order.forEach((i, rank) => {
-    const [cx, cy] = seeds[i];
-    // the middle of the sheet faces the viewer, its edges gather behind the ball
-    const theta = Math.acos(1 - (2 * (rank + 0.5)) / cells);
-    const phi = Math.atan2(cy, cx) + (rand() - 0.5) * 0.4;
-    const n = [Math.sin(theta) * Math.cos(phi), Math.sin(theta) * Math.sin(phi), Math.cos(theta)];
-    // flat frame (out from the middle, around, up) -> the ball's frame at that point
-    const er = [Math.cos(phi), Math.sin(phi), 0], et = [-Math.sin(phi), Math.cos(phi), 0];
-    const eth = [Math.cos(theta) * Math.cos(phi), Math.cos(theta) * Math.sin(phi), -Math.sin(theta)];
-    const base = quatFromFrames([er, et, [0, 0, 1]], [eth, et, n]);
-    // and a random crumple tilt about a line in the ball's surface
-    const a = rand() * Math.PI * 2;
-    const axis = norm(add(scale(eth, Math.cos(a)), scale(et, Math.sin(a))));
-    const tilt = quatAxisAngle(axis, (0.25 + 0.75 * rand()) * 1.22);
-    poses[i] = {
+  // Squeezed in a fist, the sheet is pulled in towards its middle and piled
+  // up: every facet slides inwards onto a lumpy mound and leans along the
+  // folds. Nothing flips over, so it opens without facets swinging upright.
+  const R = 0.12 * Math.max(width, height); // a fist-sized wad: the sheet folds over itself many times
+  const corner = Math.hypot(hw, hh);
+  const poses = seeds.map(([cx, cy]) => {
+    // neighbours stay neighbours: every offset here is a smooth field, never per-facet noise
+    const r = Math.hypot(cx, cy) / corner, dir = Math.atan2(cy, cx);
+    const rb = R * Math.pow(r, 0.65) * (1 + 0.28 * lumpField(cx, cy)); // a round, lumpy wad from a rectangle
+    const z = R * 0.6 * Math.sqrt(Math.max(0, 1 - (rb / R) ** 2)) * (1 + 0.7 * heightField(cx, cy));
+    // leans down the slope of its folds, the big ones and the fine crumple; packed tight, it leans hard
+    const f = fold(cx, cy), g = fine(cx, cy);
+    const bend = quatMul(
+      quatAxisAngle(norm([-g.gy, g.gx, 0.0001]), g.v * 1.5),
+      quatAxisAngle(norm([-f.gy, f.gx, 0.0001]), f.v * 0.9),
+    );
+    return {
       c: [cx, cy, 0],
-      p: scale(n, R * (0.88 + 0.24 * rand())),
-      q: quatMul(tilt, base),
-      // pulled open by its edges: the rim opens first, the middle last; neighbours stay in step
-      delay: 0.27 * (1 - Math.min(1, Math.hypot(cx / hw, cy / hh) / Math.SQRT2)) + 0.08 * rand(),
+      p: [Math.cos(dir) * rb * 1.1, Math.sin(dir) * rb * 0.95, z],
+      bend,
+      // a little early or late, in patches, so the spreading outline stays ragged
+      delay: 0.08 + 0.08 * lateField(cx, cy),
     };
   });
   const facetShade = Float32Array.from(seeds, () => rand());
@@ -105,19 +144,26 @@ export function createCrumple({ seed = 7, cells = 150, width = 1, height = 1.4, 
   }
 
   // ---- positions for a crumple amount: 0 = flat, 1 = wad ----
-  const SIGMA = 0.012; // half-width of the bending strip along a crease
+  const SIGMA = 0.008; // half-width of the bending strip along a crease
   const weight = Float32Array.from(borderDistance, (d) => 0.5 * Math.exp(-((d / SIGMA) ** 2)));
   const mats = new Float32Array(cells * 12);
   const ease = (t) => t * t * (3 - 2 * t);
 
+  // Opening, as paper does: the wad first spreads out, still crumpled
+  // (facets slide apart but keep their tilt), and only then the facets
+  // lie down flat, so the middle stage is a wrinkled sheet with a ragged edge.
   function positionsAt(amount, out) {
     const open = 1 - Math.min(1, Math.max(0, amount));
     for (let k = 0; k < cells; k++) {
       const pose = poses[k];
-      const a = 1 - ease(Math.min(1, Math.max(0, (open - pose.delay) / 0.65)));
-      const q = quatSlerp([0, 0, 0, 1], pose.q, a);
+      const spread = 1 - ease(Math.min(1, Math.max(0, (open - pose.delay) / 0.62)));
+      const lie = 1 - ease(Math.min(1, Math.max(0, (open - 0.12 - pose.delay) / (0.88 - pose.delay))));
+      const q = quatSlerp([0, 0, 0, 1], pose.bend, lie);
       const m = quatToMat(q);
-      const t = [pose.c[0] + (pose.p[0] - pose.c[0]) * a, pose.c[1] + (pose.p[1] - pose.c[1]) * a, pose.p[2] * a];
+      // while its facets still stand up, the wrinkled sheet covers less than the flat one
+      const shrink = 1 - 0.16 * lie;
+      const a = spread;
+      const t = [pose.c[0] * shrink + (pose.p[0] - pose.c[0] * shrink) * a, pose.c[1] * shrink + (pose.p[1] - pose.c[1] * shrink) * a, pose.p[2] * a];
       mats.set(m, k * 12);
       mats[k * 12 + 9] = t[0]; mats[k * 12 + 10] = t[1]; mats[k * 12 + 11] = t[2];
     }

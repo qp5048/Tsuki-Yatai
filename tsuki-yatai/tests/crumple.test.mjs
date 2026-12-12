@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCrumple } from '../js/crumple.js';
 
-const opts = { seed: 7, cells: 150, width: 1, height: 1.4, segX: 72, segY: 100 };
+const opts = { seed: 7, cells: 400, width: 1, height: 1.4, segX: 96, segY: 134 };
 const c = createCrumple(opts);
 const n = c.flat.length / 3;
 const at = (amount) => c.positionsAt(amount, new Float32Array(c.flat.length));
@@ -27,7 +27,7 @@ test('crumpled, the sheet is a compact wad', () => {
 test('facets do not stretch: the paper only bends at creases', () => {
   // pairs of vertices deep inside the same cell
   const inner = [];
-  for (let i = 0; i < n; i++) if (c.borderDistance[i] >= 0.03) inner.push(i);
+  for (let i = 0; i < n; i++) if (c.borderDistance[i] >= 0.02) inner.push(i);
   let rnd = 1;
   const next = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
   const pairs = [];
@@ -45,16 +45,24 @@ test('facets do not stretch: the paper only bends at creases', () => {
   }
 });
 
-test('the wad only grows as it opens', () => {
+test('the paper never swells past the flat sheet, and the wad is small', () => {
   const diag = (p) => {
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[i * 3 + k]); hi[k] = Math.max(hi[k], p[i * 3 + k]); }
     return Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
   };
-  let prev = Infinity;
-  for (let a = 0; a <= 1.0001; a += 0.1) {
+  const flatDiag = diag(at(0));
+  for (let a = 0; a <= 1.0001; a += 0.05) {
     const d = diag(at(Math.min(1, a)));
-    assert.ok(d <= prev * 1.01, `at ${a.toFixed(1)} the wad grew to ${d} from ${prev}`);
+    // wrinkles stand up a little before the sheet lies flat; nothing more
+    assert.ok(d <= flatDiag * 1.04, `at ${a.toFixed(2)} the paper is ${d}, the flat sheet ${flatDiag}`);
+  }
+  assert.ok(diag(at(1)) <= flatDiag * 0.5, 'the wad should be less than half the sheet');
+  // and it opens steadily in its first half: each step at least as big as the last
+  let prev = 0;
+  for (let a = 1; a >= 0.5; a -= 0.1) {
+    const d = diag(at(a));
+    assert.ok(d >= prev * 0.99, `at ${a.toFixed(1)} the wad shrank to ${d} from ${prev}`);
     prev = d;
   }
 });

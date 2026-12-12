@@ -44,10 +44,10 @@ export function paperTexture(crumple, { width = 1000 } = {}) {
   // creases
   g.lineCap = "round";
   for (const [x0, y0, x1, y1] of crumple.creases) {
-    g.strokeStyle = "rgba(255,253,246,.55)";
+    g.strokeStyle = "rgba(255,253,246,.4)";
     g.lineWidth = 1.6;
     g.beginPath(); g.moveTo(px(x0) + 1, py(y0) + 1); g.lineTo(px(x1) + 1, py(y1) + 1); g.stroke();
-    g.strokeStyle = "rgba(68,56,44,.32)";
+    g.strokeStyle = "rgba(68,56,44,.2)";
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(px(x0), py(y0)); g.lineTo(px(x1), py(y1)); g.stroke();
   }
@@ -76,13 +76,15 @@ const FRAG = /* glsl */ `
   void main() {
     vec3 n = normalize(cross(dFdx(vView), dFdy(vView)));
     vec3 base = gl_FrontFacing ? texture2D(uMap, vUv).rgb : uBack;
-    float lit = 0.42 + 0.75 * max(dot(n, uLight), 0.0) + 0.12 * max(n.z, 0.0);
+    // soft light from above, as in a photo of paper on a table: facing up is
+    // bright, every fold that leans away falls off gently
+    float lit = 0.5 + 0.56 * max(dot(n, uLight), 0.0) - 0.08 * (1.0 - n.z);
     gl_FragColor = vec4(base * mix(1.0, lit, uShade), 1.0);
     #include <colorspace_fragment>
   }`;
 
 export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
-  const crumple = createCrumple({ seed: 11, cells: DEVICE.isMobile ? 110 : 150, segX: DEVICE.isMobile ? 48 : 72, segY: DEVICE.isMobile ? 67 : 100 });
+  const crumple = createCrumple({ seed: 11, cells: DEVICE.isMobile ? 260 : 400, segX: DEVICE.isMobile ? 70 : 96, segY: DEVICE.isMobile ? 98 : 134 });
   const art = paperTexture(crumple);
   sheet.style.setProperty("--crease", `url(${art.toDataURL("image/jpeg", 0.86)})`);
 
@@ -152,15 +154,19 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
 
   // ---- the crumple follows the scroll through the fold ----
   let last = 0;
-  const key = new THREE.Vector3(-0.55, 0.62, 0.56).normalize();
+  const key = new THREE.Vector3(-0.3, 0.4, 0.86).normalize();
+  const STEPS = 14; // stop-motion: the paper moves in frames, not smoothly
   function draw(p) {
     last = p;
-    const amount = 1 - ease(Math.min(1, p / 0.9)); // flat a little before the end
+    const step = Math.round(Math.min(1, p / 0.9) * STEPS);
+    const amount = 1 - step / STEPS; // flat a little before the end
+    // each frame of the animation lies a touch differently on the table
+    const wob = step > 0 && step < STEPS ? Math.sin(step * 12.9898) : 0;
     crumple.positionsAt(amount, positions);
     geometry.attributes.position.needsUpdate = true;
-    holder.position.y = flatY + (wadY - flatY) * Math.min(1, amount * 1.6);
-    holder.scale.setScalar(scale * (1 - 0.4 * amount)); // a fist-sized wad, a full sheet flat
-    holder.rotation.set(amount * 0.5, amount * 2.2, amount * -0.4);
+    holder.position.set(wob * 0.006 * scale, flatY + (wadY - flatY) * Math.min(1, amount * 1.6), 0);
+    holder.scale.setScalar(scale);
+    holder.rotation.set(0, 0, wob * 0.035 * amount);
     material.uniforms.uShade.value = Math.min(1, amount * 3);
     light.copy(key).transformDirection(camera.matrixWorldInverse);
     renderer.render(scene, camera);
@@ -192,7 +198,6 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
   return { progress };
 }
 
-const ease = (t) => t * t * (3 - 2 * t);
 const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 0;
 function mulberry(seed) {
   return () => {
