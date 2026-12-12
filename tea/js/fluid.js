@@ -120,7 +120,7 @@ const COMPOSITE_FS = /* glsl */ `
       float t = texture2D(uThick, vUv).x;
       // tea seen through t units of tea: Beer–Lambert, tinted at least a little
       vec3 trans = pow(max(uColour, vec3(0.002)), vec3(t / uRef));
-      trans = min(trans, mix(vec3(1.0), uColour, 0.35));
+      trans = clamp(trans, uColour * 0.55, mix(vec3(1.0), uColour, 0.35));
       float cover = 1.0 - dot(trans, vec3(0.3333));
 
       vec4 behind = texture2D(uScene, vUv + n.xy * min(t, 0.06) * 0.6);

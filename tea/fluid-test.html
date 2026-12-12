@@ -3,38 +3,39 @@
 <head>
 <meta charset="utf-8">
 <title>Fluid test (scratch)</title>
-<style>body{margin:0;background:#3d2618;color:#f1e5cc;font:14px monospace}#s{width:100vw;height:82vh}.c{padding:10px;display:flex;gap:16px;align-items:center}</style>
+<style>body{margin:0;background:#3d2618;color:#f1e5cc;font:14px monospace}#s{width:100vw;height:80vh}.c{padding:10px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="s"></div>
-<div class="c"><input type="range" id="t" min="0" max="1" step="0.001" value="0.45" style="width:50vw"><input type="color" id="col" value="#c88a3c"><span id="info"></span></div>
+<div class="c">
+  <input type="range" id="t" min="0" max="1" step="0.001" value="0.45" style="width:40vw">
+  <input type="color" id="col" value="#c88a3c">
+  <label>camera <input type="range" id="cam" min="-1.2" max="1.2" step="0.01" value="0"></label>
+  <button id="play">play</button><button id="drain">drain</button><button id="steam">steam</button>
+  <span id="info"></span>
+</div>
 <script type="module">
-import { THREE, createStage, loadModel, addPaperEdge } from './js/stage.js';
+import { THREE, createStage, reduced } from './js/stage.js';
 import { loadPour } from './js/pour-data.js';
-import { createFluid } from './js/fluid.js';
+import { createPour } from './js/pour.js';
 const host = document.getElementById('s');
-const stage = createStage(host, { fov: 24, camera: [0.3, 1.6, 3.2], target: [-0.2, 0.3, 0] });
+const stage = createStage(host, { fov: 24, camera: [0.15, 2.2, 4.6], target: [-0.35, 0.32, 0], fit: [2.0, 1.15] });
 const pour = await loadPour('assets/pour/');
-const group = new THREE.Group();
-stage.scene.add(group);
-const cup = await loadModel('cup', 0.74, (n) => /Line00[78]|Tea/.test(n.name));
-addPaperEdge(cup, 0.012);
-group.add(cup);
-group.updateMatrixWorld(true);
-const fluid = createFluid(stage, { slots: pour.meta.slots, radius: pour.meta.radius });
-const buf = new Float32Array(pour.meta.slots * 3);
+const scene = await createPour(stage, { pour });
+stage.scene.add(scene.group);
 const tIn = document.getElementById('t'), info = document.getElementById('info');
-function show() {
-  const t = Number(tIn.value) * pour.duration;
-  const n = pour.positionsAt(t, buf);
-  fluid.setParticles(buf, n, group.matrixWorld);
-  info.textContent = `${fluid.mode} · t ${t.toFixed(2)} s · ${n} particles · level ${pour.levelAt(t).toFixed(3)}`;
-}
+const show = () => { const t = Number(tIn.value) * scene.duration; scene.setTime(t); info.textContent = `${scene.fluidMode} · t ${t.toFixed(2)} s`; };
 tIn.addEventListener('input', show);
-document.getElementById('col').addEventListener('input', (e) => fluid.setColour(e.target.value));
+document.getElementById('col').addEventListener('input', (e) => scene.setColour(e.target.value));
+document.getElementById('cam').addEventListener('input', (e) => { scene.group.rotation.y = Number(e.target.value); show(); });
+document.getElementById('play').onclick = () => scene.play();
+document.getElementById('drain').onclick = () => scene.drain();
+let on = false;
+document.getElementById('steam').onclick = () => scene.steam(on = !on);
+scene.setColour('#c88a3c');
 show();
-window.__ready = true;
+window.__scene = scene;
 </script>
 </body>
 </html>
