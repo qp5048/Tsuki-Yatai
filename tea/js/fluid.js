@@ -253,7 +253,6 @@ export function createFluid(stage, { slots, radius }) {
     setScale(fh);
   });
 
-  if (new URLSearchParams(location.search).has('debug')) globalThis.__fluid = { renderer, occRT, depthRT, blurB, thickRT, size, depthPass, thickPass, geometry, depthUniforms };
   const quadPass = (r, material, target) => { quad.material = material; r.setRenderTarget(target); r.render(quadScene, quadCam); };
   const clear = new THREE.Color(0, 0, 0);
 
@@ -289,7 +288,6 @@ export function createFluid(stage, { slots, radius }) {
     quadPass(r, composite, null);
   };
   const offDraw = stage.onDraw(draw);
-  if (globalThis.__fluid) globalThis.__fluid.draw = draw;
 
   function set(pos, n, matrixWorld, meshes) {
     count = n;

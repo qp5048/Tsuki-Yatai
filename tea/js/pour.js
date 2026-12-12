@@ -152,7 +152,6 @@ export async function createPour(stage, { pour }) {
     },
     reset() { setTime(0); },
     steam,
-    get fluidMode() { return fluid.mode; },
   };
 }
 

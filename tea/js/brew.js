@@ -5,7 +5,6 @@ import { loadPour } from './pour-data.js';
 import { createPour } from './pour.js';
 
 const $ = (s) => document.querySelector(s);
-const DEBUG = new URLSearchParams(location.search).has('debug'); // read before syncUrl rewrites the address
 const teasEl = $('[data-teas]');
 const tempIn = $('[data-temp]');
 const tempOut = $('[data-temp-out]');
@@ -245,7 +244,6 @@ async function buildTable() {
   stage.scene.add(sc.group);
   sc.setColour(liquorColour(s.tea, 1));
   if (s.phase === 'steeping') sc.steam(true);
-  if (DEBUG) window.__brewScene = sc;
   host.classList.remove('cutout--loading');
   stage.render();
   return sc;
