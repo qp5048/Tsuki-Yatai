@@ -106,12 +106,14 @@ export function createStage(host, { fov = 30, camera = [0, 0.6, 3.2], target = [
   const look = new THREE.Vector3(...target);
   cam.lookAt(look);
 
-  let dirty = true, visible = true, raf = 0;
+  let dirty = true, visible = true, raf = 0, draw = null;
   const tickers = new Set();
+  const resizers = new Set();
 
   function resize() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1;
     renderer.setSize(w, h, false);
+    for (const fn of resizers) fn(w, h, renderer.getPixelRatio());
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
     if (fit) {
@@ -128,7 +130,7 @@ export function createStage(host, { fov = 30, camera = [0, 0.6, 3.2], target = [
   function frame(t) {
     raf = 0;
     for (const fn of tickers) fn(t);
-    if (dirty && visible) { renderer.render(scene, cam); dirty = false; }
+    if (dirty && visible) { if (draw) draw(renderer, scene, cam); else renderer.render(scene, cam); dirty = false; }
     if (tickers.size) kick();
   }
   // animations keep their clock off-screen; only drawing sleeps
@@ -144,6 +146,10 @@ export function createStage(host, { fov = 30, camera = [0, 0.6, 3.2], target = [
     // fn(t) runs every frame while registered; return value ignored
     tick(fn) { tickers.add(fn); kick(); return () => tickers.delete(fn); },
     aim(x, y, z) { look.set(x, y, z); cam.lookAt(look); dirty = true; kick(); },
+    // replaces the plain scene render (multi-pass effects); returns an undo
+    onDraw(fn) { draw = fn; dirty = true; kick(); return () => { if (draw === fn) draw = null; }; },
+    // fn(width, height, pixelRatio) now and on every resize, in CSS pixels
+    onResize(fn) { resizers.add(fn); fn(host.clientWidth || 1, host.clientHeight || 1, renderer.getPixelRatio()); return () => resizers.delete(fn); },
   };
 }
 
