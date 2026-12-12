@@ -32,7 +32,7 @@ if (!webglAvailable()) fallback('This browser cannot draw 3D. Below, the brewing
 else {
   if (!reduced) section.classList.add('is-live');
   update();
-  const stage = createStage(host, { fov: 24, camera: [0.3, 2.2, 3.4], target: [-0.42, 0.5, 0], fit: [1.85, 1.3], label: 'A cloisonné teapot pouring Da Hong Pao into a porcelain cup' });
+  const stage = createStage(host, { fov: 24, camera: [0.3, 2.2, 3.4], target: [-0.4, 0.64, 0], fit: [1.9, 1.6], label: 'A cloisonné teapot pouring Da Hong Pao into a porcelain cup' });
   loadPour()
     .then((pour) => createPour(stage, { pour }))
     .then((sc) => {

@@ -324,8 +324,11 @@ function run(vScale, record) {
         // hitting it: most of the stream merges, some of it jumps back up as drops
         if (y < pool + RP * 0.5 && v[o + 1] < -1) {
           if (!splashed[i] && rand() < 0.22) {
-            const vin = speed, th = rand() * 2 * Math.PI, side = vin * (0.06 + 0.14 * rand());
+            const vin = speed, th = rand() * 2 * Math.PI;
             v[o + 1] = -v[o + 1] * (0.22 + 0.28 * rand());
+            // a drop lands back in the cup: no further sideways than the wall in its flight time
+            const toWall = Math.max(0, radiusAt(PROFILE, pool) - r - 0.015);
+            const side = Math.min(vin * (0.06 + 0.14 * rand()), toWall / ((2 * v[o + 1]) / G));
             v[o] += Math.cos(th) * side; v[o + 2] += Math.sin(th) * side;
             x[o + 1] = pool + RP;
             splashed[i] = 1;
