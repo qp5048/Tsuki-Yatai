@@ -218,8 +218,14 @@ export function createFluid(stage, { slots, radius }) {
   const blurA = floatRT(), blurB = floatRT();
   const thickRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: false });
 
+  // what hides the tea: the objects without their paper edges, so a stream
+  // leaving the spout is not cut off by the spout's own scissor border
+  const occRT = new THREE.WebGLRenderTarget(1, 1, { format: THREE.RedFormat });
+  occRT.depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
+  const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });
+
   const size = new THREE.Vector2(1, 1);
-  const depthUniforms = { uNear: { value: camera.near }, uFar: { value: camera.far }, uSize: { value: size }, uSceneDepth: { value: sceneRT.depthTexture } };
+  const depthUniforms = { uNear: { value: camera.near }, uFar: { value: camera.far }, uSize: { value: size }, uSceneDepth: { value: occRT.depthTexture } };
   const depthPass = points(DEPTH_FS, depthUniforms);
   const thickPass = points(THICK_FS, depthUniforms, { blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true });
 
@@ -239,7 +245,7 @@ export function createFluid(stage, { slots, radius }) {
     const W = Math.round(w * pr), H = Math.round(h * pr);
     sceneRT.setSize(W, H);
     // the liquid passes run at CSS resolution: smooth anyway, and half the work on a 2x screen
-    depthRT.setSize(w, h); blurA.setSize(w, h); blurB.setSize(w, h); thickRT.setSize(w, h);
+    occRT.setSize(w, h); depthRT.setSize(w, h); blurA.setSize(w, h); blurB.setSize(w, h); thickRT.setSize(w, h);
     size.set(w, h);
     texel.set(1 / w, 1 / h);
     setScale(h);
@@ -257,6 +263,13 @@ export function createFluid(stage, { slots, radius }) {
     r.setClearColor(clear, 0);
     // 1. the table without the tea
     r.setRenderTarget(sceneRT); r.clear(); r.render(scene, cam);
+    // 1b. its depth without the paper edges
+    const edges = [];
+    scene.traverse((o) => { if (o.userData.isEdge && o.visible) { edges.push(o); o.visible = false; } });
+    scene.overrideMaterial = depthOnly;
+    r.setRenderTarget(occRT); r.clear(); r.render(scene, cam);
+    scene.overrideMaterial = null;
+    edges.forEach((o) => { o.visible = true; });
     // 2. nearest sphere depth per pixel
     r.setRenderTarget(depthRT); r.clear(); r.render(depthPass.scene, cam);
     // 3. smooth it into a surface
@@ -290,7 +303,7 @@ export function createFluid(stage, { slots, radius }) {
     setColour(hex) { colour.set(hex); stage.render(); },
     dispose() {
       offDraw(); offResize();
-      [sceneRT, depthRT, blurA, blurB, thickRT].forEach((t) => t.dispose());
+      [sceneRT, occRT, depthRT, blurA, blurB, thickRT].forEach((t) => t.dispose());
       geometry.dispose();
       [depthPass.mesh.material, thickPass.mesh.material, blur, composite].forEach((m) => m.dispose());
     },
