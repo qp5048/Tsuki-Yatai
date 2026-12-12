@@ -25,7 +25,7 @@ export async function createPour(stage, { pour }) {
   group.add(tilt, cup);
 
   // ---- tea surface: a disc that follows the inside of the cup ----
-  const ripple = { uImpact: { value: new THREE.Vector3() }, uPhase: { value: 0 } };
+  const ripple = { uImpact: { value: new THREE.Vector3() }, uPhase: { value: 0 }, uCentre: { value: new THREE.Vector3(ax, 1, az) } };
   // tea seen from above is dark: mostly what it reflects, little of its own colour
   const surfMat = new THREE.MeshPhysicalMaterial({ color: '#2a0d03', emissive: '#3a1805', roughness: 0.02, metalness: 0, envMapIntensity: 1.1, specularIntensity: 1 });
   surfMat.onBeforeCompile = (shader) => {
@@ -34,7 +34,12 @@ export async function createPour(stage, { pour }) {
       .replace('#include <common>', '#include <common>\nvarying vec2 vDisc;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDisc = (modelMatrix * vec4(position, 1.0)).xz;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vDisc;\nuniform vec3 uImpact;\nuniform float uPhase;')
+      .replace('#include <common>', '#include <common>\nvarying vec2 vDisc;\nuniform vec3 uImpact, uCentre;\nuniform float uPhase;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        // deeper in the middle, lighter where the tea thins against the wall
+        float rim = smoothstep(0.55, 1.0, length(vDisc - uCentre.xz) / uCentre.y);
+        diffuseColor.rgb *= mix(0.7, 1.5, rim);`)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= mix(0.6, 1.6, rim);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {
           // rings running out from where the stream hits
@@ -101,6 +106,7 @@ export async function createPour(stage, { pour }) {
     surf.visible = y > c.floorY + 0.003;
     surf.position.set(ax, y, az);
     surf.scale.setScalar(Math.max(0.001, radiusAt(c.profile, y) - 0.004));
+    ripple.uCentre.value.y = surf.scale.x;
     const [ix, iz, is] = pour.impactAt(t);
     ripple.uImpact.value.set(ix, iz, is);
     ripple.uPhase.value = t * 26;
@@ -119,8 +125,8 @@ export async function createPour(stage, { pour }) {
     // a cupful looks deeper than the stream: the same tea, darker
     const col = new THREE.Color(hex);
     // little diffuse colour, plus the glow of the white porcelain seen through the tea
-    surfMat.color.setRGB(col.r ** 2 * 0.35, col.g ** 2 * 0.35, col.b ** 2 * 0.35);
-    surfMat.emissive.setRGB(col.r ** 1.5 * 0.22, col.g ** 1.5 * 0.22, col.b ** 1.5 * 0.22);
+    surfMat.color.setRGB(col.r ** 2 * 0.12, col.g ** 2 * 0.12, col.b ** 2 * 0.12);
+    surfMat.emissive.setRGB(col.r ** 1.6 * 0.1, col.g ** 1.6 * 0.1, col.b ** 1.6 * 0.1);
     stage.render();
   }
 
