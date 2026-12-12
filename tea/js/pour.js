@@ -91,9 +91,9 @@ export async function createPour(stage, { pour }) {
       for (const p of puffs) {
         const u = (sec / 2.6 + p.userData.phase) % 1;
         const [fx, fy, fz] = p.userData.from;
-        p.position.set(fx + p.userData.x + Math.sin(u * 6 + p.userData.phase * 9) * 0.03, fy + 0.04 + u * 0.34, fz);
-        p.scale.setScalar(0.08 + u * 0.22);
-        p.material.opacity = 0.32 * Math.sin(Math.PI * u) * Math.min(1, sec);
+        p.position.set(fx + p.userData.x * 0.5 + Math.sin(u * 6 + p.userData.phase * 9) * 0.02, fy + 0.02 + u * 0.26, fz);
+        p.scale.set(0.035 + u * 0.07, 0.06 + u * 0.12, 1);
+        p.material.opacity = 0.16 * Math.sin(Math.PI * u) * Math.min(1, sec);
       }
       stage.render();
     });
