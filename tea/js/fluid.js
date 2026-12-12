@@ -255,7 +255,7 @@ export function createFluid(stage, { slots, radius }) {
   const quadPass = (r, material, target) => { quad.material = material; r.setRenderTarget(target); r.render(quadScene, quadCam); };
   const clear = new THREE.Color(0, 0, 0);
 
-  const offDraw = stage.onDraw((r, scene, cam) => {
+  const draw = (r, scene, cam) => {
     if (!count) { r.setRenderTarget(null); r.render(scene, cam); return; }
     updateLight();
     composite.uniforms.uP00.value = cam.projectionMatrix.elements[0];
@@ -285,7 +285,9 @@ export function createFluid(stage, { slots, radius }) {
     // 5. everything together, to the canvas
     r.setClearColor(oldClear, oldAlpha);
     quadPass(r, composite, null);
-  });
+  };
+  const offDraw = stage.onDraw(draw);
+  if (globalThis.__fluid) globalThis.__fluid.draw = draw;
 
   function set(pos, n, matrixWorld, meshes) {
     count = n;
