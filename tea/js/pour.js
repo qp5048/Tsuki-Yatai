@@ -27,7 +27,7 @@ export async function createPour(stage, { pour }) {
   // ---- tea surface: a disc that follows the inside of the cup ----
   const ripple = { uImpact: { value: new THREE.Vector3() }, uPhase: { value: 0 } };
   // tea seen from above is dark: mostly what it reflects, little of its own colour
-  const surfMat = new THREE.MeshPhysicalMaterial({ color: '#4a1f08', roughness: 0.03, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.02, envMapIntensity: 0.55, specularIntensity: 1 });
+  const surfMat = new THREE.MeshPhysicalMaterial({ color: '#2a0d03', emissive: '#3a1805', roughness: 0.02, metalness: 0, envMapIntensity: 1.1, specularIntensity: 1 });
   surfMat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, ripple);
     shader.vertexShader = shader.vertexShader
@@ -118,7 +118,9 @@ export async function createPour(stage, { pour }) {
     fluid.setColour(hex);
     // a cupful looks deeper than the stream: the same tea, darker
     const col = new THREE.Color(hex);
-    surfMat.color.setRGB(col.r ** 2.4 * 0.7, col.g ** 2.4 * 0.7, col.b ** 2.4 * 0.7);
+    // little diffuse colour, plus the glow of the white porcelain seen through the tea
+    surfMat.color.setRGB(col.r ** 2 * 0.35, col.g ** 2 * 0.35, col.b ** 2 * 0.35);
+    surfMat.emissive.setRGB(col.r ** 1.5 * 0.22, col.g ** 1.5 * 0.22, col.b ** 1.5 * 0.22);
     stage.render();
   }
 
