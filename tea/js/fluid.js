@@ -251,7 +251,7 @@ export function createFluid(stage, { slots, radius }) {
     setScale(h);
   });
 
-  if (new URLSearchParams(location.search).has('debug')) globalThis.__fluid = { renderer, occRT, depthRT, blurB, thickRT, size };
+  if (new URLSearchParams(location.search).has('debug')) globalThis.__fluid = { renderer, occRT, depthRT, blurB, thickRT, size, depthPass, thickPass, geometry, depthUniforms };
   const quadPass = (r, material, target) => { quad.material = material; r.setRenderTarget(target); r.render(quadScene, quadCam); };
   const clear = new THREE.Color(0, 0, 0);
 
