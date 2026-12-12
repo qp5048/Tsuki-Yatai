@@ -240,7 +240,7 @@ if (webglAvailable()) {
 }
 
 async function buildTable() {
-  const stage = createStage(host, { fov: 24, camera: [0.2, 3.2, 3.9], target: [-0.45, 0.5, 0], fit: [2.0, 1.35], label: 'A cloisonné teapot pouring into a porcelain cup on the brewing table' });
+  const stage = createStage(host, { fov: 24, camera: [0.2, 3.2, 3.9], target: [-0.4, 0.64, 0], fit: [2.0, 1.55], label: 'A cloisonné teapot pouring into a porcelain cup on the brewing table' });
   const sc = await createPour(stage, { pour: await loadPour() });
   stage.scene.add(sc.group);
   sc.setColour(liquorColour(s.tea, 1));
