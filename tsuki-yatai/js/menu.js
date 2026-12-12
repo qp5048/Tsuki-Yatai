@@ -75,8 +75,9 @@ export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDia
       </article>`;
   }
 
+  const matches = (d) => [...filters].every((f) => d.tags.includes(f));
   function visibleDishes() {
-    return MENU[current].items.filter((d) => [...filters].every((f) => d.tags.includes(f)));
+    return MENU[current].items.filter(matches);
   }
 
   function render() {
@@ -84,8 +85,19 @@ export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDia
     panel.setAttribute("aria-labelledby", `tab-${MENU[current].id}`);
     panel.innerHTML = list.length
       ? list.map(cardHtml).join("")
-      : `<div class="dishes__empty"><p>Nothing in ${MENU[current].title.toLowerCase()} matches these filters.</p>
-           <button type="button" class="btn btn--small btn--ghost" data-clear-filters>Clear filters</button></div>`;
+      : emptyHtml();
+  }
+
+  // nothing here: say where the matching dishes are instead
+  function emptyHtml() {
+    const wanted = [...filters].map((f) => TAG_LABELS[f].toLowerCase()).join(" and ");
+    const elsewhere = MENU.map((cat, i) => ({ cat, i, n: cat.items.filter(matches).length })).filter((c) => c.n && c.i !== current);
+    const links = elsewhere.map((c) => `<button type="button" class="btn btn--small" data-goto="${c.i}">${c.cat.title} (${c.n})</button>`).join("");
+    return `<div class="dishes__empty">
+        <p>No ${wanted} dishes in ${MENU[current].title.toLowerCase()}.${elsewhere.length ? " You will find them here:" : ""}</p>
+        ${elsewhere.length ? `<div class="dishes__elsewhere">${links}</div>` : ""}
+        <button type="button" class="btn btn--small btn--ghost" data-clear-filters>Clear filters</button>
+      </div>`;
   }
 
   // first render + reveal on scroll
@@ -141,20 +153,13 @@ export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDia
     }
     const quick = e.target.closest("[data-quick]");
     if (quick) openQuick(quick.dataset.quick);
+    const go = e.target.closest("[data-goto]");
+    if (go) { selectCategory(Number(go.dataset.goto)); tabs[current].focus({ preventScroll: true }); return; }
     if (e.target.closest("[data-clear-filters]")) {
       filters.clear();
       filterBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
       swap();
     }
-  });
-
-  // lantern glow that follows the cursor (CSS vars --mx / --my)
-  panel.addEventListener("pointermove", (e) => {
-    const card = e.target.closest(".dish");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
 
   function addDish(id, qty) {

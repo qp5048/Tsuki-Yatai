@@ -4,9 +4,12 @@
 // Photos are served from Unsplash (free to use, see unsplash.com/license).
 // =========================================================
 
-// Build an Unsplash image URL at a given width
+// Build an image URL at a given width: Unsplash ids, or a full Wikimedia
+// Commons thumbnail URL (served in its standard 500 and 960 px steps)
 export const photo = (id, width = 800) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=70`;
+  /^https?:/.test(id)
+    ? id.replace(/\/\d+px-/, `/${width <= 500 ? 500 : 960}px-`)
+    : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=70`;
 
 // Prices are in euro. spice: 0–3. tags: "hot" (spicy), "veg" (no meat or fish)
 export const MENU = [
@@ -20,6 +23,22 @@ export const MENU = [
         desc: "Beef bone broth simmered for 14 hours with star anise and charred onion. Rice noodles, rare beef, Thai basil and lime.",
         price: 14.5, spice: 0, tags: [], allergens: ["soy"],
         img: "photo-1766050586763-723571af4dde",
+      },
+      {
+        id: "kombu-miso",
+        name: "Kombu Miso Ramen",
+        desc: "Vegan broth of kombu, shiitake and white miso. Wheat noodles, fried tofu, sweet corn, wakame, chili threads and spring onion.",
+        price: 14.2, spice: 1, tags: ["veg"], allergens: ["gluten", "soy"],
+        // photo: Daderot, Wikimedia Commons, CC0
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Miso_ramen_with_fried_tofu%2C_corn%2C_wakame_seaweed%2C_chili_strings%2C_and_scallions_-_Massachusetts.jpg/960px-Miso_ramen_with_fried_tofu%2C_corn%2C_wakame_seaweed%2C_chili_strings%2C_and_scallions_-_Massachusetts.jpg",
+      },
+      {
+        id: "pho-chay",
+        name: "Pho Chay",
+        desc: "Hanoi-style vegetable broth with charred ginger and star anise. Rice noodles, pan-fried tofu, peppers, bean sprouts, crispy shallots, herbs and lime.",
+        price: 13.5, spice: 0, tags: ["veg"], allergens: ["soy"],
+        // photo: Andy Li, Wikimedia Commons, CC0
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Tofu_noodle_soup_%28Ph%E1%BB%9F_chay%29_-_Pho_Hanoi_Authentic_2024-12-01.jpg/960px-Tofu_noodle_soup_%28Ph%E1%BB%9F_chay%29_-_Pho_Hanoi_Authentic_2024-12-01.jpg",
       },
       {
         id: "tonkotsu",

@@ -140,8 +140,9 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     ppu = h / (2 * dist * tan); // pixels per unit at the paper's distance
     scale = sheetW / ppu; // so 1 unit of sheet = the sheet's width
-    // flat: the sheet's top edge on the top of the stage; crumpled: the wad in the middle
-    flatY = h / 2 / ppu - (crumple.height / 2) * scale;
+    // flat: the sheet's top edge just under the fixed header, where the printed
+    // menu's top will be; crumpled: the wad in the middle
+    flatY = (h / 2 - headerH()) / ppu - (crumple.height / 2) * scale;
     wadY = 0.04 * scale;
     camera.position.set(0, 0, dist);
     camera.lookAt(0, 0, 0);
@@ -169,9 +170,10 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
     canvas.style.opacity = shown ? "0" : "1";
   }
 
+  // done once the printed menu's top has reached the bottom of the fixed header
   function progress() {
     const r = fold.getBoundingClientRect();
-    const run = r.height - innerHeight;
+    const run = r.height - innerHeight - headerH();
     return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 1;
   }
   let queued = false;
@@ -181,6 +183,9 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
     requestAnimationFrame(() => { queued = false; const p = progress(); if (p !== last) draw(p); });
   };
   addEventListener("scroll", onScroll, { passive: true });
+  // a tap on the wad opens it too: the page glides to the menu and the paper unfolds on the way
+  const opener = fold.querySelector("[data-open-menu]");
+  canvas.addEventListener("click", () => opener?.click());
   new ResizeObserver(resize).observe(stage);
   resize();
   draw(progress());
@@ -188,6 +193,7 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
 }
 
 const ease = (t) => t * t * (3 - 2 * t);
+const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 0;
 function mulberry(seed) {
   return () => {
     seed |= 0; seed = (seed + 0x6d2b79f5) | 0;

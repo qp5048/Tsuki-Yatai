@@ -109,10 +109,11 @@
     <!-- ============ 2. MENU ============ -->
     <section class="menu" id="menu" aria-labelledby="menu-title">
       <!-- the menu arrives crumpled: scrolling through the fold smooths it out -->
-      <div class="menu__fold" data-fold aria-hidden="true">
+      <div class="menu__fold" data-fold>
         <div class="menu__stage" data-fold-stage>
-          <canvas class="menu__canvas" data-fold-canvas></canvas>
-          <p class="menu__catch">The cook crumpled the menu again.<br>Keep scrolling to flatten it.</p>
+          <canvas class="menu__canvas" data-fold-canvas aria-hidden="true"></canvas>
+          <p class="menu__catch" aria-hidden="true">The cook crumpled the menu again.<br>Scroll or tap to flatten it.</p>
+          <a class="btn menu__open" href="#menu-sheet" data-scroll-to="#menu-sheet" data-open-menu>Open the menu</a>
         </div>
       </div>
 
@@ -228,7 +229,7 @@
 
       <div class="footer__bottom">
         <span class="brand__seal brand__seal--small" aria-hidden="true">月</span>
-        <p class="disclaimer">A fictional restaurant. All details are made up. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. 3D bowl: <a href="https://sketchfab.com/3d-models/a-bowl-of-noodle-soup-a4475b81ba7b4d589faeba319b58b30e" target="_blank" rel="noopener">A bowl of noodle soup</a> by cathole_1, CC BY 4.0.</p>
+        <p class="disclaimer">A fictional restaurant. All details are made up. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and Wikimedia Commons (Daderot, Andy Li; CC0). 3D bowl: <a href="https://sketchfab.com/3d-models/a-bowl-of-noodle-soup-a4475b81ba7b4d589faeba319b58b30e" target="_blank" rel="noopener">A bowl of noodle soup</a> by cathole_1, CC BY 4.0.</p>
         <p class="copyright">Designed &amp; built by <button type="button" class="link-btn" data-open-project>Zakharii</button>, 2026</p>
       </div>
     </div>
