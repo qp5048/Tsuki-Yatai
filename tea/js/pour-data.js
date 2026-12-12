@@ -2,12 +2,16 @@
 // plus the teapot's pose and the tea level, sampled at any time in seconds.
 const DEAD = -32768;
 
-export async function loadPour(base = 'assets/pour/') {
-  const [meta, bin] = await Promise.all([
-    fetch(`${base}pour.json`).then((r) => { if (!r.ok) throw new Error(`pour.json ${r.status}`); return r.json(); }),
-    fetch(`${base}pour.bin`).then((r) => { if (!r.ok) throw new Error(`pour.bin ${r.status}`); return r.arrayBuffer(); }),
-  ]);
-  return decodePour(bin, meta);
+// one download per page: the brewing page's intro and table both ask for it
+const loads = new Map();
+export function loadPour(base = 'assets/pour/') {
+  if (!loads.has(base)) {
+    loads.set(base, Promise.all([
+      fetch(`${base}pour.json`).then((r) => { if (!r.ok) throw new Error(`pour.json ${r.status}`); return r.json(); }),
+      fetch(`${base}pour.bin`).then((r) => { if (!r.ok) throw new Error(`pour.bin ${r.status}`); return r.arrayBuffer(); }),
+    ]).then(([meta, bin]) => decodePour(bin, meta)));
+  }
+  return loads.get(base);
 }
 
 export function decodePour(buffer, meta) {
