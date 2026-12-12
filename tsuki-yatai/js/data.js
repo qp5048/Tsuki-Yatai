@@ -1,5 +1,5 @@
 // =========================================================
-// Site content: menu, bowl builder options, gallery.
+// Site content: menu, gallery, opening hours.
 // Edit this file to change dishes, prices and photos.
 // Photos are served from Unsplash (free to use, see unsplash.com/license).
 // =========================================================
@@ -213,33 +213,6 @@ export const MENU = [
 // Flat lookup: dish id -> dish
 export const DISHES = Object.fromEntries(MENU.flatMap((c) => c.items.map((d) => [d.id, d])));
 
-// ---------- Build-your-bowl options ----------
-// color: broth tint used by the live 3D preview
-export const BUILDER = {
-  broths: [
-    { id: "pho", name: "Beef pho", note: "14-hour bone broth, star anise", price: 9.5, color: "#c27a34" },
-    { id: "tonkotsu", name: "Tonkotsu", note: "Creamy pork bone", price: 10.5, color: "#ead6ad" },
-    { id: "miso", name: "Red miso", note: "Chili, garlic, sesame", price: 10, color: "#bf4a1f", spicy: true },
-    { id: "shiitake", name: "Shiitake & kombu", note: "Vegan, deep umami", price: 9, color: "#7a4f2a", veg: true },
-  ],
-  noodles: [
-    { id: "rice", name: "Rice", note: "Thin, silky", price: 0 },
-    { id: "ramen", name: "Ramen", note: "Wavy wheat", price: 0.5 },
-    { id: "udon", name: "Udon", note: "Thick, chewy", price: 1 },
-  ],
-  toppings: [
-    { id: "egg", name: "Soy egg", price: 1.8 },
-    { id: "chashu", name: "Chashu pork", price: 3.2, meat: true },
-    { id: "beef", name: "Rare beef", price: 3.5, meat: true },
-    { id: "tofu", name: "Silken tofu", price: 2.2 },
-    { id: "corn", name: "Charred corn", price: 1.2 },
-    { id: "nori", name: "Nori", price: 0.9 },
-    { id: "naruto", name: "Narutomaki", price: 1.5, meat: true },
-    { id: "chili", name: "Fresh chili", price: 0.6, spicy: true },
-    { id: "greens", name: "Herbs & spring onion", price: 0 },
-  ],
-  defaults: { broth: "tonkotsu", noodles: "ramen", toppings: ["egg", "chashu", "nori", "naruto", "greens"] },
-};
 
 // ---------- Gallery (night market photos) ----------
 export const GALLERY = [

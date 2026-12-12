@@ -3,7 +3,7 @@
 //   1. Smooth scrolling (Lenis) + GSAP ScrollTrigger
 //   2. Preloader and the hero 3D scene
 //   3. Hero scroll animation (pin + scrub)
-//   4. Menu, bowl builder, order basket (separate modules)
+//   4. Menu and order basket (separate modules)
 //   5. Gallery, story parallax, open-now status
 //   6. Table booking and dialogs
 // =========================================================
@@ -125,26 +125,9 @@ async function boot() {
   setupGallery();
   setupAbout();
   playIntro();
-  lazyBuilder(cartUI);
   if (hasGSAP) ScrollTrigger.refresh();
 }
 
-// The bowl builder (a second 3D scene) loads only when you get close to it
-function lazyBuilder(cartUI) {
-  const section = document.getElementById("builder");
-  const io = new IntersectionObserver(async ([entry]) => {
-    if (!entry.isIntersecting) return;
-    io.disconnect();
-    try {
-      const { setupBuilder } = await import("./builder.js");
-      setupBuilder({ openCart: cartUI.open, reduceMotion });
-      if (hasGSAP) ScrollTrigger.refresh(); // the builder's options changed the page height
-    } catch (err) {
-      console.warn("Bowl builder could not load.", err);
-    }
-  }, { rootMargin: "800px 0px" });
-  io.observe(section);
-}
 
 // ---------------------------------------------------------
 // 3. HERO: intro + scroll animation

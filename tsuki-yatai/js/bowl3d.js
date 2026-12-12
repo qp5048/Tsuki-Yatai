@@ -1,26 +1,22 @@
 // =========================================================
 // Hero 3D scene: the bowl that spins while you scroll.
 //
-//   1. If assets/noodle-bowl.glb exists, that model is used.
-//   2. Otherwise the procedural bowl from bowl-model.js is shown,
-//      with chopsticks lifting a strand of noodles.
-//   3. Without WebGL: an image (or a frame sequence, if enabled).
+//   1. The model at BOWL_CONFIG.modelPath ("A bowl of noodle soup"
+//      by cathole_1, CC BY 4.0, compressed with gltf-transform).
+//   2. Without WebGL, or if the model fails: an image (or a frame sequence).
 //
 // main.js animates `bowlState` with GSAP; this file reads it every frame.
 // =========================================================
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
-import { createStage, createBowl, createSteam, createContactShadow, DEVICE } from "./bowl-model.js";
+import { createStage, createSteam, createContactShadow, DEVICE } from "./stage3d.js";
 
 // ---------- SETTINGS ----------
 export const BOWL_CONFIG = {
-  // Your own model: put it at assets/noodle-bowl.glb and set
-  // modelPath: "assets/noodle-bowl.glb". null = procedural bowl
-  // (kept null by default so the live site makes no failing request).
-  modelPath: null,
+  modelPath: "assets/noodle-bowl.glb",
   modelSize: 2.6,        // the model is scaled to this diameter
   modelRotationY: 0,     // radians, if the model faces the wrong way
   modelOffsetY: 0,
@@ -29,8 +25,6 @@ export const BOWL_CONFIG = {
   // Optional HDRI environment (.hdr). null = built-in studio environment.
   hdriPath: null,
 
-  // What the procedural hero bowl contains
-  recipe: { broth: "pho", noodles: "rice", toppings: ["egg", "beef", "chashu", "greens", "chili"] },
 
   // No-WebGL fallback: rotation frames assets/frames/bowl_000.webp … bowl_119.webp
   frames: {
@@ -78,16 +72,17 @@ export async function createBowlScene({ canvas, fallbackEl, onProgress = () => {
   root.add(pivot, createContactShadow());
   scene.add(root);
 
-  let bowl = null;
   let steamBaseY = 0.85;
   try {
     const model = await loadModel(BOWL_CONFIG.modelPath, onProgress);
     steamBaseY = fitModel(model) * BOWL_CONFIG.steamStart;
     holder.add(model);
-  } catch {
-    if (BOWL_CONFIG.modelPath) console.info(`Could not load ${BOWL_CONFIG.modelPath}, showing the procedural bowl.`);
-    bowl = createBowl(BOWL_CONFIG.recipe, { lift: true });
-    holder.add(bowl.group);
+  } catch (err) {
+    console.warn(`Could not load ${BOWL_CONFIG.modelPath}, using the image fallback.`, err);
+    renderer.dispose();
+    canvas.hidden = true;
+    onProgress(1);
+    return createFallback(fallbackEl);
   }
   onProgress(1);
 
@@ -136,7 +131,6 @@ export async function createBowlScene({ canvas, fallbackEl, onProgress = () => {
     root.scale.setScalar(bowlState.scale * introState.scale);
     root.position.set(bowlState.x, bowlState.y + introState.lift + Math.sin(t * 1.1) * 0.02, 0);
 
-    bowl?.update(dt, t);
     steam.update(dt, bowlState.opacity);
     canvas.style.opacity = bowlState.opacity;
     if (bowlState.opacity > 0.01) renderer.render(scene, camera);
@@ -157,10 +151,7 @@ export async function createBowlScene({ canvas, fallbackEl, onProgress = () => {
 // ---------- GLB loading ----------
 function loadModel(path, onProgress) {
   if (!path) return Promise.reject(new Error("no model path"));
-  const loader = new GLTFLoader();
-  const draco = new DRACOLoader(); // supports Draco-compressed models
-  draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/");
-  loader.setDRACOLoader(draco);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   return new Promise((resolve, reject) => {
     loader.load(path, (gltf) => resolve(gltf.scene),
       (e) => { if (e.total) onProgress(Math.min(e.loaded / e.total, 0.99)); },

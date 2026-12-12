@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tsuki Yatai — Night Noodle Bar</title>
-  <meta name="description" content="Tsuki Yatai is a fictional Asian night-market noodle bar. A concept website by Zakharii: scroll-driven 3D, a live bowl builder and an ordering flow.">
+  <meta name="description" content="Tsuki Yatai is a fictional Asian night-market noodle bar. A concept website by Zakharii: a scroll-driven 3D bowl, a menu that unfolds from crumpled paper and an ordering flow.">
   <meta name="theme-color" content="#15110E">
   <meta property="og:title" content="Tsuki Yatai — Night Noodle Bar">
-  <meta property="og:description" content="Concept website by Zakharii: scroll-driven 3D bowl, live bowl builder, menu and ordering flow.">
+  <meta property="og:description" content="Concept website by Zakharii: scroll-driven 3D bowl, a menu that unfolds from crumpled paper, ordering flow.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -56,7 +56,6 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="#menu" data-scroll-to="#menu">Menu</a>
-        <a href="#builder" data-scroll-to="#builder">Build a bowl</a>
         <a href="#gallery" data-scroll-to="#gallery">Gallery</a>
         <a href="#about" data-scroll-to="#about">Story</a>
         <a href="#contacts" data-scroll-to="#contacts">Visit</a>
@@ -127,49 +126,6 @@
         <div class="dishes" id="menu-panel" role="tabpanel" tabindex="0"></div>
 
         <p class="menu__note">Allergies? Open a dish to see its allergens, or ask us and we'll find a swap.</p>
-      </div>
-    </section>
-
-    <!-- ============ 3. BUILD YOUR BOWL ============ -->
-    <section class="builder" id="builder" aria-labelledby="builder-title">
-      <div class="container builder__grid">
-        <div class="builder__stage">
-          <canvas id="builder-canvas" aria-label="3D preview of your bowl. Drag to turn it."></canvas>
-          <img class="builder__fallback" id="builder-fallback" src="assets/noodle-bowl.svg" alt="" hidden>
-          <p class="builder__drag" aria-hidden="true">Drag to turn the bowl</p>
-          <ul class="builder__badges" id="builder-badges" aria-live="polite"></ul>
-        </div>
-
-        <div class="builder__panel">
-          <h2 class="section-title" id="builder-title">Build your bowl</h2>
-          <p class="builder__lead">Pick a broth, choose your noodles and pile on toppings. The bowl on the left changes as you go.</p>
-
-          <form id="builder-form" class="builder__form">
-            <fieldset class="step">
-              <legend><span class="step__num">1</span>Broth</legend>
-              <div class="choice-grid choice-grid--broth" id="builder-broths"></div>
-            </fieldset>
-            <fieldset class="step">
-              <legend><span class="step__num">2</span>Noodles</legend>
-              <div class="segmented" id="builder-noodles"></div>
-            </fieldset>
-            <fieldset class="step">
-              <legend><span class="step__num">3</span>Toppings</legend>
-              <div class="chips" id="builder-toppings"></div>
-            </fieldset>
-
-            <div class="builder__summary">
-              <div>
-                <p class="builder__total-label">Your bowl</p>
-                <p class="builder__total" id="builder-total" aria-live="polite">€0.00</p>
-              </div>
-              <div class="builder__actions">
-                <button type="button" class="btn btn--ghost" id="builder-random">Surprise me</button>
-                <button type="submit" class="btn">Add to order</button>
-              </div>
-            </div>
-          </form>
-        </div>
       </div>
     </section>
 
@@ -261,7 +217,7 @@
 
       <div class="footer__bottom">
         <span class="brand__seal brand__seal--small" aria-hidden="true">月</span>
-        <p class="disclaimer">A fictional restaurant. All details are made up. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
+        <p class="disclaimer">A fictional restaurant. All details are made up. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. 3D bowl: <a href="https://sketchfab.com/3d-models/a-bowl-of-noodle-soup-a4475b81ba7b4d589faeba319b58b30e" target="_blank" rel="noopener">A bowl of noodle soup</a> by cathole_1, CC BY 4.0.</p>
         <p class="copyright">Designed &amp; built by <button type="button" class="link-btn" data-open-project>Zakharii</button>, 2026</p>
       </div>
     </div>
@@ -379,8 +335,7 @@
 
     <h3>What's inside</h3>
     <ul class="project__list">
-      <li><strong>Scroll-driven 3D hero.</strong> A procedural noodle bowl in Three.js, pinned with GSAP ScrollTrigger, spinning and zooming with the scroll. Smooth wheel scrolling by Lenis, native touch on phones.</li>
-      <li><strong>Live bowl builder.</strong> The same 3D generator rebuilds the bowl as you change the broth, noodles and toppings, with a running price.</li>
+      <li><strong>Scroll-driven 3D hero.</strong> A 3D noodle bowl (model by cathole_1, CC BY 4.0) in Three.js, pinned with GSAP ScrollTrigger, spinning and zooming with the scroll. Smooth wheel scrolling by Lenis, native touch on phones.</li>
       <li><strong>Ordering flow.</strong> Add dishes, change quantities, pick a pickup time and follow a demo order. The basket is saved in the browser.</li>
       <li><strong>Menu with filters and quick view.</strong> Category tabs with keyboard support, vegetarian and spicy filters, allergen info.</li>
       <li><strong>Table booking</strong> with validation and time slots, and a live "open now" status in Swedish time.</li>
