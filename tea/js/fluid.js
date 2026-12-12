@@ -244,11 +244,13 @@ export function createFluid(stage, { slots, radius }) {
   const offResize = stage.onResize((w, h, pr) => {
     const W = Math.round(w * pr), H = Math.round(h * pr);
     sceneRT.setSize(W, H);
-    // the liquid passes run at CSS resolution: smooth anyway, and half the work on a 2x screen
-    occRT.setSize(w, h); depthRT.setSize(w, h); blurA.setSize(w, h); blurB.setSize(w, h); thickRT.setSize(w, h);
-    size.set(w, h);
-    texel.set(1 / w, 1 / h);
-    setScale(h);
+    // the liquid passes run below CSS resolution: the surface is smoothed anyway,
+    // and on an integrated GPU this is what keeps the pour near 60 fps
+    const fw = Math.max(1, Math.round(w * 0.6)), fh = Math.max(1, Math.round(h * 0.6));
+    occRT.setSize(fw, fh); depthRT.setSize(fw, fh); blurA.setSize(fw, fh); blurB.setSize(fw, fh); thickRT.setSize(fw, fh);
+    size.set(fw, fh);
+    texel.set(1 / fw, 1 / fh);
+    setScale(fh);
   });
 
   if (new URLSearchParams(location.search).has('debug')) globalThis.__fluid = { renderer, occRT, depthRT, blurB, thickRT, size, depthPass, thickPass, geometry, depthUniforms };
