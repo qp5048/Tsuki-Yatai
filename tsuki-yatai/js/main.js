@@ -11,6 +11,8 @@
 import { GALLERY, HOURS, photo } from "./data.js";
 import { setupCart } from "./cart.js";
 import { setupMenu } from "./menu.js";
+import { setupPaperMenu } from "./paper-menu.js";
+import { printMarkup, sevenSegment, dateStamp } from "./stamp.js";
 
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
@@ -122,6 +124,13 @@ async function boot() {
   const cartUI = setupCart({ lenis });
   setupHeroScroll();
   setupMenu({ gsap: hasGSAP ? gsap : null, ScrollTrigger, reduceMotion, openCart: cartUI.open, openDialog });
+  setupPaperMenu({
+    fold: document.querySelector("[data-fold]"),
+    stage: document.querySelector("[data-fold-stage]"),
+    canvas: document.querySelector("[data-fold-canvas]"),
+    sheet: document.querySelector("[data-sheet]"),
+    reduceMotion,
+  });
   setupGallery();
   setupAbout();
   playIntro();
@@ -140,7 +149,7 @@ function playIntro() {
   gsap.timeline({ defaults: { ease: "power4.out" } })
     .from(".hero__line .char", { yPercent: 110, opacity: 0, duration: 1.2, stagger: 0.045 }, 0)
     .to(introState, { rotY: 0, scale: 1, lift: 0, duration: 2, ease: "power3.out" }, 0)
-    .from([".hero__slogan", ".hero__hint", ".hero__kanji"], { opacity: 0, y: 20, duration: 1, stagger: 0.12 }, 0.5)
+    .from([".hero__slogan", ".hero__actions", ".hero__hint", ".hero__kanji"], { opacity: 0, y: 20, duration: 1, stagger: 0.12 }, 0.5)
     .from(".site-header", { opacity: 0, y: -20, duration: 0.8 }, 0.3);
 }
 
@@ -168,11 +177,10 @@ function setupHeroScroll() {
     .to(".hero__line--1", { yPercent: -120, opacity: 0, duration: 0.34 }, 0)
     .to(".hero__line--2", { yPercent: -90, opacity: 0, duration: 0.4 }, 0.04)
     .to("#hero-hint", { opacity: 0, duration: 0.06 }, 0)
-    .to(["#hero-slogan", ".hero__kanji"], { opacity: 0, duration: 0.18 }, 0.04)
+    .to(["#hero-slogan", "#hero-actions", ".hero__kanji", ".hero__sign"], { opacity: 0, duration: 0.18 }, 0.04)
     // Phase 2: the bowl shrinks and drifts away, revealing the menu
     .to(bowlState, { scale: 0.32, y: 2.8, tilt: 0.1, duration: 0.38, ease: "power2.in" }, 0.62)
-    .to(bowlState, { opacity: 0, duration: 0.14 }, 0.86)
-    .to(".hero__glow", { opacity: 0.25, duration: 0.38 }, 0.62);
+    .to(bowlState, { opacity: 0, duration: 0.14 }, 0.86);
 }
 
 // ---------------------------------------------------------
@@ -180,14 +188,12 @@ function setupHeroScroll() {
 // ---------------------------------------------------------
 function setupGallery() {
   const track = document.getElementById("gallery-track");
-  track.innerHTML = GALLERY.map((g) => `
-    <figure class="shot">
-      <div class="shot__frame">
-        <img src="${photo(g.img, 900)}" srcset="${photo(g.img, 600)} 600w, ${photo(g.img, 900)} 900w"
-          sizes="(max-width: 760px) 78vw, 32vw" alt="${g.caption}" loading="lazy" decoding="async">
-      </div>
-      <figcaption>${g.caption}</figcaption>
-    </figure>`).join("");
+  const tilts = [-2.4, 1.6, -1.1, 2.2, -1.8, 1.2];
+  track.innerHTML = GALLERY.map((g, i) => `
+    <div class="shot">
+      ${printMarkup({ src: photo(g.img, 900), srcset: `${photo(g.img, 600)} 600w, ${photo(g.img, 900)} 900w`, sizes: "(max-width: 760px) 78vw, 32vw", alt: g.caption, id: g.img, tilt: tilts[i % tilts.length] })}
+      <p class="shot__caption">${g.caption}</p>
+    </div>`).join("");
 
   if (!hasGSAP || reduceMotion) return;
 
@@ -219,6 +225,8 @@ function setupGallery() {
 }
 
 function setupAbout() {
+  // the date the camera burnt into the story photo
+  document.querySelectorAll("[data-stamp]").forEach((el) => { el.innerHTML = sevenSegment(dateStamp(el.dataset.stamp)); });
   if (!hasGSAP || reduceMotion) return;
   gsap.fromTo("#about-img", { yPercent: -10 }, {
     yPercent: 0,

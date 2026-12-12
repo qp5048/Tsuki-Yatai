@@ -101,6 +101,8 @@ export async function createBowlScene({ canvas, fallbackEl, onProgress = () => {
     const distForWidth = 2.75 / (2 * tanHalf * aspect * 0.98);
     const distForHeight = 1.9 / (2 * tanHalf * 0.56);
     const dist = Math.max(distForWidth, distForHeight);
+    // wide screens: the name stands on the left, the bowl sits right of centre
+    target.x = aspect > 1.25 ? -0.75 : 0;
     const dir = new THREE.Vector3(0, 0.5, 1).normalize();
     camera.position.copy(dir.multiplyScalar(dist)).add(target);
     camera.lookAt(target);

@@ -8,8 +8,9 @@ Plain HTML, CSS and JavaScript (ES modules). No framework and no build step.
 
 ## Features
 
-- **Scroll-driven 3D hero.** A procedural noodle bowl made in Three.js (glazed ceramic, broth with oil droplets, noodles lifted by chopsticks, steam). The hero is pinned with GSAP ScrollTrigger; the bowl spins, tilts and zooms with the scroll, then shrinks away to reveal the menu.
-- **Build your bowl.** The same 3D generator rebuilds the bowl live as you pick a broth, noodles and toppings. Drag to turn it. Running price, vegan and spicy badges, "Surprise me".
+- **Scroll-driven 3D hero.** A noodle bowl in Three.js (model "A bowl of noodle soup" by cathole_1, CC BY 4.0) under one warm light, with steam. The hero is pinned with GSAP ScrollTrigger; the bowl turns, tilts and zooms with the scroll, then shrinks away.
+- **A menu that unfolds from a crumpled sheet.** The menu arrives as a wad of paper. Scrolling smooths it out: the sheet is cut into ~150 rigid facets (Voronoi cells with straight creases) that turn back into the plane edges-first; at the end the real menu, printed on the same creased paper, takes over.
+- **Flash-camera photos.** Every dish photo is a print from an old point-and-shoot: hard flash, falloff into dark corners, grain and an orange seven-segment date drawn as SVG.
 - **Menu.** Category tabs (keyboard accessible), vegetarian and spicy filters, photo cards, a quick view with allergens and heat level.
 - **Ordering flow.** Basket drawer saved in `localStorage`, quantities, pickup times and a demo order tracker.
 - **Table booking.** Validation and time slots that follow the opening hours.
@@ -27,12 +28,14 @@ HTML · CSS · JavaScript · [Three.js](https://threejs.org) · [GSAP + ScrollTr
 index.html          all sections and dialogs
 css/style.css       styles; colours and fonts are tokens at the top
 js/main.js          boot, smooth scroll, hero/gallery animation, booking, status
-js/bowl-model.js    procedural 3D bowl shared by the hero and the builder
+js/stage3d.js       hero renderer, lights, steam, contact shadow
+js/crumple.js       the crumpled-paper model (pure maths, tested)
+js/paper-menu.js    the menu's crumpled-paper scene and the creased paper texture
+js/stamp.js         camera date stamps and flash prints
 js/bowl3d.js        hero 3D scene (GLB support, fallback without WebGL)
-js/builder.js       build-your-bowl configurator
 js/menu.js          menu tabs, filters, cards, quick view
 js/cart.js          order basket, drawer, demo checkout
-js/data.js          menu, prices, photos, builder options, opening hours
+js/data.js          menu, prices, photos, opening hours
 assets/             icons and fallback illustrations
 ```
 

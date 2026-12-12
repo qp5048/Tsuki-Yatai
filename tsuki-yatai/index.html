@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tsuki Yatai — Night Noodle Bar</title>
   <meta name="description" content="Tsuki Yatai is a fictional Asian night-market noodle bar. A concept website by Zakharii: a scroll-driven 3D bowl, a menu that unfolds from crumpled paper and an ordering flow.">
-  <meta name="theme-color" content="#15110E">
+  <meta name="theme-color" content="#16120F">
   <meta property="og:title" content="Tsuki Yatai — Night Noodle Bar">
   <meta property="og:description" content="Concept website by Zakharii: scroll-driven 3D bowl, a menu that unfolds from crumpled paper, ordering flow.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Fonts: Shippori Mincho B1 for the brand, Prata for headings, Onest for text -->
+  <!-- Fonts: Dela Gothic One for signage, Zen Kaku Gothic New for text, Martian Mono for prices and receipts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Prata&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Martian+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://images.unsplash.com">
 
   <link rel="stylesheet" href="css/style.css">
@@ -55,12 +55,12 @@
         <span class="brand__name">Tsuki Yatai</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="#menu" data-scroll-to="#menu">Menu</a>
+        <a href="#menu-sheet" data-scroll-to="#menu-sheet">Menu</a>
         <a href="#gallery" data-scroll-to="#gallery">Gallery</a>
         <a href="#about" data-scroll-to="#about">Story</a>
         <a href="#contacts" data-scroll-to="#contacts">Visit</a>
       </nav>
-      <p class="status-pill" data-open-status hidden></p>
+      <p class="status-sign" data-open-status hidden></p>
       <button class="cart-btn" type="button" data-open-cart aria-label="Open your order">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.4 9.2A2 2 0 0 1 16.6 20H7.4a2 2 0 0 1-2-1.8z"/><path d="M8.5 9 11 4M15.5 9 13 4"/></svg>
         <span class="cart-btn__label">Order</span>
@@ -74,13 +74,7 @@
 
     <!-- ============ 1. HERO ============ -->
     <section class="hero" id="hero" aria-label="Tsuki Yatai">
-      <div class="hero__glow" aria-hidden="true">
-        <span class="lantern lantern--1"></span>
-        <span class="lantern lantern--2"></span>
-        <span class="lantern lantern--3"></span>
-      </div>
-
-      <!-- The big name sits UNDER the bowl: the bowl overlaps the letters -->
+      <!-- The big name sits under the bowl: the bowl overlaps the letters -->
       <h1 class="hero__title" id="hero-title" aria-label="Tsuki Yatai">
         <span class="hero__line hero__line--1" aria-hidden="true">Tsuki</span>
         <span class="hero__line hero__line--2" aria-hidden="true">Yatai</span>
@@ -95,10 +89,16 @@
       </div>
 
       <p class="hero__kanji" aria-hidden="true">月屋台</p>
+      <p class="hero__sign status-sign" data-open-status hidden></p>
 
       <p class="hero__slogan" id="hero-slogan">
         Broth on the fire since dawn.<br>Doors open until midnight.
       </p>
+
+      <div class="hero__actions" id="hero-actions">
+        <a class="btn" href="#menu" data-scroll-to="#menu">See the menu</a>
+        <button class="btn btn--ghost" type="button" data-open-booking>Book a table</button>
+      </div>
 
       <div class="hero__hint" id="hero-hint">
         <span>Scroll down</span>
@@ -108,7 +108,15 @@
 
     <!-- ============ 2. MENU ============ -->
     <section class="menu" id="menu" aria-labelledby="menu-title">
-      <div class="container">
+      <!-- the menu arrives crumpled: scrolling through the fold smooths it out -->
+      <div class="menu__fold" data-fold aria-hidden="true">
+        <div class="menu__stage" data-fold-stage>
+          <canvas class="menu__canvas" data-fold-canvas></canvas>
+          <p class="menu__catch">The cook crumpled the menu again.<br>Keep scrolling to flatten it.</p>
+        </div>
+      </div>
+
+      <div class="menu__sheet" id="menu-sheet" data-sheet>
         <div class="menu__head">
           <h2 class="section-title" id="menu-title">Menu</h2>
           <p class="menu__lead">Everything is cooked over open flame, night-market style: fast, hot and a little smoky. Portions are big, so come hungry. Tap a dish to see what's in it.</p>
@@ -143,11 +151,14 @@
     <!-- ============ 5. STORY ============ -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <figure class="about__media">
-          <img class="about__img" id="about-img"
-            src="https://images.unsplash.com/photo-1538128844159-f08f41bfb169?auto=format&fit=crop&w=900&q=70"
-            alt="A cook working the wok in a busy kitchen" width="800" height="1000" loading="lazy"
-            onerror="this.onerror=null;this.src='assets/about-stall.svg'">
+        <figure class="about__media print" style="--tilt:-1.6deg" data-alt="A cook working the wok in a busy kitchen">
+          <span class="print__photo">
+            <img class="about__img" id="about-img"
+              src="https://images.unsplash.com/photo-1538128844159-f08f41bfb169?auto=format&fit=crop&w=900&q=70"
+              alt="A cook working the wok in a busy kitchen" width="800" height="1000" loading="lazy"
+              onerror="this.onerror=null;this.src='assets/about-stall.svg'">
+            <span class="print__date" data-stamp="about-hana"></span>
+          </span>
         </figure>
 
         <div class="about__text">
@@ -170,7 +181,7 @@
   <footer class="footer" id="contacts" aria-labelledby="contacts-title">
     <div class="container">
       <div class="footer__cta">
-        <p class="status-pill status-pill--large" data-open-status hidden></p>
+        <p class="status-sign status-sign--large" data-open-status hidden></p>
         <h2 class="section-title" id="contacts-title">Come by tonight</h2>
         <p>On Fridays and Saturdays we're full by 8 pm. Book ahead, or order for pickup.</p>
         <div class="footer__buttons">
@@ -228,7 +239,7 @@
   <aside class="drawer" id="cart" aria-labelledby="cart-title" aria-hidden="true" data-lenis-prevent>
     <div class="drawer__head">
       <h2 id="cart-title">Your order</h2>
-      <button class="icon-btn" type="button" data-close-cart aria-label="Close your order">×</button>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Close your order"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
 
     <!-- 1. Basket -->
@@ -236,8 +247,8 @@
       <ul class="cart-list" id="cart-list"></ul>
       <div class="cart-empty" id="cart-empty">
         <p class="cart-empty__title">Nothing here yet</p>
-        <p>Add dishes from the menu or build your own bowl.</p>
-        <button type="button" class="btn btn--small" data-close-cart data-scroll-to="#menu">Browse the menu</button>
+        <p>Add dishes from the menu and they land on this receipt.</p>
+        <button type="button" class="btn btn--small" data-close-cart data-scroll-to="#menu-sheet">Browse the menu</button>
       </div>
       <div class="drawer__foot" id="cart-foot">
         <label class="field">Pickup time
@@ -264,8 +275,8 @@
 
   <!-- ============ DISH QUICK VIEW ============ -->
   <dialog class="modal quick" id="quick" aria-labelledby="quick-title" data-lenis-prevent>
-    <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Close">×</button>
-    <div class="quick__media"><img id="quick-img" alt=""></div>
+    <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="quick__media"><span class="print" style="--tilt:-1.2deg"><span class="print__photo"><img id="quick-img" alt=""><span class="print__date" id="quick-date"></span></span></span></div>
     <div class="quick__body">
       <h2 id="quick-title"></h2>
       <p class="quick__desc" id="quick-desc"></p>
@@ -275,9 +286,9 @@
       </dl>
       <div class="quick__buy">
         <div class="stepper" role="group" aria-label="Quantity">
-          <button type="button" data-qty="-1" aria-label="One less">−</button>
+          <button type="button" data-qty="-1" aria-label="One less"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10"/></svg></button>
           <output id="quick-qty">1</output>
-          <button type="button" data-qty="1" aria-label="One more">+</button>
+          <button type="button" data-qty="1" aria-label="One more"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10"/></svg></button>
         </div>
         <button type="button" class="btn quick__add" id="quick-add">Add · €0.00</button>
       </div>
@@ -287,7 +298,7 @@
   <!-- ============ BOOKING (demo, nothing is sent) ============ -->
   <dialog class="modal booking" id="booking" aria-labelledby="booking-title" data-lenis-prevent>
     <form class="booking__form" id="booking-form" novalidate>
-      <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Close">×</button>
+      <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
       <h2 id="booking-title">Book a table</h2>
 
       <div class="booking__fields">
@@ -328,14 +339,15 @@
 
   <!-- ============ ABOUT THIS PROJECT (portfolio panel) ============ -->
   <dialog class="modal project" id="project" aria-labelledby="project-title" data-lenis-prevent>
-    <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Close">×</button>
-    <p class="project__kicker">Portfolio project</p>
+    <button class="icon-btn modal__close" type="button" data-close-dialog aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     <h2 id="project-title">Tsuki Yatai, made by Zakharii</h2>
     <p>A concept website for a fictional restaurant, built from scratch with plain HTML, CSS and JavaScript. No framework and no build step: open the source and every line is readable.</p>
 
     <h3>What's inside</h3>
     <ul class="project__list">
       <li><strong>Scroll-driven 3D hero.</strong> A 3D noodle bowl (model by cathole_1, CC BY 4.0) in Three.js, pinned with GSAP ScrollTrigger, spinning and zooming with the scroll. Smooth wheel scrolling by Lenis, native touch on phones.</li>
+      <li><strong>A menu that unfolds from crumpled paper.</strong> The sheet is cut into rigid facets with straight creases; scrolling turns them back into the plane, then the real menu takes over on the same creased paper.</li>
+      <li><strong>Flash-camera photos.</strong> Every dish is a print from an old point-and-shoot, with grain and a seven-segment date drawn in SVG.</li>
       <li><strong>Ordering flow.</strong> Add dishes, change quantities, pick a pickup time and follow a demo order. The basket is saved in the browser.</li>
       <li><strong>Menu with filters and quick view.</strong> Category tabs with keyboard support, vegetarian and spicy filters, allergen info.</li>
       <li><strong>Table booking</strong> with validation and time slots, and a live "open now" status in Swedish time.</li>

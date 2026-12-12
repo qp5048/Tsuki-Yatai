@@ -118,9 +118,9 @@ export function setupCart({ lenis }) {
         <div class="cart-item__row">
           ${item.details ? `<p class="cart-item__details">${escapeHtml(item.details)}</p>` : "<span></span>"}
           <div class="stepper" role="group" aria-label="Quantity of ${escapeHtml(item.name)}">
-            <button type="button" data-step="-1" aria-label="One less">−</button>
+            <button type="button" data-step="-1" aria-label="One less"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10"/></svg></button>
             <output>${item.qty}</output>
-            <button type="button" data-step="1" aria-label="One more">+</button>
+            <button type="button" data-step="1" aria-label="One more"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10"/></svg></button>
           </div>
         </div>
       </li>`).join("");

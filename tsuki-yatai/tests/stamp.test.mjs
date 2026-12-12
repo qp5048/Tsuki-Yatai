@@ -26,3 +26,20 @@ test('no impossible days such as 31 November', () => {
     assert.ok(Number(dd) <= days, `'${yy} ${mm} ${dd}`);
   }
 });
+
+test('date digits are drawn as seven segments, like a camera LCD', async () => {
+  const { sevenSegment } = await import('../js/stamp.js');
+  const count = (svg) => (svg.match(/<path/g) || []).length;
+  assert.equal(count(sevenSegment('8')), 7);
+  assert.equal(count(sevenSegment('1')), 2);
+  assert.equal(count(sevenSegment("'0")), 1 + 6);
+  assert.match(sevenSegment('12'), /^<svg[^>]*viewBox="0 0 \d+ \d+"/);
+});
+
+test('a print carries its photo, its alt text and its date', async () => {
+  const { printMarkup, dateStamp } = await import('../js/stamp.js');
+  const html = printMarkup({ src: 'a.jpg', alt: 'Tonkotsu ramen', id: 'tonkotsu' });
+  assert.match(html, /<img[^>]+src="a\.jpg"[^>]+alt="Tonkotsu ramen"/);
+  assert.match(html, new RegExp(`aria-label="Photo dated ${dateStamp('tonkotsu').replace("'", "")}"|class="print__date"`));
+  assert.match(html, /onerror=/);
+});

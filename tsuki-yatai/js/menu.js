@@ -4,6 +4,7 @@
 
 import { MENU, DISHES, photo, formatPrice } from "./data.js";
 import { cart, toast } from "./cart.js";
+import { printMarkup, tiltFor, sevenSegment, dateStamp } from "./stamp.js";
 
 const TAG_LABELS = { hot: "Spicy", veg: "Vegetarian" };
 const ALLERGEN_LABELS = {
@@ -52,20 +53,23 @@ export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDia
   // ---------- Cards ----------
   function cardHtml(d) {
     const tags = d.tags.map((t) => `<span class="tag tag--${t}">${TAG_LABELS[t]}</span>`).join("");
+    const print = printMarkup({
+      tag: "span", id: d.id, alt: d.name, tilt: tiltFor(d.id),
+      src: photo(d.img, 500), srcset: `${photo(d.img, 320)} 320w, ${photo(d.img, 500)} 500w, ${photo(d.img, 700)} 700w`,
+      sizes: "(max-width: 560px) 36vw, 200px",
+    });
     return `
       <article class="dish reveal" data-id="${d.id}">
-        <button type="button" class="dish__media" data-quick="${d.id}" aria-label="View details: ${d.name}">
-          <img class="is-loading" src="${photo(d.img, 600)}" srcset="${photo(d.img, 400)} 400w, ${photo(d.img, 600)} 600w, ${photo(d.img, 900)} 900w"
-            sizes="(max-width: 560px) 92vw, (max-width: 1024px) 46vw, 380px" alt="${d.name}" loading="lazy" decoding="async"
-            onload="this.classList.remove('is-loading')" onerror="this.remove()">
-        </button>
+        <button type="button" class="dish__media" data-quick="${d.id}" aria-label="View details: ${d.name}">${print}</button>
         <div class="dish__body">
-          <p class="dish__price">${formatPrice(d.price)}</p>
-          <h3 class="dish__name">${d.name}</h3>
+          <div class="dish__line">
+            <h3 class="dish__name">${d.name}</h3>
+            <p class="dish__price">${formatPrice(d.price)}</p>
+          </div>
           <p class="dish__desc">${d.desc}</p>
           <div class="dish__foot">
             <div class="dish__tags">${tags}</div>
-            <button type="button" class="dish__add" data-add="${d.id}" aria-label="Add ${d.name} to your order">+ Add</button>
+            <button type="button" class="dish__add" data-add="${d.id}" aria-label="Add ${d.name} to your order">Add to order</button>
           </div>
         </div>
       </article>`;
@@ -131,8 +135,8 @@ export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDia
     if (add) {
       addDish(add.dataset.add, 1);
       add.classList.add("is-added");
-      add.textContent = "✓ Added";
-      setTimeout(() => { add.classList.remove("is-added"); add.textContent = "+ Add"; }, 1400);
+      add.textContent = "Added";
+      setTimeout(() => { add.classList.remove("is-added"); add.textContent = "Add to order"; }, 1400);
       return;
     }
     const quick = e.target.closest("[data-quick]");
@@ -178,6 +182,7 @@ export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDia
     img.src = photo(quickDish.img, 1000);
     img.alt = quickDish.name;
     document.getElementById("quick-title").textContent = quickDish.name;
+    document.getElementById("quick-date").innerHTML = sevenSegment(dateStamp(quickDish.id));
     document.getElementById("quick-desc").textContent = quickDish.desc;
     const heat = ["Mild", "A little warm", "Spicy", "Very spicy"][quickDish.spice];
     document.getElementById("quick-spice").innerHTML =

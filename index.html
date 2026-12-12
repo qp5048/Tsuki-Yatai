@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=League+Gothic&family=Fraunces:opsz,wght,SOFT@9..144,700..800,100&family=Onest:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@700&family=League+Gothic&family=Fraunces:opsz,wght,SOFT@9..144,700..800,100&family=Onest:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
 
   <style>
     /* Two projects, two worlds: the page is split down the middle.
@@ -121,29 +121,22 @@
     .door:hover .door__cta { transform: translateY(-2px); gap: 16px; }
     .door__cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Door 1: Tsuki Yatai — night market */
-    .door--tsuki {
-      background:
-        radial-gradient(60% 50% at 50% 38%, rgb(221 169 75 / .22), transparent 70%),
-        radial-gradient(80% 50% at 30% 110%, rgb(194 53 43 / .55), transparent 70%),
-        var(--night);
-      color: var(--night-text);
-    }
-    .door--tsuki .door__title { font-family: "Shippori Mincho B1", Georgia, serif; font-weight: 800; }
-    .door--tsuki .door__tags li { background: rgb(241 230 210 / .08); box-shadow: 0 0 0 1px rgb(221 169 75 / .3) inset; }
-    .door--tsuki .door__cta { background: var(--lacquer); color: #fff6ea; box-shadow: 0 10px 30px -8px rgb(194 53 43 / .7); }
+    /* Door 1: Tsuki Yatai — the stall's paper at night */
+    .door--tsuki { background: #16120f; color: #efe7da; }
+    .door--tsuki .door__title { font-family: "Dela Gothic One", sans-serif; font-weight: 400; text-transform: uppercase; }
+    .door--tsuki .door__tags li { border-radius: 0; background: none; box-shadow: 0 0 0 1px #3a3129 inset; }
+    .door--tsuki .door__cta { border-radius: 2px; background: #c62a1f; color: #f6f4ee; box-shadow: none; }
     .tsuki__kanji {
       position: absolute;
       z-index: -1;
       right: -.08em;
       top: .02em;
       margin: 0;
-      font-family: "Shippori Mincho B1", serif;
-      font-weight: 800;
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
       font-size: clamp(16rem, 34vw, 32rem);
       line-height: 1;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgb(221 169 75 / .3);
+      color: #1f1a16;
       transition: transform 1.2s var(--ease);
     }
     .tsuki__bowl {
@@ -153,7 +146,6 @@
       top: 28%;
       width: min(52%, 360px);
       translate: -50% -50%;
-      filter: drop-shadow(0 30px 40px rgb(0 0 0 / .55));
       transition: transform 1.4s var(--ease);
     }
     .door--tsuki:hover .tsuki__bowl { transform: rotate(40deg) scale(1.06); }
@@ -328,7 +320,7 @@
         <img class="tsuki__bowl" src="tsuki-yatai/assets/noodle-bowl.svg" alt="" width="640" height="640">
         <p class="door__kicker">Restaurant website</p>
         <h2 class="door__title">Tsuki Yatai</h2>
-        <p class="door__desc">A night-market noodle bar. A 3D bowl spins as you scroll, you can build your own bowl and place a pickup order.</p>
+        <p class="door__desc">A night-market noodle bar. A 3D bowl turns as you scroll, the menu unfolds from a crumpled sheet of paper, and you can place a pickup order.</p>
         <ul class="door__tags">
           <li>Three.js</li><li>GSAP ScrollTrigger</li><li>Ordering flow</li>
         </ul>
