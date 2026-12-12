@@ -20,13 +20,13 @@ const FPS = 30;
 const STEPS = 360; // per second
 const DT = 1 / STEPS;
 const DURATION = 3.6;
-const D = 0.009; // particle spacing
+const D = 0.006; // particle spacing: 3+ across the stream where it is thinnest
 const RP = D / 2; // collision radius
 const H = 2.2 * D; // kernel support
 const ITER = 3;
-const COHESION = 0.25; // share of the negative density error kept: holds the stream together
+const COHESION = 0.12; // share of the negative density error kept: holds the stream together
 const XSPH = 0.04;
-const MAXP = 8000;
+const MAXP = 12000;
 const FILL = 0.86; // final level, share of floor → rim
 const WALL = 0.01; // porcelain thickness near the rim
 
@@ -324,8 +324,8 @@ function run(vScale, record) {
         // hitting it: most of the stream merges, some of it jumps back up as drops
         if (y < pool + RP * 0.5 && v[o + 1] < -1) {
           if (!splashed[i] && rand() < 0.22) {
-            const vin = speed, th = rand() * 2 * Math.PI, side = vin * (0.15 + 0.25 * rand());
-            v[o + 1] = -v[o + 1] * (0.25 + 0.3 * rand());
+            const vin = speed, th = rand() * 2 * Math.PI, side = vin * (0.06 + 0.14 * rand());
+            v[o + 1] = -v[o + 1] * (0.22 + 0.28 * rand());
             v[o] += Math.cos(th) * side; v[o + 2] += Math.sin(th) * side;
             x[o + 1] = pool + RP;
             splashed[i] = 1;

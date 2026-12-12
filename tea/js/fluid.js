@@ -77,10 +77,10 @@ const BLUR_FS = /* glsl */ `
   void main() {
     float d = texture2D(uDepth, vUv).x;
     if (d <= 0.0) { gl_FragColor = vec4(0.0); return; }
-    float px = clamp(uRadius * uScale / d * 1.6, 1.0, 18.0);
-    float sigma = px * 0.5, range = uRadius * 2.0;
+    float px = clamp(uRadius * uScale / d * 2.5, 1.0, 24.0);
+    float sigma = px * 0.5, range = uRadius * 3.0;
     float sum = 0.0, wsum = 0.0;
-    for (int i = -18; i <= 18; i++) {
+    for (int i = -24; i <= 24; i++) {
       float x = float(i);
       if (abs(x) > px) continue;
       float s = texture2D(uDepth, vUv + uDir * uTexel * x).x;
@@ -165,7 +165,7 @@ const IMPOSTOR_FS = /* glsl */ `
 export function createFluid(stage, { slots, radius }) {
   const { renderer, camera } = stage;
   const screenMode = renderer.extensions.has('EXT_color_buffer_float') && !new URLSearchParams(location.search).has('impostor');
-  const R = radius * 1.6; // drawn a little larger than the collision radius so neighbours merge
+  const R = radius * 2.2; // drawn larger than the collision radius so a stretched stream stays whole
 
   const geometry = new THREE.BufferGeometry();
   const posAttr = new THREE.BufferAttribute(new Float32Array(slots * 3), 3).setUsage(THREE.DynamicDrawUsage);
@@ -260,8 +260,12 @@ export function createFluid(stage, { slots, radius }) {
     // 2. nearest sphere depth per pixel
     r.setRenderTarget(depthRT); r.clear(); r.render(depthPass.scene, cam);
     // 3. smooth it into a surface
-    blur.uniforms.uDepth.value = depthRT.texture; blur.uniforms.uDir.value.set(1, 0); quadPass(r, blur, blurA);
-    blur.uniforms.uDepth.value = blurA.texture; blur.uniforms.uDir.value.set(0, 1); quadPass(r, blur, blurB);
+    blur.uniforms.uDepth.value = depthRT.texture;
+    for (let k = 0; k < 2; k++) {
+      blur.uniforms.uDir.value.set(1, 0); quadPass(r, blur, blurA);
+      blur.uniforms.uDepth.value = blurA.texture; blur.uniforms.uDir.value.set(0, 1); quadPass(r, blur, blurB);
+      blur.uniforms.uDepth.value = blurB.texture;
+    }
     // 4. how much tea each pixel looks through
     r.setRenderTarget(thickRT); r.clear(); r.render(thickPass.scene, cam);
     // 5. everything together, to the canvas
