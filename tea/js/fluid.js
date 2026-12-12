@@ -294,7 +294,9 @@ export function createFluid(stage, { slots, radius }) {
     posAttr.addUpdateRange(0, n * 3);
     posAttr.needsUpdate = true;
     geometry.setDrawRange(0, n);
-    for (const m of meshes) m.matrixWorld.copy(matrixWorld);
+    // the points sit alone in their own scene, so their local matrix is their world matrix
+    // (render() recomputes matrixWorld from it every frame)
+    for (const m of meshes) { m.matrix.copy(matrixWorld); m.matrixWorld.copy(matrixWorld); }
     stage.render();
   }
 
