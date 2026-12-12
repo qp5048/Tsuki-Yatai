@@ -10,12 +10,12 @@
 <div id="s"></div>
 <div class="c"><input type="range" id="t" min="0" max="1" step="0.001" value="0.45" style="width:50vw"><input type="color" id="col" value="#c88a3c"><span id="info"></span></div>
 <script type="module">
-import { THREE, createStage, loadModel, addPaperEdge } from '../js/stage.js';
-import { loadPour } from '../js/pour-data.js';
-import { createFluid } from '../js/fluid.js';
+import { THREE, createStage, loadModel, addPaperEdge } from './js/stage.js';
+import { loadPour } from './js/pour-data.js';
+import { createFluid } from './js/fluid.js';
 const host = document.getElementById('s');
 const stage = createStage(host, { fov: 24, camera: [0.3, 1.6, 3.2], target: [-0.2, 0.3, 0] });
-const pour = await loadPour('../assets/pour/');
+const pour = await loadPour('assets/pour/');
 const group = new THREE.Group();
 stage.scene.add(group);
 const cup = await loadModel('cup', 0.74, (n) => /Line00[78]|Tea/.test(n.name));
