@@ -16,6 +16,7 @@ export async function createPour(stage, { pour }) {
   ]);
   addPaperEdge(pot, 0.016);
   addPaperEdge(cup, 0.012);
+  outerEdgeOnly(cup, ax, az);
 
   const group = new THREE.Group();
   const tilt = new THREE.Group();
@@ -25,7 +26,8 @@ export async function createPour(stage, { pour }) {
 
   // ---- tea surface: a disc that follows the inside of the cup ----
   const ripple = { uImpact: { value: new THREE.Vector3() }, uPhase: { value: 0 } };
-  const surfMat = new THREE.MeshPhysicalMaterial({ color: '#7a3d12', roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.2 });
+  // tea seen from above is dark: mostly what it reflects, little of its own colour
+  const surfMat = new THREE.MeshPhysicalMaterial({ color: '#4a1f08', roughness: 0.03, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.02, envMapIntensity: 0.55, specularIntensity: 1 });
   surfMat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, ripple);
     shader.vertexShader = shader.vertexShader
@@ -116,7 +118,7 @@ export async function createPour(stage, { pour }) {
     fluid.setColour(hex);
     // a cupful looks deeper than the stream: the same tea, darker
     const col = new THREE.Color(hex);
-    surfMat.color.setRGB(col.r ** 1.6, col.g ** 1.6, col.b ** 1.6);
+    surfMat.color.setRGB(col.r ** 2.4 * 0.7, col.g ** 2.4 * 0.7, col.b ** 2.4 * 0.7);
     stage.render();
   }
 
@@ -139,4 +141,30 @@ export async function createPour(stage, { pour }) {
     steam,
     get fluidMode() { return fluid.mode; },
   };
+}
+
+// The paper edge is an inflated back-face hull; inside a cup the far side of the
+// inner wall is a back face too, so its hull would hang across the opening and
+// hide the tea. Keep only triangles facing away from the cup's axis or down.
+function outerEdgeOnly(cup, ax, az) {
+  cup.updateMatrixWorld(true);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), m = new THREE.Vector3();
+  cup.traverse((edge) => {
+    if (!edge.userData.isEdge || !/Cup_0/.test(edge.parent.name)) return;
+    const g = edge.geometry, pos = g.attributes.position;
+    const idx = g.index ? g.index.array : Array.from({ length: pos.count }, (_, i) => i);
+    const keep = [];
+    for (let i = 0; i < idx.length; i += 3) {
+      a.fromBufferAttribute(pos, idx[i]).applyMatrix4(edge.matrixWorld);
+      b.fromBufferAttribute(pos, idx[i + 1]).applyMatrix4(edge.matrixWorld);
+      c.fromBufferAttribute(pos, idx[i + 2]).applyMatrix4(edge.matrixWorld);
+      n.subVectors(c, b).cross(m.subVectors(a, b)).normalize();
+      m.copy(a).add(b).add(c).divideScalar(3);
+      const out = n.x * (m.x - ax) + n.z * (m.z - az);
+      if (out > 0 || n.y < -0.5) keep.push(idx[i], idx[i + 1], idx[i + 2]);
+    }
+    const trimmed = g.clone();
+    trimmed.setIndex(keep);
+    edge.geometry = trimmed;
+  });
 }
