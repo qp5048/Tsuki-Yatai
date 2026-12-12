@@ -1,6 +1,8 @@
 import { icon, esc } from './common.js';
 import { TEAS, teaById, strength, leafAfter, nextIdealSecs, liquorColour, verdict, steepPlan } from './data.js';
-import { THREE, webglAvailable, loadModel, addPaperEdge, createStage, tween, easeInOut, wait, reduced } from './stage.js';
+import { webglAvailable, createStage, reduced } from './stage.js';
+import { loadPour } from './pour-data.js';
+import { createPour } from './pour.js';
 
 const $ = (s) => document.querySelector(s);
 const teasEl = $('[data-teas]');
@@ -107,7 +109,8 @@ function freshLeaf(announce = true) {
   infusionsEl.innerHTML = '';
   secsEl.textContent = '0 s';
   phaseEl.textContent = 'Pot is empty';
-  scene?.emptyCup(true);
+  scene?.steam(false);
+  scene?.reset();
   paintControls();
   if (announce) say('Fresh leaf in the pot.');
 }
@@ -134,17 +137,14 @@ addEventListener('popstate', () => {
 });
 
 // ---------------------------------------------------------------
-// The three pours
+// Water onto the leaf, then tea into the cup
 // ---------------------------------------------------------------
 let timer = 0;
-pourWaterBtn.addEventListener('click', async () => {
+pourWaterBtn.addEventListener('click', () => {
   if (s.phase !== 'empty') return;
-  s.phase = 'pouring';
-  phaseEl.textContent = 'Pouring water';
-  paintControls();
-  say(`Pouring water at ${s.temp} degrees onto the leaf.`);
+  say(`Water at ${s.temp} degrees is on the leaf.`);
   showStage();
-  await scene?.pourWater();
+  scene?.steam(true);
   s.phase = 'steeping';
   s.start = performance.now();
   s.secs = 0;
@@ -172,7 +172,9 @@ async function pourIntoCup() {
   secsEl.textContent = `${secs} s`;
   phaseEl.textContent = 'Pouring the tea';
   paintControls();
-  await scene?.pourTea(colour);
+  scene?.steam(false);
+  scene?.setColour(colour);
+  await scene?.play();
   const v = verdict(s.tea, s.temp, st);
   s.log.push({ secs, temp: s.temp, st, colour, word: v.word });
   s.left = leafAfter(s.tea, s.left, st);
@@ -207,7 +209,7 @@ $('[data-again]').addEventListener('click', async () => {
   if (s.phase !== 'served') return;
   s.phase = 'serving';
   paintControls();
-  await scene?.emptyCup();
+  await scene?.drain();
   s.phase = 'empty';
   secsEl.textContent = '0 s';
   phaseEl.textContent = 'Ready for water';
@@ -218,7 +220,7 @@ $('[data-again]').addEventListener('click', async () => {
 $('[data-fresh]').addEventListener('click', () => { if (s.phase === 'served' || s.phase === 'empty') { freshLeaf(); pourWaterBtn.focus({ preventScroll: true }); } });
 
 // ---------------------------------------------------------------
-// 3D table: kettle -> teapot -> cup
+// 3D table: the teapot pours into the cup (pre-computed, js/pour.js)
 // ---------------------------------------------------------------
 let scene = null;
 const host = $('[data-brew-stage]');
@@ -229,7 +231,7 @@ if (webglAvailable()) {
   buildTable().then((sc) => { scene = sc; }).catch((e) => {
     console.error(e);
     host.classList.remove('cutout--loading');
-    host.insertAdjacentHTML('beforeend', '<p class="cutout__fallback" style="color:var(--on-roast)">The kettle and pot could not be loaded. The brewing still works: watch the colour strip and the result.</p>');
+    host.insertAdjacentHTML('beforeend', '<p class="cutout__fallback" style="color:var(--on-roast)">The teapot and cup could not be loaded. The brewing still works: watch the colour strip and the result.</p>');
   });
 } else {
   host.classList.remove('cutout--loading');
@@ -237,111 +239,12 @@ if (webglAvailable()) {
 }
 
 async function buildTable() {
-  const stage = createStage(host, { fov: 24, camera: [0.15, 3.3, 6.3], target: [-0.05, 0.72, 0.1], fit: [4.3, 2.05], label: 'A copper kettle, a cloisonné teapot and a porcelain cup on the brewing table' });
-  stage.renderer.localClippingEnabled = true;
-
-  const [kettle, pot, cup] = await Promise.all([
-    loadModel('kettle', 1.05),
-    loadModel('teapot', 0.95),
-    loadModel('cup', 0.74, (n) => /Line00[78]/.test(n.name)),
-  ]);
-  [kettle, pot].forEach((m) => addPaperEdge(m, 0.016));
-  addPaperEdge(cup, 0.012, '#f4ead6', (n) => /Tea/.test(n.name));
-
-  // spout markers, in each model's own coordinates
-  const kettleSpout = new THREE.Object3D();
-  kettleSpout.position.copy(new THREE.Vector3(6.25, 0.3, 0).multiplyScalar(kettle.userData.scale).add(kettle.userData.offset));
-  kettle.add(kettleSpout);
-  const potSpout = new THREE.Object3D();
-  potSpout.position.copy(new THREE.Vector3(-52.5, 44, 2.9).multiplyScalar(pot.userData.scale).add(pot.userData.offset));
-  pot.add(potSpout);
-
-  // tilt groups: rotation about z only; the models sit inside
-  const kTilt = new THREE.Group(); kTilt.add(kettle);
-  const pTilt = new THREE.Group(); pot.rotation.y = Math.PI; pTilt.add(pot);
-  stage.scene.add(kTilt, pTilt, cup);
-  const K0 = new THREE.Vector3(-1.75, 0, -0.1);
-  const P0 = new THREE.Vector3(0.05, 0, 0.05);
-  kTilt.position.copy(K0);
-  pTilt.position.copy(P0);
-  cup.position.set(1.5, 0, 0.45);
-  kettle.rotation.y = 0.3;
-  stage.scene.updateMatrixWorld(true);
-
-  const inTilt = (tilt, marker) => tilt.worldToLocal(marker.getWorldPosition(new THREE.Vector3()));
-  const kLocal = inTilt(kTilt, kettleSpout);
-  const pLocal = inTilt(pTilt, potSpout);
-
-  // tea in the cup: clipped by a rising plane
-  let teaMesh = null;
-  cup.traverse((n) => { if (n.isMesh && /Tea/.test(n.name)) teaMesh = n; });
-  const teaBox = new THREE.Box3().setFromObject(teaMesh);
-  const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), teaBox.min.y - 0.01);
-  teaMesh.material = new THREE.MeshPhysicalMaterial({ color: '#c88a3c', roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide, clippingPlanes: [clip] });
-  const setFill = (f) => { clip.constant = teaBox.min.y - 0.01 + f * (teaBox.max.y - teaBox.min.y + 0.01); };
-  setFill(0);
-
-  const potTop = new THREE.Box3().setFromObject(pot).max.y;
-  const cupTop = new THREE.Box3().setFromObject(cup).max.y;
-
-  // a stream of liquid between two points
-  const streamMat = new THREE.MeshPhysicalMaterial({ color: '#e8eef0', roughness: 0.05, transmission: 0, transparent: true, opacity: 0.7, clearcoat: 1 });
-  const stream = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 16, 1, true), streamMat);
-  stream.visible = false;
-  stage.scene.add(stream);
-  const up = new THREE.Vector3(0, 1, 0);
-  function setStream(a, b, radius) {
-    const d = new THREE.Vector3().subVectors(b, a);
-    const len = d.length();
-    if (len < 0.001) { stream.visible = false; return; }
-    stream.visible = true;
-    stream.position.copy(a).addScaledVector(d, 0.5);
-    stream.quaternion.setFromUnitVectors(up, d.clone().normalize());
-    stream.scale.set(radius, len, radius);
-  }
-
-  // tilting so that the spout tip lands on a target point
-  const rotZ = (v, a) => new THREE.Vector3(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a), v.z);
-  async function pour(tilt, local, rest, angle, target, colour, radius, ms, onFlow) {
-    const aimPos = target.clone().sub(rotZ(local, angle));
-    // lift and tip
-    await tween(stage, 900, (p) => {
-      tilt.rotation.z = angle * p;
-      tilt.position.copy(rest).lerp(aimPos, p);
-    }, easeInOut);
-    streamMat.color.set(colour);
-    streamMat.opacity = colour === '#e8eef0' ? 0.6 : 0.92;
-    const spout = target; // by construction the spout tip ends exactly here
-    // flow: the stream reaches down, runs, then lets go
-    await tween(stage, 300, (p) => setStream(spout, spout.clone().lerp(onFlow.to, p), radius));
-    await tween(stage, ms, (p) => { onFlow.fill?.(p); stage.render(); }, (p) => p);
-    await tween(stage, 260, (p) => setStream(spout.clone().lerp(onFlow.to, p), onFlow.to, radius * (1 - p * 0.5)));
-    stream.visible = false;
-    await tween(stage, 800, (p) => {
-      tilt.rotation.z = angle * (1 - p);
-      tilt.position.copy(aimPos).lerp(rest, p);
-    }, easeInOut);
-  }
-
+  const stage = createStage(host, { fov: 24, camera: [0.2, 3.2, 3.9], target: [-0.45, 0.5, 0], fit: [2.0, 1.35], label: 'A cloisonné teapot pouring into a porcelain cup on the brewing table' });
+  const sc = await createPour(stage, { pour: await loadPour() });
+  stage.scene.add(sc.group);
+  sc.setColour(liquorColour(s.tea, 1));
+  if (s.phase === 'steeping') sc.steam(true);
   host.classList.remove('cutout--loading');
   stage.render();
-
-  return {
-    async pourWater() {
-      const target = new THREE.Vector3(P0.x - 0.08, potTop + 0.2, P0.z);
-      await pour(kTilt, kLocal, K0, -0.78, target, '#e8eef0', 0.022, reduced ? 0 : 1100, { to: new THREE.Vector3(P0.x - 0.08, potTop - 0.06, P0.z) });
-    },
-    async pourTea(colour) {
-      const c = cup.position;
-      const target = new THREE.Vector3(c.x - 0.02, cupTop + 0.22, c.z);
-      teaMesh.material.color.set(colour);
-      await pour(pTilt, pLocal, P0, -0.95, target, colour, 0.016, reduced ? 0 : 1300, { to: new THREE.Vector3(c.x, cupTop - 0.05, c.z), fill: (p) => setFill(p * 0.92) });
-    },
-    async emptyCup(instant = false) {
-      if (instant) { setFill(0); stage.render(); return; }
-      const from = (clip.constant - (teaBox.min.y - 0.01)) / (teaBox.max.y - teaBox.min.y + 0.01);
-      await tween(stage, 900, (p) => setFill(from * (1 - p)));
-      await wait(150);
-    },
-  };
+  return sc;
 }
