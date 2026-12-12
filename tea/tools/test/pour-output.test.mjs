@@ -64,3 +64,13 @@ test('splashes fly up out of the tea', () => {
   }
   assert.ok(splashy >= 15, `only ${splashy} frames with splashes`);
 });
+
+test('splashes land back in the cup, not past its far side', () => {
+  const rim = radiusAt(cup.profile, cup.rimY);
+  frames.forEach((p, f) => {
+    for (let i = 0; i < p.length; i += 3) {
+      const r = Math.hypot(p[i] - ax, p[i + 2] - az);
+      assert.ok(!(p[i] - ax > -0.1 && r > rim + 0.02), `frame ${f}: a drop at x ${p[i].toFixed(3)}, r ${r.toFixed(3)} left the cup`);
+    }
+  });
+});

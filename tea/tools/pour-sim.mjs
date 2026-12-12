@@ -321,15 +321,16 @@ function run(vScale, record) {
         inCup[i] += DT;
         // the tea's surface; before there is any, the bottom of the dish acts as one
         const pool = Math.max(level, cup.floorY + 0.015);
-        // hitting it: most of the stream merges, some of it jumps back up as drops
-        if (y < pool + RP * 0.5 && v[o + 1] < -1) {
-          if (!splashed[i] && rand() < 0.22) {
+        // touching it: the tea merges with the tea; a hard hit from above throws some back up as drops
+        if (y < pool + RP * 0.5) {
+          if (v[o + 1] < -1 && !splashed[i] && rand() < 0.22) {
             const vin = speed, th = rand() * 2 * Math.PI;
             v[o + 1] = -v[o + 1] * (0.22 + 0.28 * rand());
             // a drop lands back in the cup: no further sideways than the wall in its flight time
             const toWall = Math.max(0, radiusAt(PROFILE, pool) - r - 0.015);
             const side = Math.min(vin * (0.06 + 0.14 * rand()), toWall / ((2 * v[o + 1]) / G));
-            v[o] += Math.cos(th) * side; v[o + 2] += Math.sin(th) * side;
+            // the impact soaks up the stream's own sideways speed; what is left is the splash
+            v[o] = Math.cos(th) * side; v[o + 2] = Math.sin(th) * side;
             x[o + 1] = pool + RP;
             splashed[i] = 1;
             spray[i] = 0.2;
