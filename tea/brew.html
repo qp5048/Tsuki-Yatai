@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script type="module" src="js/brew.js"></script>
+  <script type="module" src="js/brew-intro.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" focusable="false">
@@ -48,6 +49,20 @@
       <h1><span class="scrap scrap--ticket tear-b"><span class="inked">The brewing table</span></span></h1>
       <p class="scrap scrap--puer tear-c">Choose a leaf, heat the water, pour. The cup darkens the way real tea does: fast at first, then slower, and faster in hotter water. Pour too late and it stews.</p>
     </div>
+
+    <section class="pour-intro" data-intro aria-label="A cup of Da Hong Pao being poured">
+      <div class="pour-intro__sticky">
+        <div class="pour-intro__board scrap tear-a">
+          <div class="cutout cutout--loading" data-intro-stage></div>
+          <ol class="pour-intro__notes">
+            <li class="pour-intro__note scrap scrap--puer tear-c" data-note>Tip the pot slowly. The first drops are the lightest.</li>
+            <li class="pour-intro__note scrap scrap--news tear-b" data-note>Pour close to the cup, in one long stroke.</li>
+            <li class="pour-intro__note scrap scrap--ticket tear-a" data-note>Stop while the leaf is still wet: it has five more pots in it.</li>
+          </ol>
+          <p class="pour-intro__hint" aria-hidden="true">Scroll to pour</p>
+        </div>
+      </div>
+    </section>
 
     <section class="wrap" aria-label="Brewing table">
       <div class="table scrap tear-a">

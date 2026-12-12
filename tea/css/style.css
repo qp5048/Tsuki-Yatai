@@ -958,6 +958,24 @@ p { margin: 0; text-wrap: pretty; }
 /* ================================================================
    BREW
    ================================================================ */
+/* the pour at the top: a tall section, the board sticks while the scroll pours */
+.pour-intro { position: relative; margin-bottom: clamp(28px, 4vw, 56px); }
+.pour-intro.is-live { height: 220vh; }
+.pour-intro__sticky { display: grid; place-items: center; }
+.pour-intro.is-live .pour-intro__sticky { position: sticky; top: 0; height: 100vh; }
+.pour-intro__board { --paper: var(--roast); --tilt: .3deg; width: min(100% - 2 * var(--gutter), var(--max)); height: min(84vh, 720px); color: var(--on-roast); }
+.pour-intro__board .cutout { position: absolute; inset: 0; }
+.pour-intro__board .cutout canvas { filter: drop-shadow(6px 14px 10px rgb(0 0 0 / .55)); cursor: default; }
+.pour-intro__notes { position: absolute; left: clamp(16px, 3vw, 40px); top: clamp(16px, 4vw, 48px); display: grid; gap: 14px; width: min(34%, 22rem); margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.pour-intro__note { padding: 12px 16px; font: 400 var(--step-0)/1.45 var(--text); }
+.pour-intro__note:nth-child(1) { --tilt: -1.4deg; }
+.pour-intro__note:nth-child(2) { --tilt: .9deg; margin-left: 18px; }
+.pour-intro__note:nth-child(3) { --tilt: -.6deg; margin-left: 6px; }
+.pour-intro.is-live .pour-intro__note { opacity: 0; translate: 0 14px; transition: opacity .35s, translate .35s; }
+.pour-intro.is-live .pour-intro__note.is-on { opacity: 1; translate: 0 0; }
+.pour-intro__hint { position: absolute; right: 22px; bottom: 18px; margin: 0; font: 700 .78rem/1.2 var(--type); letter-spacing: .08em; text-transform: uppercase; color: var(--on-roast-2); transition: opacity .3s; }
+.pour-intro:not(.is-live) .pour-intro__hint, .pour-intro.is-started .pour-intro__hint { opacity: 0; }
+
 .table {
   --paper: var(--roast);
   --tilt: -.3deg;
@@ -1083,6 +1101,11 @@ p { margin: 0; text-wrap: pretty; }
   .foot__credits { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
+  .pour-intro.is-live { height: 180vh; }
+  .pour-intro__board { height: min(78vh, 560px); }
+  .pour-intro__notes { inset: auto 12px 12px; width: auto; }
+  .pour-intro__note { font-size: var(--step--1); padding: 8px 12px; margin-left: 0 !important; }
+  .pour-intro.is-live .pour-intro__note.is-on:not(.is-current) { display: none; }
   .top { flex-wrap: wrap; }
   .strip { order: 3; width: 100%; margin-left: 0; }
   .strip a { flex: 1; text-align: center; }
