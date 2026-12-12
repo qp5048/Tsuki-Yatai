@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hui Ji 汇记 — Chinese loose-leaf tea from twelve gardens</title>
+  <meta name="description" content="Hui Ji is a fictional Shanghai tea house: loose-leaf Chinese tea from twelve gardens, a brewing table you can pour at, and gift boxes built to order. A portfolio piece by Zakharii.">
+  <meta name="theme-color" content="#ba8f62">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=League+Gothic&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link data-zh href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap&text=%E4%B8%83%E4%B8%9B%E4%BA%91%E4%BA%95%E5%87%A4%E5%87%B0%E5%8D%95%E5%8D%97%E5%90%9B%E5%A4%A7%E5%AD%90%E5%AF%BF%E5%B0%8F%E5%B1%B1%E5%BA%84%E6%98%A5%E6%99%AE%E6%9D%AF%E6%AD%A3%E6%AF%AB%E6%B1%87%E6%B9%96%E6%BB%87%E7%86%9F%E7%8F%A0%E7%94%9F%E7%99%BD%E7%9B%92%E7%9C%89%E7%A2%A7%E7%A4%BC%E7%A7%8D%E7%BA%A2%E7%BB%BF%E8%8C%89%E8%8C%B6%E8%8E%89%E8%9E%BA%E8%A2%8D%E8%A5%BF%E8%A7%82%E8%AE%B0%E9%92%88%E9%93%81%E9%93%B6%E9%9D%92%E9%9F%B3%E9%A5%BC%E9%BB%84%E9%BB%91%E9%BE%99" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="tear-a" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" result="torn"/><feMorphology in="torn" operator="dilate" radius="1.4" result="grown"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="f"/><feDisplacementMap in="grown" in2="f" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="fibre"/><feFlood flood-color="#f5eedf"/><feComposite in2="fibre" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="torn"/></feMerge></filter>
+    <filter id="tear-b" x="-5%" y="-8%" width="110%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="torn"/><feMorphology in="torn" operator="dilate" radius="1.4" result="grown"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="12" result="f"/><feDisplacementMap in="grown" in2="f" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="fibre"/><feFlood flood-color="#f5eedf"/><feComposite in2="fibre" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="torn"/></feMerge></filter>
+    <filter id="tear-c" x="-6%" y="-10%" width="112%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="torn"/><feMorphology in="torn" operator="dilate" radius="1.4" result="grown"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="24" result="f"/><feDisplacementMap in="grown" in2="f" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="fibre"/><feFlood flood-color="#f5eedf"/><feComposite in2="fibre" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="torn"/></feMerge></filter>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 0 0 0 3.5" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="in" result="speck"/><feTurbulence type="fractalNoise" baseFrequency=".06" seed="9" result="w"/><feDisplacementMap in="speck" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <symbol id="fist" viewBox="0 0 120 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.6" d="M2 8.5h19.5v32H2z"/><path stroke-width=".85" d="M4.5 13.5l14-2.6M4.5 18l14-2.6M4.5 22.5l14-2.6M4.5 27l14-2.6M4.5 31.5l14-2.6M4.5 36l14-2.6M6 39.5l12.5-2.3"/><path stroke-width="1.6" d="M21.5 10.5h4.5v28h-4.5"/><path stroke-width=".8" d="M23 13v23M24.6 13v23"/><path stroke-width="1.6" d="M26 13c8-3 17-3.6 26-1.6h60c3.6 0 6 2.4 6 5.5s-2.4 5.5-6 5.5H65c4.6 1 7 3 7 5.6 0 2.4-1.8 4-4.8 4.4 2.7.8 3.8 2.4 3.8 4.2 0 2.3-1.9 3.8-4.6 4 1.8.8 2.5 2 2.3 3.4-.2 1.7-1.8 2.4-4 2.4H42c-8 0-12.4-3-16-7.6"/><path stroke-width="1.2" d="M56 22.4h9.5M57 33h10M56 41.2h9"/><path stroke-width="1.2" d="M34 19c7-2.4 15-2.2 22 1.2"/><path stroke-width="1" d="M107 13.4c3 .3 4.8 1.8 5 3.6"/><path stroke-width=".7" d="M60 20.4l2 1.8M64 20.4l2 1.8M68 20.4l2 1.8M72 20.4l2 1.8M76 20.4l2 1.8M80 20.4l2 1.8M84 20.4l2 1.8M88 20.4l2 1.8M92 20.4l2 1.8M96 20.4l2 1.8M100 20.4l2 1.8M104 20.4l2 1.8M62.5 30.6l2.4 2.2M66 30.4l2.2 2M61.5 38.8l2.4 2.2M65 38.6l2.2 2M60.5 44.9l2 1.6M64 44.6l2 1.8M30 37.6l3 2.6M34 40l3 2.4M38 42l3 2.2M42 43.4l3 2M47 26c2 .8 3.4 2.2 4 4M45 34c2 .8 3.2 2 3.8 3.6"/></g></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="masthead" href="index.html" aria-label="Hui Ji tea house, home">
+      <span class="seal" aria-hidden="true"><span>汇记茶庄</span></span>
+      <span class="masthead__name">Hui Ji</span>
+      <span class="masthead__sub">Tea house<br>&amp; merchants</span>
+      <span class="masthead__no" aria-hidden="true">No.0041</span>
+    </a>
+    <nav class="strip" aria-label="Main">
+      <a href="shop.html">Shop</a>
+      <a href="brew.html">Brew</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="bag-stub" type="button" data-bag-open aria-haspopup="dialog">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Bag</span><span class="bag-stub__count" data-bag-count>0</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__words">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__l1">Tea from <b>12</b> gardens,</span>
+          <span class="hero__l2 scrap tear-b"><span class="inked">one counter.</span></span>
+        </h1>
+        <p class="hero__lede scrap scrap--puer tear-c">Loose-leaf Chinese tea from the twelve gardens we visit every spring, weighed and wrapped by hand at our counter on Lane&nbsp;41, Shanghai. <span class="zh" lang="zh">汇</span> means gathered.</p>
+      </div>
+
+      <div class="hero__counter">
+        <form class="ticket" data-month-tea="da-hong-pao" aria-labelledby="month-name">
+          <span class="ticket__no" aria-hidden="true">DEC 2026 &middot; 0412</span>
+          <div class="ticket__body">
+            <h2 class="ticket__name" id="month-name"><span>December: Da Hong Pao</span> <span class="zh" lang="zh">大红袍</span></h2>
+            <p class="ticket__meta">Rock oolong from the Wuyi Mountains, Fujian. Charcoal roasted in July: stone fruit, cocoa nib, a mineral finish.</p>
+            <fieldset class="punch" data-sizes>
+              <legend>Weight</legend>
+            </fieldset>
+            <div class="ticket__buy">
+              <p class="ticket__price num" data-price aria-live="polite"></p>
+              <button class="stub stub--seal" type="submit">Add to bag <span class="stub__tail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero__stage">
+        <div class="wrapper-disc" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+            <circle cx="100" cy="100" r="93" fill="none" stroke="#a6321f" stroke-width="1.4"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#a6321f" stroke-width=".6"/>
+            <text font-size="11.5" fill="#a6321f" letter-spacing="1.5"><textPath href="#ring">汇记茶庄 · 云南七子饼茶 · 汇记茶庄 · 云南七子饼茶 · 汇记茶庄 ·</textPath></text>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="#a6321f" stroke-width=".8" stroke-dasharray="2 3"/>
+            <g fill="#a6321f" font-size="9" text-anchor="middle" data-ring></g>
+            <text x="100" y="120" font-size="58" fill="#a6321f" text-anchor="middle" opacity=".9">汇</text>
+          </svg>
+        </div>
+        <div class="hero__clip scrap scrap--news tear-c" aria-hidden="true">
+          <b>Buyers back from Wuyi</b>
+          <img class="clip-photo" src="assets/paper/halftone.webp" alt="" width="720" height="540">
+          WUYI, MAY. For the ninth spring running the Hui Ji buyers walked the rock gardens of Niulankeng, tasting thirty-one lots in four days before choosing two. &ldquo;The roast decides it,&rdquo; said the eldest. The tea reaches the counter in December.
+        </div>
+        <div class="hero__pot cutout cutout--loading" data-cutout="teapot">
+          <span class="cutout__hint">Drag to turn the pot</span>
+        </div>
+        <a class="fist-link hero__brew" href="brew.html?tea=da-hong-pao"><svg class="fist" aria-hidden="true"><use href="#fist"/></svg>Pour a virtual cup first</a>
+        <span class="seal seal--single hero__stamp" aria-hidden="true"><span>茶</span></span>
+      </div>
+    </section>
+
+    <section class="band wrap" aria-labelledby="colours-title">
+      <div class="band__head">
+        <h2 class="cut scrap scrap--puer" id="colours-title"><span class="inked">Six colours of tea</span></h2>
+        <p>Chinese tea is sorted by the colour of the leaf and the cup, not by the country it grew in. We keep all six on the shelf.</p>
+      </div>
+      <ul class="colours" data-colours></ul>
+    </section>
+
+    <section class="band wrap pours" aria-labelledby="pours-title">
+      <div>
+        <h2 class="cut scrap scrap--ticket" id="pours-title"><span class="inked">Three pours</span></h2>
+        <ol class="steps">
+          <li class="scrap scrap--puer"><b>Wake the leaf</b><span>Kettle to pot, at the leaf&rsquo;s own temperature: 80&nbsp;&deg;C for green, a full boil for pu&rsquo;er.</span></li>
+          <li class="scrap scrap--news"><b>Count the seconds</b><span>Small-pot steeps are short. Ten to thirty seconds, then out.</span></li>
+          <li class="scrap scrap--ticket"><b>Pour every drop</b><span>Pot to cup, all of it, so the next infusion starts clean. Good leaf gives six to ten.</span></li>
+        </ol>
+      </div>
+      <div>
+        <figure class="chart scrap tear-b" style="margin:0" data-chart="da-hong-pao">
+          <figcaption>
+            <h3>Da Hong Pao, 98 &deg;C</h3>
+            <p>The colour of the cup, second by second. It turns from amber to stewed faster than most people think.</p>
+          </figcaption>
+          <div class="chart__strip" data-strip aria-hidden="true"></div>
+          <div class="chart__mark" data-mark aria-hidden="true"></div>
+          <div class="chart__axis" aria-hidden="true"><span>0 s</span><span>10 s</span><span>20 s</span><span>30 s</span><span>40 s</span></div>
+        </figure>
+        <div class="pours__go">
+          <a class="stub stub--roast" href="brew.html">Open the brewing table <span class="stub__tail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band wrap duo" aria-label="Gift boxes and the tea room">
+      <article class="giftbit scrap scrap--roast tear-b">
+        <div>
+          <h2>A box of four</h2>
+          <p>Choose four: tins of loose leaf, a small pu&rsquo;er cake, travel sachets or a porcelain cup. We print the paper band with their name.</p>
+          <a class="stub stub--seal" href="shop.html#gift">Build a gift box <span class="stub__tail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        </div>
+        <div class="cutout cutout--loading" data-cutout="sachet"></div>
+      </article>
+      <article class="visit scrap scrap--puer tear-c">
+        <span class="seal" aria-hidden="true"><span>汇记茶庄</span></span>
+        <h2>The tea room</h2>
+        <dl>
+          <dt>Where</dt><dd>Lane 41, Jing&rsquo;an, Shanghai</dd>
+          <dt>Open</dt><dd>Tuesday to Sunday, 11:00&ndash;20:00</dd>
+          <dt>Taste</dt><dd>Six-cup flights at the counter, from &yen;88</dd>
+        </dl>
+        <a class="stub" href="about.html#room">Book a seat <span class="stub__tail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__board">
+      <p class="foot__fiction scrap scrap--news tear-b"><strong>A tea house that does not exist</strong>Hui Ji, its gardens, people and prices are invented for a portfolio. The shop takes no money and ships nothing.</p>
+      <div class="foot__made scrap scrap--ticket tear-c">
+        <p class="wood inked">Made by Zakharii</p>
+        <a class="fist-link" href="../"><svg class="fist" aria-hidden="true"><use href="#fist"/></svg>All projects</a>
+      </div>
+      <div class="foot__credits scrap scrap--puer">
+        <h2>3D models, CC BY 4.0</h2>
+        <ul>
+          <li><a href="https://sketchfab.com/3d-models/cloisonne-tea-pot-45ee52b34d314255a87af6f4d0cf7b27">Cloisonn&eacute; tea pot</a> by lv3628800</li>
+          <li><a href="https://sketchfab.com/3d-models/copper-tea-pot-27f2ac58f7614f2796630bdc6f18ee2f">Copper tea pot</a> by Richard Speight</li>
+          <li><a href="https://sketchfab.com/3d-models/cup-tea-63f8a10e70fb458faaba4eb8ab1d63e7">Cup tea</a> by rigart</li>
+          <li><a href="https://sketchfab.com/3d-models/tea-bag-sachet-b4c37c422e794c45bc47a0b09cd0f5b3">Tea bag sachet</a> by Ahmad Azizi</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

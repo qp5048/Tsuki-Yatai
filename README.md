@@ -8,9 +8,10 @@ Live: **https://qp5048.github.io/Tsuki-Yatai/**
 | [Tsuki Yatai](tsuki-yatai/) | Night-market noodle bar. Scroll-driven 3D bowl, live bowl builder, menu with quick view, ordering flow, table booking. | Three.js, GSAP ScrollTrigger, Lenis, vanilla JS |
 | [Hearthnet](hearthnet/) | A studio that builds small, 90s-style social networks. Organic / natural design system, working guestbook, visitor counter. | HTML, CSS, vanilla JS, Lucide icons |
 | [Valvskolan](skolan/) | A Stockholm F–9 school styled as a painted metro station. Five pages: live departure-board timetable, lunch menu with allergen marking, filterable calendar with .ics export, news with search, staff directory and visit booking. | HTML, CSS, vanilla JS (ES modules), generative SVG |
+| [Hui Ji](tea/) | A Shanghai tea house as a paper collage, 4 pages. A 3D kettle and teapot pour on a brewing table where the cup darkens along an extraction model; a 3D gift box with a printed band; a shop with filters, search and a bag. | Three.js, vanilla JS (ES modules), canvas textures |
 
 Everything is plain HTML, CSS and JavaScript: no framework and no build step.
-Both businesses are fictional; names, people and prices are made up. Photos from Unsplash.
+All businesses are fictional; names, people and prices are made up. Photos from Unsplash; Hui Ji's 3D models are from Sketchfab under CC BY 4.0, credited on its pages.
 
 ## Run locally
 

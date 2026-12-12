@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Zakharii — web projects</title>
-  <meta name="description" content="Web projects designed and built by Zakharii: Tsuki Yatai, a 3D night-market restaurant site, Hearthnet, a studio site in an organic design system, and Valvskolan, a multi-page Stockholm school site.">
+  <meta name="description" content="Web projects designed and built by Zakharii: Tsuki Yatai, a 3D night-market restaurant site, Hearthnet, a studio site in an organic design system, Valvskolan, a multi-page Stockholm school site, and Hui Ji, a Chinese tea house with interactive 3D brewing.">
   <meta name="theme-color" content="#15110E">
   <link rel="icon" href="hub/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Fraunces:opsz,wght,SOFT@9..144,700..800,100&family=Onest:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=League+Gothic&family=Fraunces:opsz,wght,SOFT@9..144,700..800,100&family=Onest:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
 
   <style>
     /* Two projects, two worlds: the page is split down the middle.
@@ -104,7 +104,7 @@
     .door:focus-visible { outline: 3px solid var(--gold); outline-offset: -8px; }
 
     .door__kicker { margin: 0 0 14px; font-size: .9rem; opacity: .75; }
-    .door__title { margin: 0; line-height: .95; letter-spacing: -.02em; font-size: clamp(2.6rem, 4.8vw, 5.2rem); }
+    .door__title { margin: 0; line-height: .95; letter-spacing: -.02em; font-size: clamp(2.4rem, 3.6vw, 4.4rem); }
     .door__desc { max-width: 34ch; margin: 18px 0 26px; font-size: 1.05rem; line-height: 1.55; opacity: .85; }
     .door__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; padding: 0; list-style: none; }
     .door__tags li { padding: .3em .85em; border-radius: 999px; font-size: .82rem; }
@@ -150,7 +150,7 @@
       position: absolute;
       z-index: -1;
       left: 50%;
-      top: 34%;
+      top: 28%;
       width: min(52%, 360px);
       translate: -50% -50%;
       filter: drop-shadow(0 30px 40px rgb(0 0 0 / .55));
@@ -255,6 +255,36 @@
     .valv__board b { display: block; margin-bottom: 6px; color: #ffb547; font-weight: 600; }
     .valv__board span { display: grid; grid-template-columns: 3.4em 1fr; gap: 8px; padding: 5px 0; border-top: 1px dashed #263036; }
     .valv__board i { font-style: normal; font-family: ui-monospace, Menlo, monospace; color: #ffb547; }
+    /* Door 4: Hui Ji — kraft board, pasted paper */
+    .door--huiji {
+      background-color: #ba8f62;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .15 0 0 0 0 .08 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+      color: #1f150e;
+    }
+    .door--huiji .door__title { font-family: "League Gothic", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .86; font-size: clamp(3rem, 5.4vw, 6rem); }
+    .door--huiji .door__title span { display: inline-block; padding: .06em .22em 0; background: #a6321f; color: #f8ecd8; rotate: -1.5deg; }
+    .door--huiji .door__tags li { background: #ede3cd; border-radius: 0; font-weight: 600; rotate: -1deg; }
+    .door--huiji .door__tags li:nth-child(2) { rotate: 1.2deg; }
+    .door--huiji .door__cta { background: #3d2618; color: #f1e5cc; border-radius: 0; rotate: -1deg; }
+    .door--huiji .door__desc { opacity: 1; }
+    .huiji__wrapper {
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 30%;
+      width: min(70%, 300px);
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      rotate: 8deg;
+      border-radius: 50%;
+      background: #ede3cd;
+      box-shadow: 3px 12px 18px -6px rgb(40 22 10 / .5);
+      transition: rotate 1.2s var(--ease);
+    }
+    .huiji__wrapper::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 2px solid #a6321f; box-shadow: 0 0 0 5px #ede3cd, 0 0 0 6px #a6321f; }
+    .huiji__wrapper b { position: absolute; inset: 0; display: grid; place-items: center; color: #a6321f; font: 900 clamp(4rem, 9vw, 7rem)/1 "Songti SC", "SimSun", serif; }
+    .huiji__seal { position: absolute; right: -4%; bottom: 6%; display: grid; place-items: center; width: 22%; aspect-ratio: 1; background: #a6321f; color: #f8ecd8; font: 900 1.3rem/1.05 "Songti SC", "SimSun", serif; writing-mode: vertical-rl; rotate: -6deg; }
+    .door--huiji:hover .huiji__wrapper { rotate: 30deg; }
 
     /* ---- phones and narrow tablets: doors stack ---- */
     @media (max-width: 960px) {
@@ -271,6 +301,7 @@
       .door--tsuki > * { animation: rise .9s var(--ease) backwards; }
       .door--hearth > * { animation: rise .9s .15s var(--ease) backwards; }
       .door--valv > * { animation: rise .9s .3s var(--ease) backwards; }
+      .door--huiji > * { animation: rise .9s .45s var(--ease) backwards; }
       @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -352,6 +383,18 @@
           <li>Multi-page</li><li>Working tabs</li><li>Generative SVG</li>
         </ul>
         <span class="door__cta">Open the school
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <!-- Button 4: the tea house -->
+      <a class="door door--huiji" href="tea/">
+        <div class="huiji__wrapper" aria-hidden="true"><b>汇</b><span class="huiji__seal">汇记茶庄</span></div>
+        <h2 class="door__title"><span>Hui Ji</span></h2>
+        <p class="door__desc">A Shanghai tea counter as a paper collage. Pour from a 3D kettle and watch the cup darken, build a gift box, shop thirteen teas.</p>
+        <ul class="door__tags">
+          <li>Tea house, 4 pages</li><li>Three.js</li><li>3D brewing</li><li>Gift box</li>
+        </ul>
+        <span class="door__cta">Open the tea house
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </span>
       </a>

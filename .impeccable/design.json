@@ -1,3 +1,919 @@
 {
-  "designTokens": "see DESIGN.md (Valvskolan section) and skolan/css/style.css :root"
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T02:13:23Z",
+  "title": "Design System: portfolio-site (Valvskolan, Hui Ji)",
+  "extensions": {
+    "worlds": [
+      {
+        "id": "vs",
+        "name": "Valvskolan",
+        "path": "skolan/",
+        "tokens": "skolan/css/style.css :root",
+        "designSection": "DESIGN.md \"## Valvskolan\""
+      },
+      {
+        "id": "hj",
+        "name": "Hui Ji",
+        "path": "tea/",
+        "tokens": "tea/css/style.css :root",
+        "designSection": "DESIGN.md \"## Hui Ji\""
+      }
+    ],
+    "colorMeta": {
+      "hj-board": {
+        "role": "neutral",
+        "displayName": "Kraft Board",
+        "hex": "#ba8f62",
+        "canonical": "oklch(68.0% 0.080 67.1)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Page ground under the CC0 board plate.",
+        "tonalRamp": [
+          "#150800",
+          "#371f01",
+          "#5b3a11",
+          "#7f582c",
+          "#a2794d",
+          "#c49d74",
+          "#e3c3a2",
+          "#ffebd6"
+        ]
+      },
+      "hj-board-dark": {
+        "role": "neutral",
+        "displayName": "Board Edge",
+        "hex": "#9c7347",
+        "canonical": "oklch(58.7% 0.079 67.2)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Scrollbar track, darker board.",
+        "tonalRamp": [
+          "#150800",
+          "#371f01",
+          "#5b3a12",
+          "#7f582d",
+          "#a2794e",
+          "#c49d75",
+          "#e3c3a2",
+          "#ffebd6"
+        ]
+      },
+      "hj-puer": {
+        "role": "neutral",
+        "displayName": "Puer Cotton",
+        "hex": "#ede3cd",
+        "canonical": "oklch(91.8% 0.031 86.5)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Default scrap, bag receipt, chips and punches.",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a2418",
+          "#494131",
+          "#69604d",
+          "#8a816e",
+          "#ada492",
+          "#cfc8b9",
+          "#f3eee4"
+        ]
+      },
+      "hj-ticket": {
+        "role": "neutral",
+        "displayName": "Ticket Tan",
+        "hex": "#dcc193",
+        "canonical": "oklch(82.3% 0.068 80.8)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Masthead, counter ticket, default stub.",
+        "tonalRamp": [
+          "#120900",
+          "#312205",
+          "#533e18",
+          "#755d32",
+          "#977e53",
+          "#b9a279",
+          "#dac6a6",
+          "#f9edd8"
+        ]
+      },
+      "hj-news": {
+        "role": "neutral",
+        "displayName": "Newsprint Grey",
+        "hex": "#d3cdbf",
+        "canonical": "oklch(84.9% 0.020 87.5)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Clippings, brewing guide, credits.",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251d",
+          "#464237",
+          "#666155",
+          "#878275",
+          "#aaa598",
+          "#cdc9bf",
+          "#f1eee8"
+        ]
+      },
+      "hj-stain": {
+        "role": "neutral",
+        "displayName": "Tea-Stained Stock",
+        "hex": "#c99a63",
+        "canonical": "oklch(71.8% 0.091 69.9)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Stained scraps.",
+        "tonalRamp": [
+          "#160700",
+          "#391e00",
+          "#5d3900",
+          "#82571f",
+          "#a57842",
+          "#c69c6c",
+          "#e5c29b",
+          "#ffead2"
+        ]
+      },
+      "hj-kraft": {
+        "role": "neutral",
+        "displayName": "Kraft Packet",
+        "hex": "#b88a5a",
+        "canonical": "oklch(66.7% 0.085 66.7)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Kraft packet scraps.",
+        "tonalRamp": [
+          "#150700",
+          "#381e00",
+          "#5d390b",
+          "#815727",
+          "#a57849",
+          "#c69c71",
+          "#e5c29f",
+          "#ffead4"
+        ]
+      },
+      "hj-roast": {
+        "role": "secondary",
+        "displayName": "Roasted Stock",
+        "hex": "#3d2618",
+        "canonical": "oklch(29.4% 0.042 51.8)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Bag stub, toast, selected chips, gift and brewing tables.",
+        "tonalRamp": [
+          "#120905",
+          "#312117",
+          "#533c2f",
+          "#755b4c",
+          "#977c6c",
+          "#b99f90",
+          "#dac4b8",
+          "#f9ebe3"
+        ]
+      },
+      "hj-roast-2": {
+        "role": "secondary",
+        "displayName": "Roasted Stock Light",
+        "hex": "#563623",
+        "canonical": "oklch(36.6% 0.055 51.0)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Unselected punches on roast.",
+        "tonalRamp": [
+          "#130803",
+          "#341f13",
+          "#573a29",
+          "#7b5845",
+          "#9e7965",
+          "#bf9d89",
+          "#dfc2b2",
+          "#fdeae0"
+        ]
+      },
+      "hj-ink": {
+        "role": "neutral",
+        "displayName": "Graphite-Brown Ink",
+        "hex": "#1f150e",
+        "canonical": "oklch(20.6% 0.021 56.2)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Text.",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2b231e",
+          "#4a4038",
+          "#6b5e56",
+          "#8d7f77",
+          "#afa29a",
+          "#d1c7c0",
+          "#f4ede9"
+        ]
+      },
+      "hj-ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "hex": "#4a3626",
+        "canonical": "oklch(35.1% 0.039 59.7)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Secondary text.",
+        "tonalRamp": [
+          "#110905",
+          "#2f2217",
+          "#503e2f",
+          "#725c4b",
+          "#947d6c",
+          "#b6a090",
+          "#d7c5b8",
+          "#f8ece3"
+        ]
+      },
+      "hj-ink-3": {
+        "role": "neutral",
+        "displayName": "Pale Ink",
+        "hex": "#5d4532",
+        "canonical": "oklch(41.1% 0.045 59.5)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Placeholders, stacked-table labels.",
+        "tonalRamp": [
+          "#110904",
+          "#312115",
+          "#523d2c",
+          "#745b48",
+          "#977c68",
+          "#b9a08d",
+          "#dac5b5",
+          "#f9ece2"
+        ]
+      },
+      "hj-on-roast": {
+        "role": "neutral",
+        "displayName": "Text on Roast",
+        "hex": "#f1e5cc",
+        "canonical": "oklch(92.5% 0.036 85.4)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Text on roast.",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2b2417",
+          "#4a412e",
+          "#6a604b",
+          "#8c816b",
+          "#aea48f",
+          "#d1c8b7",
+          "#f3eee3"
+        ]
+      },
+      "hj-on-roast-2": {
+        "role": "neutral",
+        "displayName": "Muted Text on Roast",
+        "hex": "#d9c4a0",
+        "canonical": "oklch(82.9% 0.054 81.1)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Secondary text on roast.",
+        "tonalRamp": [
+          "#100a02",
+          "#2f230e",
+          "#4f3f23",
+          "#715e3e",
+          "#937f5e",
+          "#b5a283",
+          "#d6c7ae",
+          "#f7eddd"
+        ]
+      },
+      "hj-seal": {
+        "role": "primary",
+        "displayName": "Seal Vermilion",
+        "hex": "#a6321f",
+        "canonical": "oklch(48.9% 0.155 31.9)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "The only red: seals, current nav, focus, selection, numbers, Chinese characters.",
+        "tonalRamp": [
+          "#210000",
+          "#4e0000",
+          "#7b1404",
+          "#a73421",
+          "#ce5844",
+          "#ef816c",
+          "#ffae9b",
+          "#ffded2"
+        ]
+      },
+      "hj-seal-deep": {
+        "role": "primary",
+        "displayName": "Deep Vermilion",
+        "hex": "#872415",
+        "canonical": "oklch(41.7% 0.137 31.6)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Error text, booking stamp text.",
+        "tonalRamp": [
+          "#1f0000",
+          "#4a0701",
+          "#761f12",
+          "#9f3d2c",
+          "#c65f4d",
+          "#e78674",
+          "#ffb2a2",
+          "#ffe0d6"
+        ]
+      },
+      "hj-on-seal": {
+        "role": "neutral",
+        "displayName": "Text on Seal",
+        "hex": "#f8ecd8",
+        "canonical": "oklch(94.7% 0.029 80.7)",
+        "world": "Hui Ji (tea/)",
+        "purpose": "Text on vermilion; Chinese characters on roast.",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a2419",
+          "#494132",
+          "#6a604f",
+          "#8b816f",
+          "#aea493",
+          "#d0c8ba",
+          "#f3eee5"
+        ]
+      },
+      "vs-rock": {
+        "role": "neutral",
+        "displayName": "Whitewashed Rock",
+        "hex": "#eef0ed",
+        "canonical": "oklch(95.3% 0.005 134.9)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Page ground under the rock relief.",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242524",
+          "#414240",
+          "#60625f",
+          "#818380",
+          "#a4a6a3",
+          "#c8c9c7",
+          "#eeefed"
+        ]
+      },
+      "vs-rock-2": {
+        "role": "neutral",
+        "displayName": "Rock Panel",
+        "hex": "#e2e6e2",
+        "canonical": "oklch(92.1% 0.007 145.5)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Quiet panels.",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242624",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "vs-rock-edge": {
+        "role": "neutral",
+        "displayName": "Rock Hairline",
+        "hex": "#c7cdc9",
+        "canonical": "oklch(84.2% 0.009 157.1)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Hairlines cut into the rock.",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4340",
+          "#5d635f",
+          "#7e8480",
+          "#a1a6a3",
+          "#c6cac7",
+          "#ecefed"
+        ]
+      },
+      "vs-ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "hex": "#1b2023",
+        "canonical": "oklch(24.0% 0.009 234.1)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Text.",
+        "tonalRamp": [
+          "#090b0d",
+          "#222628",
+          "#3e4346",
+          "#5c6266",
+          "#7d8387",
+          "#a0a6aa",
+          "#c5cacd",
+          "#eceff1"
+        ]
+      },
+      "vs-ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite 2",
+        "hex": "#4b5459",
+        "canonical": "oklch(44.0% 0.014 232.0)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Secondary text.",
+        "tonalRamp": [
+          "#090c0d",
+          "#202629",
+          "#3c4348",
+          "#5a6368",
+          "#7a8489",
+          "#9ea7ac",
+          "#c3cacf",
+          "#eaeff2"
+        ]
+      },
+      "vs-ink-3": {
+        "role": "neutral",
+        "displayName": "Graphite 3",
+        "hex": "#626b70",
+        "canonical": "oklch(52.2% 0.014 231.9)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Tertiary text.",
+        "tonalRamp": [
+          "#090c0d",
+          "#202629",
+          "#3c4347",
+          "#5a6368",
+          "#7b8489",
+          "#9ea7ab",
+          "#c3cace",
+          "#ebeff2"
+        ]
+      },
+      "vs-plate": {
+        "role": "primary",
+        "displayName": "Station Plate Navy",
+        "hex": "#163563",
+        "canonical": "oklch(33.3% 0.089 258.3)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Name plates and primary buttons.",
+        "tonalRamp": [
+          "#020b1c",
+          "#102544",
+          "#26426c",
+          "#416293",
+          "#6183b7",
+          "#86a7d8",
+          "#b0cbf3",
+          "#dff0ff"
+        ]
+      },
+      "vs-board": {
+        "role": "secondary",
+        "displayName": "Departure Board",
+        "hex": "#0f1418",
+        "canonical": "oklch(18.8% 0.011 242.4)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Departure boards.",
+        "tonalRamp": [
+          "#090b0d",
+          "#222629",
+          "#3d4347",
+          "#5c6267",
+          "#7d8389",
+          "#a0a6ab",
+          "#c5cace",
+          "#eceff2"
+        ]
+      },
+      "vs-amber": {
+        "role": "secondary",
+        "displayName": "Board Amber",
+        "hex": "#ffb547",
+        "canonical": "oklch(82.4% 0.149 73.3)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Figures on departure boards.",
+        "tonalRamp": [
+          "#1b0400",
+          "#421700",
+          "#6a3100",
+          "#914f00",
+          "#b67100",
+          "#d79635",
+          "#f3bf78",
+          "#ffe8be"
+        ]
+      },
+      "vs-line-low": {
+        "role": "tertiary",
+        "displayName": "Line Green",
+        "hex": "#287a3a",
+        "canonical": "oklch(51.4% 0.126 147.6)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Years F-3.",
+        "tonalRamp": [
+          "#001100",
+          "#003006",
+          "#00511a",
+          "#227335",
+          "#489655",
+          "#72b87c",
+          "#a2daa8",
+          "#d6fad9"
+        ]
+      },
+      "vs-line-mid": {
+        "role": "tertiary",
+        "displayName": "Line Red",
+        "hex": "#d23b2e",
+        "canonical": "oklch(57.7% 0.190 29.2)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Years 4-6.",
+        "tonalRamp": [
+          "#250000",
+          "#560000",
+          "#860000",
+          "#b41a12",
+          "#dc4739",
+          "#fe7564",
+          "#ffa695",
+          "#ffdace"
+        ]
+      },
+      "vs-line-high": {
+        "role": "tertiary",
+        "displayName": "Line Blue",
+        "hex": "#1f6ec4",
+        "canonical": "oklch(53.8% 0.153 254.2)",
+        "world": "Valvskolan (skolan/)",
+        "purpose": "Years 7-9.",
+        "tonalRamp": [
+          "#000927",
+          "#002258",
+          "#004088",
+          "#0c60b4",
+          "#3883da",
+          "#65a8f9",
+          "#97cdff",
+          "#d0f2ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hj-display": {
+        "world": "Hui Ji (tea/)",
+        "displayName": "Wood Type",
+        "fontFamily": "\"League Gothic\", \"Arial Narrow\", sans-serif",
+        "fontWeight": 400,
+        "fontSize": "var(--step-5) clamp(3.4rem, 2.2rem + 5vw, 6rem)",
+        "lineHeight": 0.84,
+        "purpose": "Uppercase hero lines, page titles, section cuts, nav and stubs; headings masked with the ink-impression plate."
+      },
+      "hj-numerals": {
+        "world": "Hui Ji (tea/)",
+        "displayName": "Slab Numerals",
+        "fontFamily": "\"Alfa Slab One\", Georgia, serif",
+        "fontWeight": 400,
+        "purpose": "Big prices, timer, range outputs, step counters, years, garden numbers."
+      },
+      "hj-body": {
+        "world": "Hui Ji (tea/)",
+        "displayName": "Newsprint Serif",
+        "fontFamily": "\"Old Standard TT\", Georgia, \"Times New Roman\", serif",
+        "fontWeight": 400,
+        "fontSize": "var(--step-0) clamp(1.02rem, .97rem + .22vw, 1.16rem)",
+        "lineHeight": 1.55,
+        "purpose": "Running text; italic for notes and captions."
+      },
+      "hj-label": {
+        "world": "Hui Ji (tea/)",
+        "displayName": "Typewriter",
+        "fontFamily": "\"Courier Prime\", \"Courier New\", monospace",
+        "fontWeight": 700,
+        "purpose": "Only receipts, prices, weights, labels and data."
+      },
+      "hj-seal": {
+        "world": "Hui Ji (tea/)",
+        "displayName": "Seal Characters",
+        "fontFamily": "\"Noto Serif SC\", \"Songti SC\", \"SimSun\", serif",
+        "fontWeight": 900,
+        "purpose": "Chinese characters; text= subset regenerated by tea/tools/zh-subset.py."
+      },
+      "vs-all": {
+        "world": "Valvskolan (skolan/)",
+        "displayName": "Familjen Grotesk",
+        "fontFamily": "\"Familjen Grotesk\"",
+        "purpose": "700 for plates and headings, 400-600 for text; --step--1 to --step-5, display max 6rem."
+      },
+      "vs-mono": {
+        "world": "Valvskolan (skolan/)",
+        "displayName": "Azeret Mono",
+        "fontFamily": "\"Azeret Mono\"",
+        "purpose": "Only times and dates on boards and lists, tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hj-lift-0",
+        "world": "Hui Ji (tea/)",
+        "value": "drop-shadow(0 1px 0 rgb(40 22 10 / .18)) drop-shadow(1px 4px 5px rgb(40 22 10 / .32))",
+        "purpose": "Every scrap, stub and chip at rest (CSS filter, on ::before)."
+      },
+      {
+        "name": "hj-lift-1",
+        "world": "Hui Ji (tea/)",
+        "value": "drop-shadow(0 1px 0 rgb(40 22 10 / .14)) drop-shadow(3px 12px 12px rgb(40 22 10 / .38))",
+        "purpose": "Stub hover, counter ticket, toast."
+      },
+      {
+        "name": "hj-lift-press",
+        "world": "Hui Ji (tea/)",
+        "value": "drop-shadow(0 1px 0 rgb(40 22 10 / .25)) drop-shadow(0 1px 2px rgb(40 22 10 / .3))",
+        "purpose": "Stub active and disabled."
+      },
+      {
+        "name": "hj-cutout-cast",
+        "world": "Hui Ji (tea/)",
+        "value": "drop-shadow(5px 12px 9px rgb(40 20 8 / .45))",
+        "purpose": "3D cut-out canvases; darker rgb(0 0 0 / .5-.55) variants on roast tables."
+      },
+      {
+        "name": "hj-receipt",
+        "world": "Hui Ji (tea/)",
+        "value": "drop-shadow(-6px 0 18px rgb(31 21 14 / .35))",
+        "purpose": "Bag receipt sliding in from the right."
+      },
+      {
+        "name": "vs-sign",
+        "world": "Valvskolan (skolan/)",
+        "value": "see skolan/css/style.css",
+        "purpose": "Offset, soft shadows tinted navy or graphite."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hj-paste-lift",
+        "world": "Hui Ji (tea/)",
+        "value": "translate .12s-.14s steps(2, end)",
+        "purpose": "Stub, chip, nav and colour-scrap hover lift (-2 to -4px) and press (+1px)."
+      },
+      {
+        "name": "hj-bag-in",
+        "world": "Hui Ji (tea/)",
+        "value": ".32s steps(4, end), from translate 60% 0 rotate 3deg",
+        "purpose": "Bag receipt dialog entering."
+      },
+      {
+        "name": "hj-paste",
+        "world": "Hui Ji (tea/)",
+        "value": ".3s steps(3, end)",
+        "purpose": "Toast pasted down."
+      },
+      {
+        "name": "hj-stamp",
+        "world": "Hui Ji (tea/)",
+        "value": ".36s steps(3, end), from scale 1.6 opacity 0",
+        "purpose": "Checkout stamp landing."
+      },
+      {
+        "name": "hj-bump",
+        "world": "Hui Ji (tea/)",
+        "value": ".5s steps(3, end)",
+        "purpose": "Bag stub bump on add."
+      },
+      {
+        "name": "hj-webgl-tween",
+        "world": "Hui Ji (tea/)",
+        "value": "eased promise tweens in tea/js/stage.js; on-demand render, tweens keep ticking off-screen",
+        "purpose": "3D cut-outs; reduced motion jumps to the end."
+      },
+      {
+        "name": "vs-brush",
+        "world": "Valvskolan (skolan/)",
+        "value": "js/paint.js, once at load",
+        "purpose": "Vault painting brushing on; reduced motion shows it finished."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hj-wide",
+        "world": "Hui Ji (tea/)",
+        "value": "1100px"
+      },
+      {
+        "name": "hj-medium",
+        "world": "Hui Ji (tea/)",
+        "value": "860px"
+      },
+      {
+        "name": "hj-narrow",
+        "world": "Hui Ji (tea/)",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hui Ji Stub (ticket)",
+      "world": "Hui Ji (tea/)",
+      "kind": "button",
+      "refersTo": "stub",
+      "description": "Default button: a ticket stub that lifts on hover and pastes back on press. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
+      "html": "<button class=\"ds-hj-stub\">Add to bag<span>&#8594;</span></button>",
+      "css": ".ds-hj-stub { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .6em 1.15em .5em; border: 0; background: none; color: #1f150e; font: 400 1.4rem/1 \"League Gothic\", \"Arial Narrow\", sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; rotate: -1deg; transition: translate .12s steps(2, end); } .ds-hj-stub::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #dcc193; filter: drop-shadow(0 1px 0 rgb(40 22 10 / .18)) drop-shadow(1px 4px 5px rgb(40 22 10 / .32)); transition: filter .12s steps(2, end); } .ds-hj-stub:hover { translate: 0 -3px; } .ds-hj-stub:hover::before { filter: drop-shadow(0 1px 0 rgb(40 22 10 / .14)) drop-shadow(3px 12px 12px rgb(40 22 10 / .38)); } .ds-hj-stub:active { translate: 0 1px; } .ds-hj-stub:active::before { filter: drop-shadow(0 1px 0 rgb(40 22 10 / .25)) drop-shadow(0 1px 2px rgb(40 22 10 / .3)); } .ds-hj-stub:focus-visible { outline: 3px solid #a6321f; outline-offset: 3px; } .ds-hj-stub span { padding-left: .7em; border-left: 1.5px dashed currentColor; }"
+    },
+    {
+      "name": "Hui Ji Stub (seal)",
+      "world": "Hui Ji (tea/)",
+      "kind": "button",
+      "refersTo": "stub--seal",
+      "description": "Main action on vermilion paper. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
+      "html": "<button class=\"ds-hj-stub-seal\">Check out<span>&#8594;</span></button>",
+      "css": ".ds-hj-stub-seal { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .6em 1.15em .5em; border: 0; background: none; color: #f8ecd8; font: 400 1.4rem/1 \"League Gothic\", \"Arial Narrow\", sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; rotate: -1deg; transition: translate .12s steps(2, end); } .ds-hj-stub-seal::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #a6321f; filter: drop-shadow(0 1px 0 rgb(40 22 10 / .18)) drop-shadow(1px 4px 5px rgb(40 22 10 / .32)); transition: filter .12s steps(2, end); } .ds-hj-stub-seal:hover { translate: 0 -3px; } .ds-hj-stub-seal:hover::before { filter: drop-shadow(0 1px 0 rgb(40 22 10 / .14)) drop-shadow(3px 12px 12px rgb(40 22 10 / .38)); } .ds-hj-stub-seal:active { translate: 0 1px; } .ds-hj-stub-seal:active::before { filter: drop-shadow(0 1px 0 rgb(40 22 10 / .25)) drop-shadow(0 1px 2px rgb(40 22 10 / .3)); } .ds-hj-stub-seal:focus-visible { outline: 3px solid #a6321f; outline-offset: 3px; } .ds-hj-stub-seal span { padding-left: .7em; border-left: 1.5px dashed currentColor; }"
+    },
+    {
+      "name": "Hui Ji Filter Chip",
+      "world": "Hui Ji (tea/)",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Puer scrap chip; pressed turns roast. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
+      "html": "<button class=\"ds-hj-chip\" aria-pressed=\"false\"><span lang=\"zh\">绿</span>Green</button><button class=\"ds-hj-chip\" aria-pressed=\"true\"><span lang=\"zh\">红</span>Red</button>",
+      "css": ".ds-hj-chip { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .4em; min-height: 44px; margin: 4px; padding: .45em .85em .35em; border: 0; background: none; color: #1f150e; font: 400 1.25rem/1 \"League Gothic\", \"Arial Narrow\", sans-serif; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; rotate: -1.2deg; transition: translate .12s steps(2, end); } .ds-hj-chip::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #ede3cd; filter: drop-shadow(0 1px 0 rgb(40 22 10 / .18)) drop-shadow(1px 4px 5px rgb(40 22 10 / .32)); } .ds-hj-chip span { color: #a6321f; font-family: \"Noto Serif SC\", serif; font-weight: 900; font-size: .9em; } .ds-hj-chip:hover { translate: 0 -2px; } .ds-hj-chip:focus-visible { outline: 3px solid #a6321f; outline-offset: 3px; } .ds-hj-chip[aria-pressed=\"true\"] { color: #f1e5cc; rotate: 1deg; } .ds-hj-chip[aria-pressed=\"true\"]::before { background: #3d2618; } .ds-hj-chip[aria-pressed=\"true\"] span { color: #f8ecd8; }"
+    },
+    {
+      "name": "Hui Ji Punched Choice",
+      "world": "Hui Ji (tea/)",
+      "kind": "chip",
+      "refersTo": "punch",
+      "description": "Radio chips with a dashed inner rule; the chosen one turns roast and is punched through to the board. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
+      "html": "<fieldset class=\"ds-hj-punch\"><legend>Weight</legend><label><input type=\"radio\" name=\"w\">25 g</label><label><input type=\"radio\" name=\"w\" checked>50 g</label><label><input type=\"radio\" name=\"w\">100 g</label></fieldset>",
+      "css": ".ds-hj-punch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; } .ds-hj-punch legend { margin-bottom: 8px; padding: 0; font: 700 .88rem/1.2 \"Courier Prime\", \"Courier New\", monospace; letter-spacing: .06em; text-transform: uppercase; } .ds-hj-punch label { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .45em; min-height: 40px; padding: .45em .8em; color: #1f150e; font: 700 .88rem/1.1 \"Courier Prime\", \"Courier New\", monospace; cursor: pointer; } .ds-hj-punch label::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #ede3cd; outline: 1.5px dashed rgb(31 21 14 / .35); outline-offset: -5px; } .ds-hj-punch input { position: absolute; opacity: 0; pointer-events: none; } .ds-hj-punch label:has(input:checked) { color: #f1e5cc; } .ds-hj-punch label:has(input:checked)::before { background: #3d2618; } .ds-hj-punch label:has(input:checked)::after { content: \"\"; width: .62em; height: .62em; border-radius: 50%; background: #ba8f62; box-shadow: inset 0 1px 2px rgb(0 0 0 / .5); } .ds-hj-punch label:has(input:focus-visible) { outline: 3px solid #a6321f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hui Ji Typewriter Field",
+      "world": "Hui Ji (tea/)",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Underlined typewriter field on a paper wash; focus turns the rule vermilion.",
+      "html": "<label class=\"ds-hj-field\"><span>Name on the band</span><input type=\"text\" placeholder=\"For Mei\"></label>",
+      "css": ".ds-hj-field { display: grid; gap: 6px; max-width: 320px; padding: 16px; background: #ede3cd; } .ds-hj-field span { font: 700 .88rem/1.2 \"Courier Prime\", \"Courier New\", monospace; letter-spacing: .06em; text-transform: uppercase; color: #1f150e; } .ds-hj-field input { min-height: 46px; padding: .55em .7em; border: 0; border-bottom: 2px solid #1f150e; border-radius: 0; background: rgb(255 250 240 / .55); color: #1f150e; font: 400 1.05rem/1.3 \"Courier Prime\", \"Courier New\", monospace; caret-color: #a6321f; } .ds-hj-field input::placeholder { color: #5d4532; } .ds-hj-field input:focus { outline: none; border-bottom-color: #a6321f; background: rgb(255 250 240 / .85); }"
+    },
+    {
+      "name": "Hui Ji Nav Strip",
+      "world": "Hui Ji (tea/)",
+      "kind": "nav",
+      "refersTo": "strip",
+      "description": "Torn-ticket page tabs on puer, news and ticket stock; the current page is vermilion. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
+      "html": "<nav class=\"ds-hj-strip\"><a href=\"#\">Shop</a><a href=\"#\" aria-current=\"page\">Brew</a><a href=\"#\">Visit</a></nav>",
+      "css": ".ds-hj-strip { display: flex; rotate: .8deg; } .ds-hj-strip a { position: relative; isolation: isolate; padding: .55em 1.05em .4em; color: #1f150e; font: 400 1.5rem/1 \"League Gothic\", \"Arial Narrow\", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: translate .14s steps(2, end); } .ds-hj-strip a::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #ede3cd; filter: drop-shadow(0 1px 0 rgb(40 22 10 / .18)) drop-shadow(1px 4px 5px rgb(40 22 10 / .32)); } .ds-hj-strip a:nth-child(2)::before { background: #d3cdbf; } .ds-hj-strip a:nth-child(3)::before { background: #dcc193; } .ds-hj-strip a + a::after { content: \"\"; position: absolute; left: 0; top: 18%; bottom: 18%; border-left: 1.5px dashed rgb(31 21 14 / .4); } .ds-hj-strip a:hover { translate: 0 -3px; } .ds-hj-strip a:focus-visible { outline: 3px solid #a6321f; outline-offset: 3px; } .ds-hj-strip a[aria-current=\"page\"] { color: #f8ecd8; } .ds-hj-strip a[aria-current=\"page\"]::before { background: #a6321f; }"
+    },
+    {
+      "name": "Hui Ji Seal",
+      "world": "Hui Ji (tea/)",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "Vermilion square stamp, characters vertical-rl, read right column first. The live build roughens it with the #ink SVG filter.",
+      "html": "<span class=\"ds-hj-seal\" lang=\"zh\"><span>汇记</span></span>",
+      "css": ".ds-hj-seal { display: inline-grid; place-items: center; width: 64px; aspect-ratio: 1; background: #a6321f; color: #f8ecd8; rotate: -4deg; } .ds-hj-seal span { writing-mode: vertical-rl; height: 54px; font: 900 26px/1 \"Noto Serif SC\", \"Songti SC\", serif; text-align: center; }"
+    },
+    {
+      "name": "Hui Ji Counter Ticket",
+      "world": "Hui Ji (tea/)",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Ticket stock with a punch notch, vertical vermilion number behind a perforation, wood-type name, slab price. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
+      "html": "<article class=\"ds-hj-ticket\"><span class=\"ds-hj-ticket-no\">No. 0412</span><div><h3>Da Hong Pao <span lang=\"zh\">大红袍</span></h3><p>Wuyi rock oolong, charcoal roasted.</p><strong>$24</strong></div></article>",
+      "css": ".ds-hj-ticket { position: relative; isolation: isolate; display: grid; grid-template-columns: auto 1fr; max-width: 460px; color: #1f150e; rotate: 1.2deg; } .ds-hj-ticket::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #dcc193; filter: drop-shadow(0 1px 0 rgb(40 22 10 / .14)) drop-shadow(3px 12px 12px rgb(40 22 10 / .38)); -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 96%, #000 100%); mask: radial-gradient(circle 9px at 0 50%, transparent 96%, #000 100%); } .ds-hj-ticket-no { display: grid; place-items: center; padding: 14px 10px 14px 16px; border-right: 2px dashed rgb(31 21 14 / .45); color: #a6321f; font: 700 .78rem/1 \"Courier Prime\", \"Courier New\", monospace; letter-spacing: .16em; writing-mode: vertical-rl; rotate: 180deg; } .ds-hj-ticket div { display: grid; gap: 10px; padding: 16px 20px 18px; } .ds-hj-ticket h3 { margin: 0; font: 400 2.6rem/.86 \"League Gothic\", \"Arial Narrow\", sans-serif; text-transform: uppercase; } .ds-hj-ticket h3 span { font: 900 .62em/1 \"Noto Serif SC\", serif; color: #a6321f; } .ds-hj-ticket p { margin: 0; font: 400 1.05rem/1.45 \"Old Standard TT\", Georgia, serif; color: #4a3626; } .ds-hj-ticket strong { font: 400 2.4rem/1 \"Alfa Slab One\", Georgia, serif; font-weight: 400; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Hui Ji: The Counter Scrapbook; Valvskolan: a school under the rock",
+    "overview": "The board is the page; nothing floats on white. Every surface is a scrap of a named paper stock with its own tilt (between about -3.4deg and +3.4deg), a torn edge and a soft lift off the board. Controls are scraps too: they lift when pointed at and paste back down when pressed. The 3D objects (teapot, sachet, gift box, brewing table) are live cut-outs with a paper rim and a cast shadow, pasted among the scraps rather than shown in a viewer.\n\nDensity is high and layered: scraps overlap with negative margins and z-order, so the composition reads as an assemblage, not a grid of cards. Real paper texture comes from CC0 scans turned into darkening-only plates laid over the flat paper colours, so the palette in the tokens is exactly what the eye gets.\n\nValvskolan (skolan/): Every page is a Stockholm metro station: whitewashed bedrock, a vault painted by an artist, and signage for everything practical.",
+    "keyCharacteristics": [
+      "Kraft board ground with a scanned board plate; scraps in six paper stocks.",
+      "Torn edges with a pale fibre fringe, drawn by SVG filters on the paper layer only.",
+      "Wood-type condensed caps pressed with an uneven ink mask; typewriter for every number a customer acts on.",
+      "Seal vermilion as the single red.",
+      "Stepped, paste-and-lift motion; 3D cut-outs rendered on demand."
+    ],
+    "rules": [
+      {
+        "name": "The Only Red Rule",
+        "body": "Seal vermilion is the only red in the world. It carries seals, the current nav ticket, focus outlines, selection, caret, `accent-color`, ticket numbers, step and year numerals, range thumbs and Chinese characters on light paper. No second red, no red-orange accent.",
+        "section": "colors",
+        "world": "Hui Ji (tea/)"
+      },
+      {
+        "name": "The Exact Palette Rule",
+        "body": "Paper texture is a darkening-only plate (max alpha about 0.24) layered over a flat token colour, never a photo that recolours the stock. Each scrap varies only by plate position and a brightness \"age\" of 0.965 to 1.025. Every shipping raster in `tea/assets/paper/` carries a `*.webp.json` provenance sidecar.",
+        "section": "colors",
+        "world": "Hui Ji (tea/)"
+      },
+      {
+        "name": "The Pressed Ink Rule",
+        "body": "Every wood-type heading is masked with the ink-impression raster (`ink.webp`, generated, 300px tile) so it prints unevenly; set wood type without the mask only at nav and button sizes.",
+        "section": "hierarchy",
+        "world": "Hui Ji (tea/)"
+      },
+      {
+        "name": "The Receipt Rule",
+        "body": "Courier Prime is only for receipts, prices, weights, labels and data. Running text is never typewriter, and display numerals go to the slab, not the typewriter.",
+        "section": "hierarchy",
+        "world": "Hui Ji (tea/)"
+      },
+      {
+        "name": "The Subset Rule",
+        "body": "Noto Serif SC loads with a `text=` subset. Any page or script that adds a Chinese character must rerun `python tea/tools/zh-subset.py` to regenerate the font link.",
+        "section": "hierarchy",
+        "world": "Hui Ji (tea/)"
+      },
+      {
+        "name": "The Paper Behind Rule",
+        "body": "Paper, plate, torn edge and lift all sit in `::before` (z-index -1, `isolation: isolate`), so filters never distort the text above them.",
+        "section": "shadow vocabulary",
+        "world": "Hui Ji (tea/)"
+      },
+      {
+        "name": "Valvskolan paint rule",
+        "body": "Text never sits on paint without a solid plate or the rock behind it.",
+        "section": "colors",
+        "world": "Valvskolan (skolan/)"
+      }
+    ],
+    "dos": [
+      "Do put every surface on a named paper token with a plate, a tilt and a torn edge in `::before`.",
+      "Do keep vermilion `#a6321f` as the only red, and set Chinese characters in it on light paper.",
+      "Do use `steps()` timing for interface motion and the three lift tokens for depth.",
+      "Do overlap scraps with negative margins and z-order, and raise the hovered or focused one.",
+      "Do give every new raster a provenance `*.webp.json` and rerun `zh-subset.py` after adding Chinese text.",
+      "Do reflow data tables at 560px into labelled entries."
+    ],
+    "donts": [
+      "Don't set long running text straight on the board; the board itself carries only ink wood-type lines, short section intros and printer's-fist links, and longer text goes on a scrap.",
+      "Don't add corner radii to rectangular surfaces or use pill shapes; round only what is round in the world.",
+      "Don't use typewriter for running text or the newsprint serif for prices and weights.",
+      "Don't add a second accent colour or recolour the paper with the plates."
+    ],
+    "byWorld": {
+      "hj": {
+        "northStar": "The Counter Scrapbook",
+        "overview": "The board is the page; nothing floats on white. Every surface is a scrap of a named paper stock with its own tilt (between about -3.4deg and +3.4deg), a torn edge and a soft lift off the board. Controls are scraps too: they lift when pointed at and paste back down when pressed. The 3D objects (teapot, sachet, gift box, brewing table) are live cut-outs with a paper rim and a cast shadow, pasted among the scraps rather than shown in a viewer.\n\nDensity is high and layered: scraps overlap with negative margins and z-order, so the composition reads as an assemblage, not a grid of cards. Real paper texture comes from CC0 scans turned into darkening-only plates laid over the flat paper colours, so the palette in the tokens is exactly what the eye gets.",
+        "keyCharacteristics": [
+          "Kraft board ground with a scanned board plate; scraps in six paper stocks.",
+          "Torn edges with a pale fibre fringe, drawn by SVG filters on the paper layer only.",
+          "Wood-type condensed caps pressed with an uneven ink mask; typewriter for every number a customer acts on.",
+          "Seal vermilion as the single red.",
+          "Stepped, paste-and-lift motion; 3D cut-outs rendered on demand."
+        ],
+        "rules": [
+          {
+            "name": "The Only Red Rule",
+            "body": "Seal vermilion is the only red in the world. It carries seals, the current nav ticket, focus outlines, selection, caret, `accent-color`, ticket numbers, step and year numerals, range thumbs and Chinese characters on light paper. No second red, no red-orange accent.",
+            "section": "colors",
+            "world": "Hui Ji (tea/)"
+          },
+          {
+            "name": "The Exact Palette Rule",
+            "body": "Paper texture is a darkening-only plate (max alpha about 0.24) layered over a flat token colour, never a photo that recolours the stock. Each scrap varies only by plate position and a brightness \"age\" of 0.965 to 1.025. Every shipping raster in `tea/assets/paper/` carries a `*.webp.json` provenance sidecar.",
+            "section": "colors",
+            "world": "Hui Ji (tea/)"
+          },
+          {
+            "name": "The Pressed Ink Rule",
+            "body": "Every wood-type heading is masked with the ink-impression raster (`ink.webp`, generated, 300px tile) so it prints unevenly; set wood type without the mask only at nav and button sizes.",
+            "section": "hierarchy",
+            "world": "Hui Ji (tea/)"
+          },
+          {
+            "name": "The Receipt Rule",
+            "body": "Courier Prime is only for receipts, prices, weights, labels and data. Running text is never typewriter, and display numerals go to the slab, not the typewriter.",
+            "section": "hierarchy",
+            "world": "Hui Ji (tea/)"
+          },
+          {
+            "name": "The Subset Rule",
+            "body": "Noto Serif SC loads with a `text=` subset. Any page or script that adds a Chinese character must rerun `python tea/tools/zh-subset.py` to regenerate the font link.",
+            "section": "hierarchy",
+            "world": "Hui Ji (tea/)"
+          },
+          {
+            "name": "The Paper Behind Rule",
+            "body": "Paper, plate, torn edge and lift all sit in `::before` (z-index -1, `isolation: isolate`), so filters never distort the text above them.",
+            "section": "shadow vocabulary",
+            "world": "Hui Ji (tea/)"
+          }
+        ],
+        "dos": [
+          "Do put every surface on a named paper token with a plate, a tilt and a torn edge in `::before`.",
+          "Do keep vermilion `#a6321f` as the only red, and set Chinese characters in it on light paper.",
+          "Do use `steps()` timing for interface motion and the three lift tokens for depth.",
+          "Do overlap scraps with negative margins and z-order, and raise the hovered or focused one.",
+          "Do give every new raster a provenance `*.webp.json` and rerun `zh-subset.py` after adding Chinese text.",
+          "Do reflow data tables at 560px into labelled entries."
+        ],
+        "donts": [
+          "Don't set long running text straight on the board; the board itself carries only ink wood-type lines, short section intros and printer's-fist links, and longer text goes on a scrap.",
+          "Don't add corner radii to rectangular surfaces or use pill shapes; round only what is round in the world.",
+          "Don't use typewriter for running text or the newsprint serif for prices and weights.",
+          "Don't add a second accent colour or recolour the paper with the plates."
+        ]
+      },
+      "vs": {
+        "northStar": "A school under the rock",
+        "overview": "Every page is a Stockholm metro station: whitewashed bedrock, a vault painted by an artist, and signage for everything practical.",
+        "rules": [
+          {
+            "name": "Valvskolan paint rule",
+            "body": "Text never sits on paint without a solid plate or the rock behind it.",
+            "section": "colors"
+          }
+        ],
+        "shapeAndDepth": "Signs are rectangles with 8-14px radii, never pills (chips are the only round controls). Shadows are offset and soft, tinted navy or graphite."
+      }
+    }
+  }
 }
