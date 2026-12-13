@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T02:13:23Z",
-  "title": "Design System: portfolio-site (Valvskolan, Hui Ji)",
+  "generatedAt": "2026-12-13T21:42:46Z",
+  "title": "Design System: portfolio-site (Valvskolan, Hui Ji, Hearthnet)",
   "extensions": {
     "worlds": [
       {
@@ -17,6 +17,14 @@
         "path": "tea/",
         "tokens": "tea/css/style.css :root",
         "designSection": "DESIGN.md \"## Hui Ji\""
+      },
+      {
+        "id": "hn",
+        "name": "Hearthnet",
+        "path": "hearthnet/",
+        "tokens": "hearthnet/css/style.css :root",
+        "alsoIn": "index.html .door--hearth (hub card, literal values)",
+        "designSection": "DESIGN.md \"## Hearthnet\""
       }
     ],
     "colorMeta": {
@@ -541,6 +549,166 @@
           "#97cdff",
           "#d0f2ff"
         ]
+      },
+      "hn-k": {
+        "role": "neutral",
+        "displayName": "Screen Black",
+        "hex": "#000000",
+        "canonical": "oklch(0.0% 0 0)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--k",
+        "purpose": "The screen: page ground, Fastext ground, text on every coloured band, key and button.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-w": {
+        "role": "neutral",
+        "displayName": "Teletext White",
+        "hex": "#ffffff",
+        "canonical": "oklch(100.0% 0 0)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--w",
+        "purpose": "Running text, header row, text on blue; disabled outline and receipt total rule.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-y": {
+        "role": "primary",
+        "displayName": "Teletext Yellow",
+        "hex": "#ffff00",
+        "canonical": "oklch(96.8% 0.211 109.8)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--y",
+        "purpose": "Page numbers, figures, clock, strong, focus, selection, caret, checked boxes, range thumbs, third Fastext key.",
+        "tonalRamp": [
+          "#0c0c00",
+          "#272700",
+          "#454500",
+          "#666600",
+          "#888803",
+          "#acac04",
+          "#cfd15e",
+          "#f3f69b"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-c": {
+        "role": "primary",
+        "displayName": "Teletext Cyan",
+        "hex": "#00ffff",
+        "canonical": "oklch(90.5% 0.155 194.8)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--c",
+        "purpose": "Links, labels, captions, em, default button, current page tab, dot leaders, placeholders, fourth Fastext key.",
+        "tonalRamp": [
+          "#000e0e",
+          "#012c2c",
+          "#034c4c",
+          "#057070",
+          "#059595",
+          "#0ebcbc",
+          "#69dfde",
+          "#b4fffd"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-r": {
+        "role": "secondary",
+        "displayName": "Teletext Red",
+        "hex": "#ff0000",
+        "canonical": "oklch(62.8% 0.258 29.2)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--r",
+        "purpose": "First Fastext key and primary action, errors, not-in-service message, invalid underline.",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0100",
+          "#810101",
+          "#b31a12",
+          "#dc4739",
+          "#fa7867",
+          "#feb3a7",
+          "#ffe9e5"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-g": {
+        "role": "secondary",
+        "displayName": "Teletext Green",
+        "hex": "#00ff00",
+        "canonical": "oklch(86.6% 0.295 142.5)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--g",
+        "purpose": "Confirmations, searching counter, open forum thread, + ticks, second Fastext key.",
+        "tonalRamp": [
+          "#001000",
+          "#002f00",
+          "#005200",
+          "#007700",
+          "#269c22",
+          "#61be5b",
+          "#92e08c",
+          "#ccffc7"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-m": {
+        "role": "tertiary",
+        "displayName": "Teletext Magenta",
+        "hex": "#ff00ff",
+        "canonical": "oklch(70.2% 0.322 328.4)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--m",
+        "purpose": "Names and places, chat room frame.",
+        "tonalRamp": [
+          "#190019",
+          "#410041",
+          "#6c0d6c",
+          "#962a95",
+          "#bb50b9",
+          "#db7cd7",
+          "#faa8f6",
+          "#fee5fc"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
+      },
+      "hn-b": {
+        "role": "tertiary",
+        "displayName": "Teletext Blue",
+        "hex": "#0000ff",
+        "canonical": "oklch(45.2% 0.313 264.1)",
+        "world": "Hearthnet (hearthnet/)",
+        "token": "--b",
+        "purpose": "Background only: bands, fields, chips, stations, receipt, hover rows. Never text.",
+        "tonalRamp": [
+          "#000036",
+          "#021866",
+          "#123696",
+          "#2756ca",
+          "#467af1",
+          "#77a2fe",
+          "#afc9fe",
+          "#e7effe"
+        ],
+        "note": "Ramp is for the panel strip only; the world uses each colour at full strength, never a tint."
       }
     },
     "typographyMeta": {
@@ -594,6 +762,30 @@
         "displayName": "Azeret Mono",
         "fontFamily": "\"Azeret Mono\"",
         "purpose": "Only times and dates on boards and lists, tabular figures."
+      },
+      "hn-double": {
+        "world": "Hearthnet (hearthnet/)",
+        "displayName": "Double Height",
+        "fontFamily": "\"Bedstead Double\", \"Bedstead\", monospace",
+        "fontWeight": 400,
+        "fontSize": "2rem",
+        "lineHeight": 1.25,
+        "purpose": "Half-width cut of Bedstead set at 2em: one-line offers, section headings, tariff names and prices, quote total, counter digits."
+      },
+      "hn-body": {
+        "world": "Hearthnet (hearthnet/)",
+        "displayName": "Bedstead",
+        "fontFamily": "\"Bedstead\", \"Courier New\", monospace",
+        "fontWeight": 400,
+        "fontSize": "1rem (root clamp(15.5px, .55vw + 12px, 21px))",
+        "lineHeight": "1.35rem (--row)",
+        "purpose": "Every glyph: body, labels, band headings, buttons. One weight, tabular figures, no smoothing. Public domain, provenance in hearthnet/assets/fonts/README.txt."
+      },
+      "hn-mosaic-title": {
+        "world": "Hearthnet (hearthnet/)",
+        "displayName": "Mosaic Title",
+        "fontFamily": "Bedstead rasterised at 10px to sextant blocks on canvas",
+        "purpose": "HEARTHNET logo and page titles (data-mosaic-title, scale 1-2, yellow on black by default)."
       }
     },
     "shadows": [
@@ -632,6 +824,12 @@
         "world": "Valvskolan (skolan/)",
         "value": "see skolan/css/style.css",
         "purpose": "Offset, soft shadows tinted navy or graphite."
+      },
+      {
+        "name": "hn-none",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "none",
+        "purpose": "Flat: no shadows. 2px lines are drawn with inset box-shadow (disabled outline, webring ring, selected swatch, receipt total, invalid underline)."
       }
     ],
     "motion": [
@@ -676,6 +874,36 @@
         "world": "Valvskolan (skolan/)",
         "value": "js/paint.js, once at load",
         "purpose": "Vault painting brushing on; reduced motion shows it finished."
+      },
+      {
+        "name": "hn-rows",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "clip-path inset 100% -> 0, .7s steps(14, end)",
+        "purpose": "The page arriving row by row (html.motion only)."
+      },
+      {
+        "name": "hn-search",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "9 frames, 45ms apart, then navigate",
+        "purpose": "Header counter rolling through page numbers in green while fetching a page."
+      },
+      {
+        "name": "hn-subpages",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "7000ms interval, Hold pauses",
+        "purpose": "Rotating guestbook subpages on 100."
+      },
+      {
+        "name": "hn-marquee",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "12s linear, 3 iterations",
+        "purpose": "Decorator preview marquee; pauses with the preview."
+      },
+      {
+        "name": "hn-reduced",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "no motion class; animation and transition none",
+        "purpose": "Reduced motion: pages load directly, no search roll, no row build."
       }
     ],
     "breakpoints": [
@@ -693,6 +921,26 @@
         "name": "hj-narrow",
         "world": "Hui Ji (tea/)",
         "value": "560px"
+      },
+      {
+        "name": "hn-split",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "62rem (min-width)"
+      },
+      {
+        "name": "hn-footer",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "52rem (min-width)"
+      },
+      {
+        "name": "hn-fastext-short",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "40rem (max-width)"
+      },
+      {
+        "name": "hn-forum-narrow",
+        "world": "Hearthnet (hearthnet/)",
+        "value": "30rem (max-width)"
       }
     ]
   },
@@ -768,10 +1016,82 @@
       "description": "Ticket stock with a punch notch, vertical vermilion number behind a perforation, wood-type name, slab price. Torn edges come from SVG filters #tear-a/b/c in the page; the snippet omits them.",
       "html": "<article class=\"ds-hj-ticket\"><span class=\"ds-hj-ticket-no\">No. 0412</span><div><h3>Da Hong Pao <span lang=\"zh\">大红袍</span></h3><p>Wuyi rock oolong, charcoal roasted.</p><strong>$24</strong></div></article>",
       "css": ".ds-hj-ticket { position: relative; isolation: isolate; display: grid; grid-template-columns: auto 1fr; max-width: 460px; color: #1f150e; rotate: 1.2deg; } .ds-hj-ticket::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #dcc193; filter: drop-shadow(0 1px 0 rgb(40 22 10 / .14)) drop-shadow(3px 12px 12px rgb(40 22 10 / .38)); -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 96%, #000 100%); mask: radial-gradient(circle 9px at 0 50%, transparent 96%, #000 100%); } .ds-hj-ticket-no { display: grid; place-items: center; padding: 14px 10px 14px 16px; border-right: 2px dashed rgb(31 21 14 / .45); color: #a6321f; font: 700 .78rem/1 \"Courier Prime\", \"Courier New\", monospace; letter-spacing: .16em; writing-mode: vertical-rl; rotate: 180deg; } .ds-hj-ticket div { display: grid; gap: 10px; padding: 16px 20px 18px; } .ds-hj-ticket h3 { margin: 0; font: 400 2.6rem/.86 \"League Gothic\", \"Arial Narrow\", sans-serif; text-transform: uppercase; } .ds-hj-ticket h3 span { font: 900 .62em/1 \"Noto Serif SC\", serif; color: #a6321f; } .ds-hj-ticket p { margin: 0; font: 400 1.05rem/1.45 \"Old Standard TT\", Georgia, serif; color: #4a3626; } .ds-hj-ticket strong { font: 400 2.4rem/1 \"Alfa Slab One\", Georgia, serif; font-weight: 400; }"
+    },
+    {
+      "name": "Hearthnet Button",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "button",
+      "refersTo": "btn",
+      "description": "Default key: cyan with black text; hover white, active yellow, focus 2px yellow outline.",
+      "html": "<div class=\"ds-hn-scr\"><button class=\"ds-hn-btn\">See our work <span>300</span></button></div>",
+      "css": ".ds-hn-scr { background: #000; padding: 24px; } .ds-hn-btn { display: inline-flex; gap: 1ch; min-height: 48px; padding: 12px 2ch; border: 0; border-radius: 0; background: #0ff; color: #000; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; cursor: pointer; } .ds-hn-btn:hover { background: #fff; } .ds-hn-btn:active { background: #ff0; } .ds-hn-btn:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hearthnet Primary Button (red)",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "button",
+      "refersTo": "btn btn--r",
+      "description": "The primary action, Start a community, on the red Fastext colour.",
+      "html": "<div class=\"ds-hn-scr\"><a class=\"ds-hn-btn-r\" href=\"#\">Start a community <span>501</span></a></div>",
+      "css": ".ds-hn-scr { background: #000; padding: 24px; } .ds-hn-btn-r { display: inline-flex; gap: 1ch; min-height: 48px; padding: 12px 2ch; align-items: baseline; border-radius: 0; background: #f00; color: #000; text-decoration: none; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; } .ds-hn-btn-r:hover { background: #fff; } .ds-hn-btn-r:active { background: #ff0; } .ds-hn-btn-r:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hearthnet Colour Band",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "Heading, rule and container: blue with white text by default, other colours with black text; page number at the right.",
+      "html": "<div class=\"ds-hn-scr\"><h2 class=\"ds-hn-band\"><span>Studio news</span><span class=\"n\">400</span></h2><h2 class=\"ds-hn-band ds-hn-band-y\"><span>Index</span><span class=\"n\">Page</span></h2></div>",
+      "css": ".ds-hn-scr { background: #000; padding: 24px; display: grid; gap: 24px; } .ds-hn-band { display: flex; gap: 2ch; margin: 0; padding: 2px 1ch; background: #00f; color: #fff; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; } .ds-hn-band .n { margin-left: auto; color: #ff0; } .ds-hn-band-y { background: #ff0; color: #000; } .ds-hn-band-y .n { color: #000; }"
+    },
+    {
+      "name": "Hearthnet Fastext Bar",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "nav",
+      "refersTo": "fastext",
+      "description": "Four coloured keys at the foot of every page; hover floods the key with its colour.",
+      "html": "<nav class=\"ds-hn-fx\"><a class=\"r\" href=\"#\">Start <b>501</b></a><a class=\"g\" href=\"#\">Build <b>200</b></a><a class=\"y\" href=\"#\">Work <b>300</b></a><a class=\"c\" href=\"#\">Guests <b>600</b></a></nav>",
+      "css": ".ds-hn-fx { display: flex; justify-content: space-between; gap: 2ch; padding: 0 2ch; background: #000; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; } .ds-hn-fx a { display: flex; align-items: center; gap: 1ch; min-height: 48px; padding: 0 .5ch; text-decoration: none; } .ds-hn-fx a::before { content: \"\"; width: 1ch; height: 24px; background: currentColor; } .ds-hn-fx b { font-weight: 400; color: #ff0; } .ds-hn-fx a:hover { background: currentColor; } .ds-hn-fx a:hover::before { background: #000; } .ds-hn-fx a:hover span, .ds-hn-fx a:hover b { color: #000; } .ds-hn-fx a:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; } .ds-hn-fx .r { color: #f00; } .ds-hn-fx .g { color: #0f0; } .ds-hn-fx .y { color: #ff0; } .ds-hn-fx .c { color: #0ff; }"
+    },
+    {
+      "name": "Hearthnet Index List",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "nav",
+      "refersTo": "index",
+      "description": "Label, cyan dot leader, yellow page number; hover paints the row blue.",
+      "html": "<ul class=\"ds-hn-idx\"><li><a href=\"#\"><span class=\"t\">What we build</span><span class=\"d\"></span><span class=\"n\">200</span></a></li><li><a href=\"#\"><span class=\"t\">Sign the guestbook</span><span class=\"d\"></span><span class=\"n\">600</span></a></li></ul>",
+      "css": ".ds-hn-idx { margin: 0; padding: 24px; list-style: none; background: #000; max-width: 40ch; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; } .ds-hn-idx a { display: flex; gap: 1ch; color: #fff; text-decoration: none; } .ds-hn-idx a:hover { background: #00f; } .ds-hn-idx a:hover .t { text-decoration: underline 2px; } .ds-hn-idx a:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; } .ds-hn-idx .d { flex: 1; overflow: hidden; white-space: nowrap; color: #0ff; } .ds-hn-idx .d::after { content: \"........................................\"; } .ds-hn-idx .n { color: #ff0; }"
+    },
+    {
+      "name": "Hearthnet Field",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Blue cell, white text, cyan label and placeholder; focus 2px yellow outline.",
+      "html": "<div class=\"ds-hn-scr\"><label class=\"ds-hn-fl\"><span>Your name</span><input placeholder=\"Ingrid\"></label></div>",
+      "css": ".ds-hn-scr { background: #000; padding: 24px; } .ds-hn-fl { display: grid; gap: 6px; max-width: 36ch; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; } .ds-hn-fl span { color: #0ff; } .ds-hn-fl input { min-height: 38px; padding: 6px 1ch; border: 0; border-radius: 0; background: #00f; color: #fff; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; caret-color: #ff0; } .ds-hn-fl input::placeholder { color: #0ff; opacity: 1; } .ds-hn-fl input:focus { outline: 2px solid #ff0; outline-offset: 0; }"
+    },
+    {
+      "name": "Hearthnet Segmented Choice",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "chip",
+      "refersTo": "seg",
+      "description": "Blue one-row chips; the pressed one turns cyan with black text.",
+      "html": "<div class=\"ds-hn-scr\"><div class=\"ds-hn-seg\"><button aria-pressed=\"true\">EUR</button><button aria-pressed=\"false\">SEK</button></div></div>",
+      "css": ".ds-hn-scr { background: #000; padding: 24px; } .ds-hn-seg { display: inline-flex; gap: 1ch; } .ds-hn-seg button { min-height: 24px; padding: 0 1ch; border: 0; border-radius: 0; background: #00f; color: #fff; font: 400 18px/24px \"Bedstead\", \"Courier New\", monospace; cursor: pointer; } .ds-hn-seg button[aria-pressed=\"true\"] { background: #0ff; color: #000; } .ds-hn-seg button:focus-visible { outline: 2px solid #ff0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hearthnet Double Height",
+      "world": "Hearthnet (hearthnet/)",
+      "kind": "custom",
+      "refersTo": "dh",
+      "description": "Double-height heading from the half-width cut set at 2em.",
+      "html": "<div class=\"ds-hn-scr\"><h2 class=\"ds-hn-dh\">Social networks, grown by hand.</h2></div>",
+      "css": ".ds-hn-scr { background: #000; padding: 24px; } .ds-hn-dh { margin: 0; color: #0ff; font: 400 36px/1.25 \"Bedstead Double\", \"Bedstead\", monospace; text-wrap: balance; }"
     }
   ],
   "narrative": {
-    "northStar": "Hui Ji: The Counter Scrapbook; Valvskolan: a school under the rock",
+    "northStar": "Hui Ji: The Counter Scrapbook; Valvskolan: a school under the rock; Hearthnet: Page 100, On Air",
     "overview": "The board is the page; nothing floats on white. Every surface is a scrap of a named paper stock with its own tilt (between about -3.4deg and +3.4deg), a torn edge and a soft lift off the board. Controls are scraps too: they lift when pointed at and paste back down when pressed. The 3D objects (teapot, sachet, gift box, brewing table) are live cut-outs with a paper rim and a cast shadow, pasted among the scraps rather than shown in a viewer.\n\nDensity is high and layered: scraps overlap with negative margins and z-order, so the composition reads as an assemblage, not a grid of cards. Real paper texture comes from CC0 scans turned into darkening-only plates laid over the flat paper colours, so the palette in the tokens is exactly what the eye gets.\n\nValvskolan (skolan/): Every page is a Stockholm metro station: whitewashed bedrock, a vault painted by an artist, and signage for everything practical.",
     "keyCharacteristics": [
       "Kraft board ground with a scanned board plate; scraps in six paper stocks.",
@@ -822,6 +1142,42 @@
         "body": "Text never sits on paint without a solid plate or the rock behind it.",
         "section": "colors",
         "world": "Valvskolan (skolan/)"
+      },
+      {
+        "name": "The Eight Colours Rule",
+        "body": "Only `#000 #f00 #0f0 #ff0 #00f #f0f #0ff #fff`, always at full strength. No grey, no tint, no opacity, no gradient, no glow, in CSS, in canvas art or in the hub card.",
+        "section": "colors",
+        "world": "Hearthnet (hearthnet/)"
+      },
+      {
+        "name": "The Blue Is Ground Rule",
+        "body": "Blue never carries text or lines; it is a band, field or row background with white or yellow text on it (blue on black is unreadable). Every other band takes black text.",
+        "section": "colors",
+        "world": "Hearthnet (hearthnet/)"
+      },
+      {
+        "name": "The Colour Is Emphasis Rule",
+        "body": "`strong` is yellow and `em` is cyan, both at weight 400 and upright. Links in running text keep a 2px underline, because cyan alone sits too close to white.",
+        "section": "colors",
+        "world": "Hearthnet (hearthnet/)"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "One family, one weight (400), one size for text and 2rem for double height. Hierarchy comes from double height, bands and colour, never from bold, italics or intermediate sizes.",
+        "section": "typography",
+        "world": "Hearthnet (hearthnet/)"
+      },
+      {
+        "name": "The Cell Rule",
+        "body": "Measure in `ch` and `--row`: widths, gaps (1ch, 2ch, 4ch), paddings and grid columns are whole or half character cells, so text and mosaics stay on one grid.",
+        "section": "typography",
+        "world": "Hearthnet (hearthnet/)"
+      },
+      {
+        "name": "The No Depth Rule",
+        "body": "No drop shadows, no glows, no blur, no stacked offsets; a surface is either a solid colour or the black screen.",
+        "section": "elevation & depth",
+        "world": "Hearthnet (hearthnet/)"
       }
     ],
     "dos": [
@@ -913,6 +1269,71 @@
           }
         ],
         "shapeAndDepth": "Signs are rectangles with 8-14px radii, never pills (chips are the only round controls). Shadows are offset and soft, tinted navy or graphite."
+      },
+      "hn": {
+        "northStar": "Page 100, On Air",
+        "overview": "The screen is the page. One centred TV holds a 40-column character grid measured in `ch`, two 40-column pages side by side when there is room, and everything is set in one teletext face at one weight. Structure comes from full-strength colour bands, not lines, boxes or cards; pictures are 2x3 sextant mosaics drawn on canvas from palette digits, never photographs or vectors. The service behaves like one: you type a page number anywhere, the header counter runs through pages while it searches, and the page arrives row by row; the four Fastext keys sit fixed at the foot of every page.\n\nDensity is a teletext page's: one row height for everything, no extra leading, no section padding beyond whole rows. Emphasis is colour, never weight or slant.",
+        "keyCharacteristics": [
+          "True black ground and the eight SAA5050 colours at full strength; no greys, tints, gradients or transparency.",
+          "Bedstead (public-domain SAA5050 revival) for every glyph, one weight; double height from its half-width cut set at 2em.",
+          "Colour bands as headings, rules and containers; blue only as a background.",
+          "Mosaic pictures and titles rendered crisp on canvas from palette digits.",
+          "Page numbers as navigation: header input, digits typed anywhere, index dot leaders, the Fastext bar."
+        ],
+        "rules": [
+          {
+            "name": "The Eight Colours Rule",
+            "body": "Only `#000 #f00 #0f0 #ff0 #00f #f0f #0ff #fff`, always at full strength. No grey, no tint, no opacity, no gradient, no glow, in CSS, in canvas art or in the hub card.",
+            "section": "colors",
+            "world": "Hearthnet (hearthnet/)"
+          },
+          {
+            "name": "The Blue Is Ground Rule",
+            "body": "Blue never carries text or lines; it is a band, field or row background with white or yellow text on it (blue on black is unreadable). Every other band takes black text.",
+            "section": "colors",
+            "world": "Hearthnet (hearthnet/)"
+          },
+          {
+            "name": "The Colour Is Emphasis Rule",
+            "body": "`strong` is yellow and `em` is cyan, both at weight 400 and upright. Links in running text keep a 2px underline, because cyan alone sits too close to white.",
+            "section": "colors",
+            "world": "Hearthnet (hearthnet/)"
+          },
+          {
+            "name": "The One Face Rule",
+            "body": "One family, one weight (400), one size for text and 2rem for double height. Hierarchy comes from double height, bands and colour, never from bold, italics or intermediate sizes.",
+            "section": "typography",
+            "world": "Hearthnet (hearthnet/)"
+          },
+          {
+            "name": "The Cell Rule",
+            "body": "Measure in `ch` and `--row`: widths, gaps (1ch, 2ch, 4ch), paddings and grid columns are whole or half character cells, so text and mosaics stay on one grid.",
+            "section": "typography",
+            "world": "Hearthnet (hearthnet/)"
+          },
+          {
+            "name": "The No Depth Rule",
+            "body": "No drop shadows, no glows, no blur, no stacked offsets; a surface is either a solid colour or the black screen.",
+            "section": "elevation & depth",
+            "world": "Hearthnet (hearthnet/)"
+          }
+        ],
+        "dos": [
+          "Do use only the eight tokens `--k --r --g --y --b --m --c --w`, at full strength, in CSS and in mosaic art.",
+          "Do head every section with a colour band and give it its page number.",
+          "Do measure in `ch` and `--row` and keep text on the 40-column grid.",
+          "Do mark emphasis with colour: yellow for figures and `strong`, cyan for links, labels and `em`, magenta for names.",
+          "Do draw pictures as mosaics through `mosaic-art.py` (two colours per 2x3 cell) and titles with `data-mosaic-title`.",
+          "Do route every internal link through a page number and keep the Fastext bar on every page."
+        ],
+        "donts": [
+          "Don't use greys, tints, opacity, gradients, glows or shadows; a surface is a solid teletext colour or black.",
+          "Don't set text or lines in blue.",
+          "Don't use bold, italic or any size other than 1rem and double height's 2rem.",
+          "Don't round a corner or draw a four-sided box; frame with bands and thick colour bars.",
+          "Don't use photographs, SVG illustration or smooth-scaled images; pictures are mosaics."
+        ],
+        "divergenceFromContract": "Where the build differs from the direction contract (the code wins): the hero computer is drawn in the eight colours (white body), not beige; the red primary action and Fastext key go to 501, not 500; double height is a separate half-width cut of Bedstead set at 2em; panels, the chat room and the open forum thread are framed with thick colour bars above and below as well as bands; and the decorator marquee scrolls linearly rather than in steps."
       }
     }
   }

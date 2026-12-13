@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What we build — Hearthnet</title>
+  <meta name="description" content="Guestbooks, webrings, forums, homepages, chat rooms and newsletters, each with a working demo. Hearthnet is a fictional studio; a concept site by Zakharii.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bedstead.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bedstead-double.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="200">
+  <a class="skip-link" href="#main">Skip to the page</a>
+
+  <div class="tv">
+    <div class="credit">
+      <a href="../">&larr; All projects</a>
+      <p>Made by <strong>zakharii</strong> &middot; <a href="https://github.com/qp5048/Tsuki-Yatai/tree/main/hearthnet" target="_blank" rel="noopener">Source</a></p>
+    </div>
+
+    <header class="hdr">
+      <div class="hdr__p">
+        <label for="page-no">P<span class="sr-only">age number, type 100 to 600 to go there</span></label>
+        <input class="hdr__num" id="page-no" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" value="200">
+      </div>
+      <p class="hdr__name"><a href="index.html">HEARTHNET</a> 200</p>
+      <p class="hdr__date"></p>
+      <p class="hdr__clock" aria-hidden="true"></p>
+      <p class="hdr__msg" role="status" aria-live="polite"></p>
+    </header>
+
+    <nav class="pages" aria-label="Pages">
+      <a href="index.html"><span>100</span> Start</a>
+      <a href="build.html" aria-current="page"><span>200</span> What we build</a>
+      <a href="work.html"><span>300</span> Communities</a>
+      <a href="studio.html"><span>400</span> Studio</a>
+      <a href="prices.html"><span>500</span> Prices</a>
+      <a href="guestbook.html"><span>600</span> Guestbook</a>
+    </nav>
+
+    <main id="main" class="screen">
+      <h1 class="title-mosaic" data-mosaic-title="WHAT WE BUILD" data-colour="c" data-scale="1"><span class="sr-only">What we build</span></h1>
+      <p class="band"><span>Six things the early web got right</span><span class="num">201&ndash;206</span></p>
+      <p class="lead">Each subpage below is a working sample, not a picture of one. Try them: they keep what you do in your own browser.</p>
+      <nav class="subnav" aria-label="Subpages">
+        <a href="#p201"><span>201</span> Guestbooks</a>
+        <a href="#p202"><span>202</span> Webrings</a>
+        <a href="#p203"><span>203</span> Forums</a>
+        <a href="#p204"><span>204</span> Homepages</a>
+        <a href="#p205"><span>205</span> Chat rooms</a>
+        <a href="#p206"><span>206</span> Newsletters</a>
+      </nav>
+
+      <!-- 201 Guestbooks -->
+      <section class="sub" id="p201" data-sub="201" aria-labelledby="t201">
+        <p class="band band--y"><span>Guestbooks</span><span class="num">201</span></p>
+        <div class="split">
+          <div class="stack">
+            <div class="sub__head">
+              <canvas class="mosaic" data-art="icon-guestbook" aria-hidden="true"></canvas>
+              <h2 class="dh dh--y" id="t201">A page for a kind word.</h2>
+            </div>
+            <p>Visitors leave a message and a hometown. You moderate, everyone reads, nothing is ranked. It is the friendliest front door a community can have.</p>
+            <ul class="ticks">
+              <li>Newest first, always</li>
+              <li>Moderation queue for the first post of a new name</li>
+              <li>Export to a plain text file any day</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <p class="c">Latest in our own guestbook:</p>
+            <ol class="entries" id="gb-preview"></ol>
+            <a class="btn btn--y" href="guestbook.html">Sign it <span class="no">600</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 202 Webrings -->
+      <section class="sub" id="p202" data-sub="202" aria-labelledby="t202">
+        <p class="band band--c"><span>Webrings</span><span class="num">202</span></p>
+        <div class="split">
+          <div class="stack">
+            <div class="sub__head">
+              <canvas class="mosaic" data-art="icon-webring" aria-hidden="true"></canvas>
+              <h2 class="dh dh--c" id="t202">Hop to the next site, no search engine needed.</h2>
+            </div>
+            <p>A webring links sites that share a hobby. Each member puts the ring's bar on their page; readers go round from one to the next. We host the ring, check new members and fix broken links.</p>
+            <p class="note">This is the Gardening Ring, eight homepages around Mossboard. Every site on it is invented.</p>
+          </div>
+          <div class="ring-map">
+            <div class="ring-map__grid" id="ring-map" role="group" aria-label="Gardening Ring, eight member sites"></div>
+            <div class="ring-site panel" id="ring-site" aria-live="polite"></div>
+            <div class="ring-ctl">
+              <button class="btn btn--line" type="button" id="ring-prev">&larr; Previous</button>
+              <button class="btn btn--line" type="button" id="ring-random">Random</button>
+              <button class="btn" type="button" id="ring-next">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 203 Forums -->
+      <section class="sub" id="p203" data-sub="203" aria-labelledby="t203">
+        <p class="band band--g"><span>Forums and boards</span><span class="num">203</span></p>
+        <div class="split">
+          <div class="stack">
+            <div class="sub__head">
+              <canvas class="mosaic" data-art="icon-forum" aria-hidden="true"></canvas>
+              <h2 class="dh dh--g" id="t203">Threads that stay put.</h2>
+            </div>
+            <p>Threads sorted by their last reply, never by "engagement". Your best conversations are still at the same address in ten years, and the search finds them.</p>
+            <p class="note">A sample of Mossboard's board. Open a thread to read it.</p>
+          </div>
+          <div class="stack stack--tight">
+            <div class="threads__head band band--g" aria-hidden="true"><span>Thread</span><span>Re</span><span class="who">Last post</span></div>
+            <div class="threads" id="threads"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 204 Homepages -->
+      <section class="sub" id="p204" data-sub="204" aria-labelledby="t204">
+        <p class="band band--m"><span>Personal homepages</span><span class="num">204</span></p>
+        <div class="sub__head">
+          <canvas class="mosaic" data-art="icon-homepage" aria-hidden="true"></canvas>
+          <h2 class="dh dh--m" id="t204">Every member gets a page to decorate.</h2>
+        </div>
+        <p class="lead">Yes, with a background tile, if they insist. Make one here: it is saved in your browser.</p>
+        <div class="deco">
+          <form id="deco-form">
+            <div class="field-row">
+              <label for="deco-name">Your homepage is called</label>
+              <input class="field" id="deco-name" name="homepage" type="text" maxlength="28" autocomplete="off" value="Ingrid's tomato corner">
+            </div>
+            <div class="fs" role="group" aria-labelledby="grp-build-3">
+              <p class="legend" id="grp-build-3">Background tile</p>
+              <div class="seg" id="deco-tile">
+                <label><input type="radio" name="tile" value="none"><span>None</span></label>
+                <label><input type="radio" name="tile" value="stars" checked><span>Stars</span></label>
+                <label><input type="radio" name="tile" value="bricks"><span>Bricks</span></label>
+                <label><input type="radio" name="tile" value="flowers"><span>Flowers</span></label>
+                <label><input type="radio" name="tile" value="waves"><span>Waves</span></label>
+              </div>
+            </div>
+            <div class="fs" role="group" aria-labelledby="grp-build-4">
+              <p class="legend" id="grp-build-4">Title colour</p>
+              <div class="swatches" id="deco-colour"></div>
+            </div>
+            <div class="fs" role="group" aria-labelledby="grp-build-5">
+              <p class="legend" id="grp-build-5">On the page</p>
+              <div class="checks">
+                <label><input type="checkbox" name="counter" checked> Visitor counter</label>
+                <label><input type="checkbox" name="marquee" checked> Scrolling welcome</label>
+                <label><input type="checkbox" name="uc"> Under construction</label>
+                <label><input type="checkbox" name="ring" checked> Gardening Ring bar</label>
+                <label><input type="checkbox" name="gb" checked> Link to my guestbook</label>
+              </div>
+            </div>
+            <div class="ring-ctl">
+              <button class="btn btn--line" type="button" id="deco-reset">Start over</button>
+            </div>
+          </form>
+          <div class="stack stack--tight">
+            <p class="c">Preview</p>
+            <div class="preview panel--w panel" id="deco-preview" aria-live="polite" aria-label="Preview of your homepage"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 205 Chat rooms -->
+      <section class="sub" id="p205" data-sub="205" aria-labelledby="t205">
+        <p class="band band--m"><span>Chat rooms</span><span class="num">205</span></p>
+        <div class="split">
+          <div class="stack">
+            <div class="sub__head">
+              <canvas class="mosaic" data-art="icon-chat" aria-hidden="true"></canvas>
+              <h2 class="dh dh--m" id="t205">Small rooms with a host.</h2>
+            </div>
+            <p>Named rooms with a friendly host, the kind where someone says hello when you come in. Rooms close at night, so nobody has to keep up.</p>
+            <p class="note">The Allotment is a demo: Maja and Pelle are scripted, and nothing you type leaves this page.</p>
+          </div>
+          <div class="chat">
+            <div class="chat__top"><span>#the-allotment</span><span id="chat-count">3 here</span></div>
+            <div class="chat__log" id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages"></div>
+            <form class="chat__form" id="chat-form" autocomplete="off">
+              <label class="sr-only" for="chat-input" id="chat-label">Your name to join</label>
+              <input class="field" id="chat-input" type="text" maxlength="120" placeholder="Your name to join">
+              <button class="btn" type="submit" id="chat-send">Join</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 206 Newsletters -->
+      <section class="sub" id="p206" data-sub="206" aria-labelledby="t206">
+        <p class="band band--w"><span>Newsletters</span><span class="num">206</span></p>
+        <div class="split">
+          <div class="stack">
+            <div class="sub__head">
+              <canvas class="mosaic" data-art="icon-letter" aria-hidden="true"></canvas>
+              <h2 class="dh dh--w" id="t206">A monthly letter, plain text.</h2>
+            </div>
+            <p>Written by the community to its members, sent once a month, easy to reply to. No tracking pixel, no "you have unread notifications".</p>
+          </div>
+          <pre class="letter" aria-label="Sample newsletter"><b>MOSSBOARD MONTHLY</b>
+December 2026
+------------------------------
+Hello gardeners,
+
+The seed swap list is up: 212 packets
+from 41 of you. Ingrid has more
+tomatoes than anyone needs.
+
+  * Swap day: Saturday 10-14,
+    Folkets Hus, room 3
+  * Slug thread passed 600 replies
+  * New on the ring: Bee Garden
+
+Reply to this letter to reach us.
+Sara, for the moderators</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="band"><span>Hearthnet</span><span>Small social networks, built by hand</span></p>
+      <div class="foot__grid">
+        <div class="stack stack--tight">
+          <h2>Say hello</h2>
+          <address>
+            hello@hearthnet.example<br>
+            +46 11 765 43 21<br>
+            Drottninggatan 12, Norrk&ouml;ping
+          </address>
+          <p class="c">Tue&ndash;Thu 10&ndash;16, coffee on.</p>
+        </div>
+        <div class="stack stack--tight">
+          <h2>On air</h2>
+          <ul class="index index--c">
+            <li><a href="index.html"><span class="lbl-t">Start</span><span class="dots" aria-hidden="true"></span><span class="no">100</span></a></li>
+            <li><a href="build.html"><span class="lbl-t">What we build</span><span class="dots" aria-hidden="true"></span><span class="no">200</span></a></li>
+            <li><a href="work.html"><span class="lbl-t">Communities</span><span class="dots" aria-hidden="true"></span><span class="no">300</span></a></li>
+            <li><a href="studio.html"><span class="lbl-t">Studio</span><span class="dots" aria-hidden="true"></span><span class="no">400</span></a></li>
+            <li><a href="prices.html"><span class="lbl-t">Prices</span><span class="dots" aria-hidden="true"></span><span class="no">500</span></a></li>
+            <li><a href="guestbook.html"><span class="lbl-t">Guestbook</span><span class="dots" aria-hidden="true"></span><span class="no">600</span></a></li>
+          </ul>
+        </div>
+        <nav class="stack stack--tight" aria-label="Zakharii webring">
+          <h2>Zakharii webring</h2>
+          <p>Hop between the other sites in this portfolio.</p>
+          <div class="ring">
+            <a href="../tsuki-yatai/">&larr; Tsuki Yatai</a>
+            <a href="../">All projects</a>
+            <a href="../skolan/">Valvskolan &rarr;</a>
+          </div>
+        </nav>
+      </div>
+      <p class="fine">Hearthnet is a fictional studio: every name, community, quote and price here is made up. Pictures are teletext mosaics drawn for this site. Type: Bedstead by Ben Harris (public domain), after the SAA5050 teletext chip. Designed and built by zakharii, 2026.</p>
+    </footer>
+  </div>
+
+  <nav class="fastext" aria-label="Coloured keys">
+    <ul>
+      <li><a class="k-r" href="prices.html"><span><span class="long">Prices</span><span class="short" aria-hidden="true">Prices</span> <span class="no">500</span></span></a></li>
+      <li><a class="k-g" href="work.html"><span><span class="long">Communities</span><span class="short" aria-hidden="true">Work</span> <span class="no">300</span></span></a></li>
+      <li><a class="k-y" href="studio.html"><span><span class="long">Studio</span><span class="short" aria-hidden="true">Studio</span> <span class="no">400</span></span></a></li>
+      <li><a class="k-c" href="index.html"><span><span class="long">Start</span><span class="short" aria-hidden="true">Start</span> <span class="no">100</span></span></a></li>
+    </ul>
+  </nav>
+
+  <script src="js/art.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/entries.js" defer></script>
+  <script src="js/build.js" defer></script>
+</body>
+</html>

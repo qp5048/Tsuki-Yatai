@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Zakharii — web projects</title>
-  <meta name="description" content="Web projects designed and built by Zakharii: Tsuki Yatai, a 3D night-market restaurant site, Hearthnet, a studio site in an organic design system, Valvskolan, a multi-page Stockholm school site, and Hui Ji, a Chinese tea house with interactive 3D brewing.">
+  <meta name="description" content="Web projects designed and built by Zakharii: Tsuki Yatai, a 3D night-market restaurant site, Hearthnet, a six-page studio site built as a teletext service, Valvskolan, a multi-page Stockholm school site, and Hui Ji, a Chinese tea house with interactive 3D brewing.">
   <meta name="theme-color" content="#15110E">
   <link rel="icon" href="hub/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@700&family=League+Gothic&family=Fraunces:opsz,wght,SOFT@9..144,700..800,100&family=Onest:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@700&family=League+Gothic&family=Onest:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
 
   <style>
     /* Two projects, two worlds: the page is split down the middle.
@@ -103,7 +103,6 @@
     }
     .door:focus-visible { outline: 3px solid var(--gold); outline-offset: -8px; }
 
-    .door__kicker { margin: 0 0 14px; font-size: .9rem; opacity: .75; }
     .door__title { margin: 0; line-height: .95; letter-spacing: -.02em; font-size: clamp(2.4rem, 3.6vw, 4.4rem); }
     .door__desc { max-width: 34ch; margin: 18px 0 26px; font-size: 1.05rem; line-height: 1.55; opacity: .85; }
     .door__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; padding: 0; list-style: none; }
@@ -151,45 +150,28 @@
     .door--tsuki:hover .tsuki__bowl { transform: rotate(40deg) scale(1.06); }
     .door--tsuki:hover .tsuki__kanji { transform: translateX(-4%); }
 
-    /* Door 2: Hearthnet — organic paper */
-    .door--hearth { background: var(--paper); color: var(--loam); }
-    .door--hearth .door__title { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-variation-settings: "SOFT" 100; }
-    .door--hearth .door__tags li { background: rgb(93 112 82 / .1); color: var(--moss); font-weight: 600; }
-    .door--hearth .door__cta { background: var(--moss); color: #f3f4f1; box-shadow: 0 6px 24px -6px rgb(93 112 82 / .45); }
-    .hearth__blob { position: absolute; z-index: -1; filter: blur(50px); opacity: .55; transition: transform 1.4s var(--ease), border-radius 1.4s var(--ease); }
-    .hearth__blob--a { width: 26rem; height: 22rem; right: -6rem; top: 4rem; background: #b9c8a9; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-    .hearth__blob--b { width: 20rem; height: 18rem; left: -5rem; top: 30%; background: #e8c4a0; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
-    .door--hearth:hover .hearth__blob--a { transform: translate(-2rem, 1rem) scale(1.1); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
-    .hearth__window {
-      position: absolute;
-      z-index: -1;
-      left: 50%;
-      top: 32%;
-      width: min(62%, 340px);
-      translate: -50% -50%;
-      rotate: -3deg;
-      border: 4px solid #fff;
-      border-radius: 1.4rem;
-      overflow: hidden;
-      background: #fbf8f1;
-      box-shadow: 0 10px 40px -10px rgb(193 140 93 / .35), 0 0 0 1px #ded8cf;
-      font-family: "Courier New", monospace;
-      font-size: .78rem;
-      color: #4a4a40;
-      transition: rotate 1s var(--ease), transform 1s var(--ease);
+    /* Door 2: Hearthnet — a teletext service: black screen, eight colours, Bedstead */
+    @font-face { font-family: "Bedstead"; src: url("hearthnet/assets/fonts/bedstead.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Bedstead Double"; src: url("hearthnet/assets/fonts/bedstead-double.woff2") format("woff2"); font-display: swap; }
+    .door--hearth { background: #000; color: #fff; font-family: "Bedstead", "Courier New", monospace; -webkit-font-smoothing: none; }
+    .door--hearth .door__title { font-family: "Bedstead Double", "Bedstead", monospace; font-weight: 400; letter-spacing: 0; color: #ff0; }
+    .door--hearth .door__desc { opacity: 1; font-size: .95rem; line-height: 1.4; }
+    .door--hearth .door__tags li { border-radius: 0; background: #00f; color: #fff; }
+    .door--hearth .door__cta { border-radius: 0; background: #f00; color: #000; font-weight: 400; }
+    .hearth__tv {
+      position: absolute; z-index: -1; left: 50%; top: 25%;
+      width: min(70%, 360px); translate: -50% -50%;
+      display: grid; gap: 0; padding: 12px 14px;
+      box-shadow: inset 0 0 0 2px #fff;
+      font-size: .78rem; line-height: 1.35; color: #fff;
+      transition: transform 1s var(--ease);
     }
-    .door--hearth:hover .hearth__window { rotate: 1deg; transform: translateY(-6px); }
-    .hearth__window-bar { display: flex; gap: 5px; padding: 8px 12px; background: var(--sand); }
-    .hearth__window-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--clay); }
-    .hearth__window-bar i:nth-child(2) { background: #d8b45e; }
-    .hearth__window-bar i:nth-child(3) { background: var(--moss); }
-    .hearth__window-body { display: grid; gap: 8px; padding: 14px 16px 16px; }
-    .hearth__window-body b { font-family: "Fraunces", serif; font-size: 1.05rem; color: var(--moss); }
-    .hearth__counter { display: flex; gap: 3px; }
-    .hearth__counter span { width: 18px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--moss); color: #f3f4f1; font-family: "Fraunces", serif; font-weight: 700; }
-    .hearth__line { height: 8px; border-radius: 99px; background: #e9e2d6; }
-    .hearth__line:nth-child(4) { width: 80%; }
-    .hearth__line:nth-child(5) { width: 60%; }
+    .door--hearth:hover .hearth__tv { transform: translateY(-6px); }
+    .hearth__tv .row { display: flex; justify-content: space-between; gap: 1ch; white-space: nowrap; overflow: hidden; }
+    .hearth__tv .y { color: #ff0; } .hearth__tv .c { color: #0ff; } .hearth__tv .m { color: #f0f; } .hearth__tv .g { color: #0f0; } .hearth__tv .r { color: #f00; }
+    .hearth__tv .band { background: #00f; padding: 0 .5ch; margin: 4px 0; }
+    .hearth__tv .big { font-family: "Bedstead Double", "Bedstead", monospace; font-size: 2.2em; line-height: 1.1; color: #ff0; }
+    .hearth__tv .keys { margin-top: 6px; }
 
     /* ---- footer strip ---- */
     .foot {
@@ -284,7 +266,7 @@
       .door { min-height: 88svh; padding-top: 110px; padding-bottom: 56px; }
       .door--hearth { padding-top: 64px; padding-bottom: 80px; }
       .tsuki__bowl { top: 36%; width: min(62%, 300px); }
-      .hearth__window { top: 30%; width: min(70%, 300px); }
+      .hearth__tv { top: 30%; width: min(78%, 320px); }
       .id__role { display: none; }
     }
 
@@ -297,7 +279,7 @@
       @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
     }
     @media (prefers-reduced-motion: reduce) {
-      .door, .tsuki__bowl, .tsuki__kanji, .hearth__blob, .hearth__window { transition: none; }
+      .door, .tsuki__bowl, .tsuki__kanji, .hearth__tv { transition: none; }
     }
   </style>
 </head>
@@ -318,11 +300,10 @@
       <a class="door door--tsuki" href="tsuki-yatai/">
         <p class="tsuki__kanji" aria-hidden="true">月</p>
         <img class="tsuki__bowl" src="tsuki-yatai/assets/noodle-bowl.svg" alt="" width="640" height="640">
-        <p class="door__kicker">Restaurant website</p>
         <h2 class="door__title">Tsuki Yatai</h2>
         <p class="door__desc">A night-market noodle bar. A 3D bowl turns as you scroll, the menu unfolds from a crumpled sheet of paper, and you can place a pickup order.</p>
         <ul class="door__tags">
-          <li>Three.js</li><li>GSAP ScrollTrigger</li><li>Ordering flow</li>
+          <li>Restaurant site</li><li>Three.js</li><li>GSAP ScrollTrigger</li><li>Ordering flow</li>
         </ul>
         <span class="door__cta">Open the restaurant
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -331,23 +312,20 @@
 
       <!-- Button 2: the social network studio -->
       <a class="door door--hearth" href="hearthnet/">
-        <span class="hearth__blob hearth__blob--a" aria-hidden="true"></span>
-        <span class="hearth__blob hearth__blob--b" aria-hidden="true"></span>
-        <div class="hearth__window" aria-hidden="true">
-          <div class="hearth__window-bar"><i></i><i></i><i></i></div>
-          <div class="hearth__window-body">
-            <b>Welcome to my homepage!</b>
-            <span>You are visitor</span>
-            <span class="hearth__counter"><span>0</span><span>0</span><span>2</span><span>0</span><span>2</span><span>9</span></span>
-            <span class="hearth__line"></span>
-            <span class="hearth__line"></span>
-          </div>
+        <div class="hearth__tv" aria-hidden="true">
+          <span class="row"><span>P100 HEARTHNET</span><span class="y">21:04:33</span></span>
+          <span class="big">HEARTHNET</span>
+          <span class="row band"><span>Small networks, built by hand</span></span>
+          <span class="row"><span>Guestbooks</span><span class="y">201</span></span>
+          <span class="row"><span>Webrings</span><span class="y">202</span></span>
+          <span class="row"><span>Forums</span><span class="y">203</span></span>
+          <span class="row"><span>Homepages</span><span class="y">204</span></span>
+          <span class="row keys"><span class="r">Quote</span><span class="g">Build</span><span class="y">Work</span><span class="c">Guests</span></span>
         </div>
-        <p class="door__kicker">Studio website</p>
         <h2 class="door__title">Hearthnet</h2>
-        <p class="door__desc">A studio that builds small social networks like the 90s web: guestbooks, webrings and forums. With a guestbook you can actually sign.</p>
+        <p class="door__desc">A 90s-web studio as a six-page teletext service: type a page number, hop a webring, decorate a homepage, price a community.</p>
         <ul class="door__tags">
-          <li>Organic design system</li><li>Vanilla JS</li><li>Accessible</li>
+          <li>Studio site, 6 pages</li><li>Teletext world</li><li>5 live demos</li>
         </ul>
         <span class="door__cta">Open the studio
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -368,11 +346,10 @@
           <span><i>09:30</i>Maths</span>
           <span><i>11:40</i>Lunch</span>
         </div>
-        <p class="door__kicker">School website · 5 pages</p>
         <h2 class="door__title"><span>Valvskolan</span></h2>
         <p class="door__desc">A Stockholm school built like a metro station: live timetables, lunch menus, a filterable calendar, news and visit booking.</p>
         <ul class="door__tags">
-          <li>Multi-page</li><li>Working tabs</li><li>Generative SVG</li>
+          <li>School site, 5 pages</li><li>Working tabs</li><li>Generative SVG</li>
         </ul>
         <span class="door__cta">Open the school
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

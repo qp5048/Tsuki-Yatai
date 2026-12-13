@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prices — Hearthnet</title>
+  <meta name="description" content="One-time prices for a small social network, a working quote builder and answers to common questions. Fictional prices; a concept site by Zakharii.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bedstead.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bedstead-double.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="500">
+  <a class="skip-link" href="#main">Skip to the page</a>
+
+  <div class="tv">
+    <div class="credit">
+      <a href="../">&larr; All projects</a>
+      <p>Made by <strong>zakharii</strong> &middot; <a href="https://github.com/qp5048/Tsuki-Yatai/tree/main/hearthnet" target="_blank" rel="noopener">Source</a></p>
+    </div>
+
+    <header class="hdr">
+      <div class="hdr__p">
+        <label for="page-no">P<span class="sr-only">age number, type 100 to 600 to go there</span></label>
+        <input class="hdr__num" id="page-no" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" value="500">
+      </div>
+      <p class="hdr__name"><a href="index.html">HEARTHNET</a> 500</p>
+      <p class="hdr__date"></p>
+      <p class="hdr__clock" aria-hidden="true"></p>
+      <p class="hdr__msg" role="status" aria-live="polite"></p>
+    </header>
+
+    <nav class="pages" aria-label="Pages">
+      <a href="index.html"><span>100</span> Start</a>
+      <a href="build.html"><span>200</span> What we build</a>
+      <a href="work.html"><span>300</span> Communities</a>
+      <a href="studio.html"><span>400</span> Studio</a>
+      <a href="prices.html" aria-current="page"><span>500</span> Prices</a>
+      <a href="guestbook.html"><span>600</span> Guestbook</a>
+    </nav>
+
+    <main id="main" class="screen">
+      <h1 class="title-mosaic" data-mosaic-title="PRICES" data-colour="y" data-scale="1"><span class="sr-only">Prices</span></h1>
+      <p class="band"><span>You pay for the build, not for your members</span><span class="num">500&ndash;502</span></p>
+      <div class="split">
+        <p class="lead">One price for the build. Hosting is at cost, about the price of a coffee a month for a small club. Prices are fictional, like the studio.</p>
+        <div class="stack stack--tight">
+          <p class="c" id="cur-label">Show prices in</p>
+          <div class="seg" role="group" aria-labelledby="cur-label">
+            <button type="button" aria-pressed="true" data-currency="eur">EUR</button>
+            <button type="button" aria-pressed="false" data-currency="sek">SEK</button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="tariffs">
+        <li class="tariff">
+          <div class="tariff__row band--g">
+            <h2 class="dh">Seedling</h2>
+            <p class="dh tariff__price"><span data-price="900">&euro;900</span></p>
+          </div>
+          <div class="tariff__body">
+            <p class="for">For a club or a family</p>
+            <ul class="ticks">
+              <li>Homepage and guestbook</li>
+              <li>Up to 100 members</li>
+              <li>Join one webring</li>
+            </ul>
+            <a class="key k-g" href="#p501" data-plan="seedling">Price it <span class="no">501</span></a>
+          </div>
+        </li>
+        <li class="tariff">
+          <div class="tariff__row band--y">
+            <h2 class="dh">Grove</h2>
+            <p class="dh tariff__price"><span data-price="2400">&euro;2,400</span></p>
+          </div>
+          <div class="tariff__body">
+            <p class="for">For an association or a scene. Most of our communities.</p>
+            <ul class="ticks">
+              <li>Forum, homepages and chat rooms</li>
+              <li>Up to 2,000 members</li>
+              <li>Your own webring</li>
+              <li>Moderator training</li>
+            </ul>
+            <a class="key k-y" href="#p501" data-plan="grove">Price it <span class="no">501</span></a>
+          </div>
+        </li>
+        <li class="tariff">
+          <div class="tariff__row band--c">
+            <h2 class="dh">Old Forest</h2>
+            <p class="dh tariff__price">Let's talk</p>
+          </div>
+          <div class="tariff__body">
+            <p class="for">For a whole town or network</p>
+            <ul class="ticks">
+              <li>Everything in Grove</li>
+              <li>Several connected communities</li>
+              <li>A season of hands-on care</li>
+            </ul>
+            <a class="key k-c" href="guestbook.html">Write to us <span class="no">600</span></a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 501 Quote -->
+      <section class="sub" id="p501" data-sub="501" aria-labelledby="t501">
+        <p class="band band--r"><span>Price your community</span><span class="num">501</span></p>
+        <h2 class="dh dh--r" id="t501">What would yours cost?</h2>
+        <div class="quote-tool">
+          <form id="quote" novalidate>
+            <div class="fs" role="group" aria-labelledby="grp-prices-1">
+              <p class="legend" id="grp-prices-1">Plan</p>
+              <div class="seg">
+                <label><input type="radio" name="plan" value="seedling"><span>Seedling</span></label>
+                <label><input type="radio" name="plan" value="grove" checked><span>Grove</span></label>
+              </div>
+            </div>
+            <div class="field-row">
+              <label for="q-members">Members: <span class="range-out" id="q-members-out">250</span></label>
+              <input type="range" id="q-members" name="members" min="10" max="2000" step="10" value="250" aria-describedby="q-members-hint">
+              <p class="note" id="q-members-hint">Seedling holds up to 100. Above that we switch you to Grove.</p>
+            </div>
+            <div class="fs" role="group" aria-labelledby="grp-prices-2">
+              <p class="legend" id="grp-prices-2">Extras</p>
+              <div class="checks" id="q-extras"></div>
+            </div>
+          </form>
+          <div class="receipt" aria-live="polite" aria-atomic="true">
+            <h3>Your quote</h3>
+            <div id="q-lines"></div>
+            <p class="line total"><span>Build, one time</span><span class="dots" aria-hidden="true"></span><span class="v dh" id="q-total"></span></p>
+            <p class="line"><span>Hosting, monthly</span><span class="dots" aria-hidden="true"></span><span class="v" id="q-host"></span></p>
+            <p class="line"><span>Launch in</span><span class="dots" aria-hidden="true"></span><span class="v" id="q-weeks"></span></p>
+            <a class="btn btn--y" id="q-send" href="guestbook.html">Send this to us <span class="no">600</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 502 FAQ -->
+      <section class="sub" id="p502" data-sub="502" aria-labelledby="t502">
+        <p class="band band--c"><span>Questions people ask</span><span class="num">502</span></p>
+        <div class="split">
+          <div class="stack">
+            <h2 class="dh dh--c" id="t502">Answers are hidden. Press Reveal.</h2>
+            <p>Like the quiz pages on teletext. Or reveal them all at once.</p>
+            <p><button class="btn" type="button" id="reveal-all" aria-pressed="false">Reveal all</button></p>
+          </div>
+          <div class="faq" id="faq">
+            <details>
+              <summary>Is this really like the 90s web?</summary>
+              <p>In spirit, yes: small, personal and chronological. In practice it's modern: it works on phones, it's accessible to screen readers and it's secure.</p>
+            </details>
+            <details>
+              <summary>Can our members log in with Google or Facebook?</summary>
+              <p>We prefer a simple email login, so no big platform learns who belongs to your community. If you really need it, we can add it.</p>
+            </details>
+            <details>
+              <summary>Who moderates the community?</summary>
+              <p>Your own people. We set up the tools and train your moderators, then stay around for a season in case anything gets thorny.</p>
+            </details>
+            <details>
+              <summary>What happens if you disappear?</summary>
+              <p>You own the code, the domain and the data from day one. Any web developer can pick it up; it's plain HTML, CSS and a little JavaScript.</p>
+            </details>
+            <details>
+              <summary>Can we bring our old Facebook group with us?</summary>
+              <p>The members, yes: we write the invitation with you and run a sign-up week. The old posts stay behind; most groups are happy to start the forum fresh.</p>
+            </details>
+            <details>
+              <summary>Why is hosting so cheap?</summary>
+              <p>Small, light pages need very little server. We pass on what it costs us and add nothing on top.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="band"><span>Hearthnet</span><span>Small social networks, built by hand</span></p>
+      <div class="foot__grid">
+        <div class="stack stack--tight">
+          <h2>Say hello</h2>
+          <address>
+            hello@hearthnet.example<br>
+            +46 11 765 43 21<br>
+            Drottninggatan 12, Norrk&ouml;ping
+          </address>
+          <p class="c">Tue&ndash;Thu 10&ndash;16, coffee on.</p>
+        </div>
+        <div class="stack stack--tight">
+          <h2>On air</h2>
+          <ul class="index index--c">
+            <li><a href="index.html"><span class="lbl-t">Start</span><span class="dots" aria-hidden="true"></span><span class="no">100</span></a></li>
+            <li><a href="build.html"><span class="lbl-t">What we build</span><span class="dots" aria-hidden="true"></span><span class="no">200</span></a></li>
+            <li><a href="work.html"><span class="lbl-t">Communities</span><span class="dots" aria-hidden="true"></span><span class="no">300</span></a></li>
+            <li><a href="studio.html"><span class="lbl-t">Studio</span><span class="dots" aria-hidden="true"></span><span class="no">400</span></a></li>
+            <li><a href="prices.html"><span class="lbl-t">Prices</span><span class="dots" aria-hidden="true"></span><span class="no">500</span></a></li>
+            <li><a href="guestbook.html"><span class="lbl-t">Guestbook</span><span class="dots" aria-hidden="true"></span><span class="no">600</span></a></li>
+          </ul>
+        </div>
+        <nav class="stack stack--tight" aria-label="Zakharii webring">
+          <h2>Zakharii webring</h2>
+          <p>Hop between the other sites in this portfolio.</p>
+          <div class="ring">
+            <a href="../tsuki-yatai/">&larr; Tsuki Yatai</a>
+            <a href="../">All projects</a>
+            <a href="../skolan/">Valvskolan &rarr;</a>
+          </div>
+        </nav>
+      </div>
+      <p class="fine">Hearthnet is a fictional studio: every name, community, quote and price here is made up. Pictures are teletext mosaics drawn for this site. Type: Bedstead by Ben Harris (public domain), after the SAA5050 teletext chip. Designed and built by zakharii, 2026.</p>
+    </footer>
+  </div>
+
+  <nav class="fastext" aria-label="Coloured keys">
+    <ul>
+      <li><a class="k-r" href="guestbook.html"><span><span class="long">Send a quote</span><span class="short" aria-hidden="true">Send</span> <span class="no">600</span></span></a></li>
+      <li><a class="k-g" href="build.html"><span><span class="long">What we build</span><span class="short" aria-hidden="true">Build</span> <span class="no">200</span></span></a></li>
+      <li><a class="k-y" href="work.html"><span><span class="long">Communities</span><span class="short" aria-hidden="true">Work</span> <span class="no">300</span></span></a></li>
+      <li><a class="k-c" href="index.html"><span><span class="long">Start</span><span class="short" aria-hidden="true">Start</span> <span class="no">100</span></span></a></li>
+    </ul>
+  </nav>
+
+  <script src="js/art.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/prices.js" defer></script>
+</body>
+</html>
