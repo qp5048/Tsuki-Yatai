@@ -927,7 +927,8 @@ html { scrollbar-color: var(--street-line) var(--street); }
   .header-book { display: none; }
 
   .hero__title { font-size: clamp(3.6rem, 21vw, 7rem); }
-  .hero__kanji { font-size: 1.4rem; }
+  /* on phones the sign characters sit on the same line as the open sign, clear of the title */
+  .hero__kanji { top: auto; bottom: calc(max(28px, env(safe-area-inset-bottom)) + 148px); writing-mode: horizontal-tb; font-size: 1.3rem; }
   .hero__sign { top: auto; bottom: calc(max(28px, env(safe-area-inset-bottom)) + 150px); right: auto; left: max(var(--gutter), env(safe-area-inset-left, 0px)); }
   .hero__slogan { bottom: calc(max(28px, env(safe-area-inset-bottom)) + 70px); max-width: none; right: var(--gutter); }
   .hero__hint { display: none; }

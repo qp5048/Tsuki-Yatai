@@ -277,6 +277,14 @@
       .tsuki__bowl { top: 36%; width: min(62%, 300px); }
       .hearth__tv { top: 30%; width: min(78%, 320px); }
       .id__role { display: none; }
+      /* each picture gets the top of its door to itself and the text starts below it */
+      .door, .door--hearth { flex: 0 0 auto; justify-content: flex-start; min-height: 0; padding-top: 330px; padding-bottom: 64px; }
+      .tsuki__bowl { top: 185px; width: 230px; }
+      .hearth__tv { top: 175px; width: min(86%, 330px); }
+      .valv__board { top: 185px; }
+      .door--valv { padding-inline: 48px; }
+      .huiji__wrapper { top: 180px; width: 230px; }
+      .velmont__watch { top: 175px; width: 230px; }
     }
 
     /* entrance: the two halves slide in from their sides */
