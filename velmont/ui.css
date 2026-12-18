@@ -244,3 +244,5 @@ dialog.out{animation:sink .22s ease-in forwards}dialog.out::backdrop{animation:d
 @media(prefers-reduced-motion:reduce){.onward i{transform:none}.onward span{opacity:1}}
 #flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.live .sky{background:none}
 #display>#watch{inset:-35%;width:170%;height:170%;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.signature.narrow{display:none}
+@media(max-aspect-ratio:1/1){.signature.wide{display:none}.signature.narrow{display:block}}

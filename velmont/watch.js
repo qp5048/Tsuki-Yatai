@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], intro=$('#intro'),shop=$('#shop'),canvas=$('#watch'),poster=$('#poster'),display=$('#display'),drag=$('#drag'),skip=$('#skip'),screenEl=$('#screen');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], intro=$('#intro'),shop=$('#shop'),canvas=$('#watch'),poster=$('#poster'),display=$('#display'),drag=$('#drag'),skip=$('#skip'),screenEl=$('#screen'),sigL=$('#sigL'),sigR=$('#sigR');
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)},reduce=matchMedia('(prefers-reduced-motion: reduce)');
 // share of the remaining distance covered per 60 Hz frame, corrected for the real frame time
 const follow=(dt,rate=.2)=>1-Math.pow(1-rate,Math.min(dt,64)/16.7);
@@ -33,6 +33,9 @@ function render(){
  const active=steps.reduce((a,x,i)=>Math.abs(q-x)<Math.abs(q-steps[a])?i:a,0);
  $$('.steps button').forEach((e,i)=>e.classList.toggle('active',i===active));
  const away=(Math.atan2(Math.sin(spin),Math.cos(spin)))*(1-sm(0,.68,q)),turn=sm(.03,.94,1-Math.cos(away)),swing=Math.sin(away);
+ // the two halves of the signature part around the watch while it faces you and close up behind it when it turns
+ const shut=685*(1-sm(.25,.95,Math.cos(away)));
+ sigL.setAttribute('transform','translate('+shut+',0)');sigR.setAttribute('transform','translate('+(-shut)+',0)');
  let az=-.36-.02*b+.15*d+.27*c-.56*end+away,el=-.04-1.105*b+.915*d+.32*c-.07*end+tilt*home,roll=-.39+.635*b-.065*d-.41*c-.04*end;
  let width=4.2+2.7*b-4.24*d-.62*c+2.16*end+1.6*turn;
  const zoom=portrait?Math.max(.82,side/h/.75):1;
