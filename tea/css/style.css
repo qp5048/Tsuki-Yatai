@@ -860,8 +860,9 @@ p { margin: 0; text-wrap: pretty; }
 .chips li:nth-child(odd) .chip { rotate: -1.2deg; }
 .chips li:nth-child(even) .chip { rotate: 1deg; }
 .filters .field { min-width: 200px; }
+.filters .field:has([data-search]) { min-width: 310px; }
 /* on phones the search box takes the whole row, so its hint is read in full */
-@media (max-width: 560px) { .filters .field:has([data-search]) { flex: 1 1 100%; } .filters .field:has([data-search]) input { width: 100%; } }
+@media (max-width: 560px) { .filters .field:has([data-search]) { flex: 1 1 100%; min-width: 0; } .filters .field:has([data-search]) input { width: 100%; } }
 .filters__count { margin-left: auto; font: 700 var(--step--1)/1 var(--type); }
 
 .catalogue { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; grid-auto-flow: dense; align-items: start; margin: 0; padding: 0 10px; list-style: none; }
