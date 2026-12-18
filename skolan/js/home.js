@@ -26,9 +26,13 @@ function renderBoard(flip = false) {
   const day = boardDay(now);
   const lessons = lessonsFor(select.value, weekdayOf(day.iso));
 
+  // a break that starts before the next school day is named too, so the long jump makes sense
+  const ahead = !day.isToday && !day.holiday ? EVENTS.find((e) => e.group === "holiday" && e.date > now.iso && e.date < day.iso) : null;
   const intro = day.holiday
     ? `<li class="board__note"><strong>${esc(day.holiday.title)}.</strong> No school until ${esc(day.label)}.</li>`
-    : `<li class="board__note">${esc(day.label)}</li>`;
+    : ahead
+      ? `<li class="board__note"><strong>${esc(ahead.title)} first.</strong> Back on ${esc(day.label)}.</li>`
+      : `<li class="board__note">${esc(day.label)}</li>`;
 
   rows.innerHTML = intro + lessons.map((l) => {
     let state = "";
@@ -53,6 +57,10 @@ function renderBoard(flip = false) {
 
   // Lunch and the next event for that day
   const menu = menuFor(day.iso);
+  // the lunch belongs to the day the board shows, which after school or in a break is not today
+  document.getElementById("board-lunch-label").textContent = day.isToday ? "Lunch today"
+    : day.iso === addDays(now.iso, 1) ? "Lunch tomorrow"
+    : `Lunch on ${formatDate(day.iso, { weekday: "short", day: "numeric", month: "short" })}`;
   document.getElementById("board-lunch").textContent = menu.main;
   const next = EVENTS.find((e) => (e.end || e.date) >= now.iso && e.group !== "holiday") || EVENTS[EVENTS.length - 1];
   document.getElementById("board-event").textContent = `${formatDate(next.date)} · ${next.title}`;

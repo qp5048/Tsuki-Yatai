@@ -188,13 +188,13 @@ export const EVENT_GROUPS = {
 // ---------- News ----------
 export const NEWS = [
   {
-    id: "lucia-year-5", date: "2026-10-14", category: "School life", title: "Year 5 will lead this year's Lucia",
-    img: "photo-1761208662734-fb46f1398551", alt: "A teacher helps children working at tables in a classroom",
-    lede: "Rehearsals start in November. Here's how families can help with costumes and saffron buns.",
+    id: "lucia-year-5", date: "2026-12-14", category: "School life", title: "Thank you for a bright Lucia morning",
+    img: "photo-1761208662734-fb46f1398551", alt: "A teacher helps year 5 pupils at their tables during a Lucia rehearsal",
+    lede: "Year 5 led the procession on Friday. Over three hundred families came, and the saffron buns ran out by nine.",
     body: [
-      "Every December our sports hall goes dark, the doors open and a line of candles walks in singing. This year it's year 5 who leads the procession on Friday 11 December.",
-      "Rehearsals are on Wednesdays after lunch from 4 November. Music teacher Oskar Wall is looking for parents who can help sew star boys' hats and gingerbread costumes; sign up at the office.",
-      "Families are welcome to watch. We serve saffron buns and mulled juice in the dining hall afterwards.",
+      "At half past eight the sports hall went dark, the doors opened and year 5 walked in with their candles, singing. Lucia this year was Saga in 5B, followed by twenty-four attendants, star boys and a very determined gingerbread choir.",
+      "Six weeks of Wednesday rehearsals paid off. Thank you to music teacher Oskar Wall, to every parent who sewed a star boy's hat, and to the kitchen, who baked 900 saffron buns and still ran out.",
+      "Photos from the morning are in the school app. If you would rather your child is not in them, tell the office and we will take them down.",
     ],
   },
   {
