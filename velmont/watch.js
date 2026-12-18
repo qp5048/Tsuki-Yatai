@@ -39,7 +39,7 @@ function render(){
  let az=-.36-.02*b+.15*d+.27*c-.56*end+away,el=-.04-1.105*b+.915*d+.32*c-.07*end+tilt*home,roll=-.39+.635*b-.065*d-.41*c-.04*end;
  let width=4.2+2.7*b-4.24*d-.62*c+2.16*end+1.6*turn;
  const zoom=portrait?Math.max(.82,side/h/.75):1;
- const artFit=portrait?Math.min(side*.825,h*(h<=700?.402:.46))/side:Math.min(.91,w*.464/side);
+ const artFit=portrait?Math.min(side*.7,h*(h<=700?.33:.37))/side:Math.min(.91,w*.464/side);
  const scale=1+(1/zoom-1)*assembly+(artFit-1)*story+(portrait?Math.min(0,h*.50/side-1):-.04)*end;
  const dy=mix((portrait?(narrow?.556:.54):.465),.50,b)*(1-d)+d*(portrait?(h<=700?.33:.35):.50);
  const dx=portrait?0:w*(.21*d-.429*c+.409*end);
