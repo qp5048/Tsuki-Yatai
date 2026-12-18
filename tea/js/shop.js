@@ -271,6 +271,7 @@ function setLid(closed) {
 
 // the band: four panels, front / right / back / left, in the box's proportions
 const BOX = { w: 2.0, h: 0.62, d: 1.44, wall: 0.06 };
+const CUSHION = 0.09; // height of the silk pads in the compartments
 const PANELS = [BOX.w, BOX.d, BOX.w, BOX.d];
 function drawBand() {
   const g = bandCanvas.getContext('2d');
@@ -409,26 +410,53 @@ async function buildBox() {
   stage.scene.add(root);
   dragToTurn(stage, (dv) => { root.rotation.y += dv; });
 
+  // soft shadows: the box sits on the table, the walls shade what lies inside
+  const { renderer, scene } = stage;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene.traverse((n) => {
+    if (!n.isDirectionalLight) return;
+    n.castShadow = true;
+    n.shadow.mapSize.set(2048, 2048);
+    n.shadow.bias = -0.0004;
+    n.shadow.normalBias = 0.02;
+    n.shadow.radius = 6;
+    Object.assign(n.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 0.5, far: 12 });
+  });
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.38 }));
+  table.rotation.x = -Math.PI / 2;
+  table.receiveShadow = true;
+  scene.add(table);
+
   const wood = new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.72, color: 0xffffff });
-  const inside = new THREE.MeshStandardMaterial({ color: 0x5a3520, roughness: 0.9 });
-  const add = (w, h, d, x, y, z, m = wood) => { const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); mesh.position.set(x, y, z); root.add(mesh); return mesh; };
+  const darkWood = new THREE.MeshStandardMaterial({ map: wood.map, roughness: 0.8, color: 0xd8b48e });
+  // the compartments are padded with red silk
+  const silk = new THREE.MeshPhysicalMaterial({ color: 0x8c2418, roughness: 0.42, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0xff9a7a) });
+  const add = (w, h, d, x, y, z, m = wood) => { const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; root.add(mesh); return mesh; };
   const { w, h, d, wall } = BOX;
   add(w, wall, d, 0, wall / 2, 0);
   add(w, h, wall, 0, h / 2, d / 2 - wall / 2);
   add(w, h, wall, 0, h / 2, -d / 2 + wall / 2);
   add(wall, h, d - 2 * wall, w / 2 - wall / 2, h / 2, 0);
   add(wall, h, d - 2 * wall, -w / 2 + wall / 2, h / 2, 0);
-  add(wall * 0.6, h * 0.82, d - 2 * wall, 0, (h * 0.82) / 2, 0, inside);
-  add(w - 2 * wall, h * 0.82, wall * 0.6, 0, (h * 0.82) / 2, 0, inside);
-  const floor = add(w - 2 * wall, 0.01, d - 2 * wall, 0, wall + 0.005, 0, inside);
-  floor.material = inside;
+  add(wall * 0.6, h * 0.82, d - 2 * wall, 0, (h * 0.82) / 2, 0, darkWood);
+  add(w - 2 * wall, h * 0.82, wall * 0.6, 0, (h * 0.82) / 2, 0, darkWood);
+  const cw = (w - 2 * wall - wall * 0.6) / 2, cd = (d - 2 * wall - wall * 0.6) / 2;
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    const pad = new THREE.Mesh(cushionGeometry(cw - 0.01, cd - 0.01, CUSHION), silk);
+    pad.position.set(x * (cw / 2 + wall * 0.3), wall, z * (cd / 2 + wall * 0.3));
+    pad.receiveShadow = true;
+    root.add(pad);
+  }
 
-  // lid slides back and leans against the box when open
+  // when open, the lid stands on the table and leans on the back wall
   const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.07, d + 0.02), wood);
+  lidMesh.castShadow = lidMesh.receiveShadow = true;
   const lidPivot = new THREE.Group();
   lidPivot.add(lidMesh);
   root.add(lidPivot);
-  const OPEN = { y: 0.42, z: -d * 0.98, rx: -1.2 };
+  const lean = 0.33, half = (d + 0.02) / 2, foot = -d / 2 - h * Math.tan(lean);
+  const OPEN = { y: half * Math.cos(lean) + 0.035 * Math.sin(lean) + 0.012, z: foot + half * Math.sin(lean) - 0.035 * Math.cos(lean), rx: -(Math.PI / 2 - lean) };
   const SHUT = { y: h + 0.035, z: 0, rx: 0 };
   const setLidPose = (p) => { lidPivot.position.set(0, p.y, p.z); lidPivot.rotation.x = p.rx; };
   setLidPose(OPEN);
@@ -448,37 +476,43 @@ async function buildBox() {
 
   async function makeItem(c) {
     if (c.kind === 'tin') {
-      const r = 0.2, ht = 0.46;
+      const r = 0.23, ht = 0.5;
       const metal = new THREE.MeshStandardMaterial({ color: 0xb08d57, metalness: 0.85, roughness: 0.35 });
       const tin = new THREE.Mesh(new THREE.CylinderGeometry(r, r, ht, 48), [new THREE.MeshStandardMaterial({ map: labelCanvas(c), roughness: 0.75 }), metal, metal]);
-      tin.position.y = ht / 2 + wall;
+      tin.position.y = ht / 2 + wall + CUSHION * 0.6;
       const g = new THREE.Group(); g.add(tin);
       const lidTop = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.01, r + 0.01, 0.06, 48), metal);
-      lidTop.position.y = ht + wall + 0.01; g.add(lidTop);
+      lidTop.position.y = ht + wall + CUSHION * 0.6 + 0.01; g.add(lidTop);
       g.rotation.y = Math.random() * 0.6 - 0.3;
       return g;
     }
     if (c.kind === 'cake') {
       const paper = new THREE.MeshStandardMaterial({ color: 0xede3cd, roughness: 0.95 });
       const cake = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.3, 0.11, 56), [paper, new THREE.MeshStandardMaterial({ map: cakeTexture(c), roughness: 0.95 }), paper]);
-      cake.position.y = wall + 0.06;
+      // the cake leans against the compartment wall, its wrapper facing up
+      cake.rotation.x = -0.32;
+      cake.position.set(0, wall + CUSHION * 0.7 + 0.12, 0.02);
       const g = new THREE.Group(); g.add(cake);
-      g.rotation.y = Math.random() * Math.PI;
+      g.rotation.y = Math.random() * 0.5 - 0.25;
       return g;
     }
     if (c.kind === 'sachets') {
       const base = await sachetModel;
       const g = new THREE.Group();
+      // three sachets stand on end and lean forward, fanned like cards, so each one shows over the wall
       for (let k = 0; k < 3; k++) {
         const s = base.clone(true);
-        s.position.set(0, wall + 0.012 + k * 0.02, 0);
-        s.rotation.y = Math.PI / 2 + (k - 1) * 0.18;
-        g.add(s);
+        s.position.z = base.userData.size.z / 2; // pivot on the bottom edge
+        const stand = new THREE.Group();
+        stand.add(s);
+        stand.rotation.set(-(Math.PI / 2 - 0.42), (k - 1) * 0.3, 0, 'YXZ');
+        stand.position.set((k - 1) * 0.2, wall + CUSHION * 0.5, -0.22 + Math.abs(k - 1) * 0.04);
+        g.add(stand);
       }
       return g;
     }
     const cup = (await cupModel).clone(true);
-    cup.position.y = wall;
+    cup.position.y = wall + CUSHION * 0.6;
     const g = new THREE.Group(); g.add(cup);
     addPaperEdge(g, 0.006, '#f4ead6');
     return g;
@@ -493,6 +527,7 @@ async function buildBox() {
       if (slots[i] !== c.id) return; // changed while loading
       if (items[i]) root.remove(items[i]);
       items[i] = obj;
+      obj.traverse((n) => { if (n.isMesh && !n.userData.isEdge) n.castShadow = n.receiveShadow = true; });
       obj.position.x = anchors[i][0];
       obj.position.z = anchors[i][1];
       root.add(obj);
@@ -517,6 +552,22 @@ async function buildBox() {
     },
     bandChanged() { bandTex.needsUpdate = true; stage.render(); },
   };
+}
+
+// a padded silk cushion: a flat sheet that swells in the middle and tucks in at the edges
+function cushionGeometry(w, d, height) {
+  const geo = new THREE.PlaneGeometry(w, d, 28, 20);
+  geo.rotateX(-Math.PI / 2);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const u = p.getX(i) / (w / 2), v = p.getZ(i) / (d / 2);
+    const swell = Math.pow(Math.max(0, 1 - u * u), 0.35) * Math.pow(Math.max(0, 1 - v * v), 0.35);
+    // a few soft folds in the silk
+    const fold = 0.06 * Math.sin(u * 5.3 + v * 2.1) * Math.sin(v * 3.7 - u);
+    p.setY(i, height * swell * (1 + fold));
+  }
+  geo.computeVertexNormals();
+  return geo;
 }
 
 // a strip that wraps the four sides of the box; u runs around, v up

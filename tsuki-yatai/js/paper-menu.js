@@ -174,6 +174,12 @@ export function setupPaperMenu({ fold, stage, canvas, sheet, reduceMotion }) {
     const shown = p >= 0.97;
     sheet.classList.toggle("is-shown", shown);
     canvas.style.opacity = shown ? "0" : "1";
+    // the hint and the button step aside while the paper opens, so they never peek out from under the sheet
+    const hint = 1 - Math.min(1, Math.max(0, (p - 0.5) / 0.35));
+    fold.querySelectorAll(".menu__catch, .menu__open").forEach((el) => {
+      el.style.opacity = hint;
+      el.style.visibility = hint < 0.01 ? "hidden" : "";
+    });
   }
 
   // done once the printed menu's top has reached the bottom of the fixed header

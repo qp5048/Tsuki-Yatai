@@ -133,6 +133,7 @@ async function boot() {
   });
   setupGallery();
   setupAbout();
+  setupFooterPrint();
   playIntro();
   if (hasGSAP) ScrollTrigger.refresh();
 }
@@ -199,8 +200,10 @@ function setupGallery() {
 
   ScrollTrigger.matchMedia({
     "(min-width: 761px)": () => {
-      const distance = () => track.scrollWidth - window.innerWidth + track.getBoundingClientRect().left;
-      const tween = gsap.to(track, {
+      // the title rides along with the photos, so the strip never slides over it
+      const strip = track.parentElement;
+      const distance = () => strip.scrollWidth - window.innerWidth;
+      const tween = gsap.to(strip, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
@@ -222,6 +225,14 @@ function setupGallery() {
       });
     },
   });
+}
+
+// a snapshot of the street pinned beside the invitation to come by
+function setupFooterPrint() {
+  const holder = document.querySelector("[data-footer-print]");
+  if (!holder) return;
+  const g = GALLERY[0];
+  holder.innerHTML = printMarkup({ src: photo(g.img, 700), srcset: `${photo(g.img, 500)} 500w, ${photo(g.img, 700)} 700w`, sizes: "30vw", alt: g.caption, id: "footer-" + g.img, tilt: 2.4 });
 }
 
 function setupAbout() {
