@@ -1,6 +1,6 @@
 # Design
 
-This repository holds four portfolio sites, each with its own visual world. Tsuki Yatai (`tsuki-yatai/`) keeps its tokens at the top of its own `css/style.css` and is not recorded here. This file records three worlds: Valvskolan (`skolan/`), built from its direction contract in `.impeccable/surfaces/skolan-index-html.md`; Hui Ji (`tea/`), recorded from the shipped `tea/` code; and Hearthnet (`hearthnet/`), a black-screen teletext service recorded from the shipped `hearthnet/` code and the hub card `.door--hearth` (direction contract in `.impeccable/surfaces/hearthnet-index-html.md`). Each world's tokens live in its own `css/style.css` `:root`; nothing is shared between worlds.
+This repository holds five portfolio sites, each with its own visual world. This file records all five: Tsuki Yatai (`tsuki-yatai/`) and Velmont (`velmont/`), recorded from their shipped code; Valvskolan (`skolan/`), built from its direction contract in `.impeccable/surfaces/skolan-index-html.md`; Hui Ji (`tea/`), recorded from the shipped `tea/` code; and Hearthnet (`hearthnet/`), a black-screen teletext service recorded from the shipped `hearthnet/` code and the hub card `.door--hearth` (direction contract in `.impeccable/surfaces/hearthnet-index-html.md`). Each world's tokens live in its own stylesheet (`css/style.css`, or `ui.css` for Velmont); nothing is shared between worlds.
 
 ## Valvskolan — a school under the rock
 
@@ -340,3 +340,71 @@ The quote on 500: a blue panel with yellow heading, cyan dot leaders, yellow fig
 - **Don't** use photographs, SVG illustration or smooth-scaled images; pictures are mosaics.
 
 Where the build differs from the direction contract (the code wins): the hero computer is drawn in the eight colours (white body), not beige; the red primary action and Fastext key go to 501, not 500; double height is a separate half-width cut of Bedstead set at 2em; panels, the chat room and the open forum thread are framed with thick colour bars above and below as well as bands; and the decorator marquee scrolls linearly rather than in steps.
+
+## Tsuki Yatai — a night market on paper
+
+A noodle bar told as the paper of a street stall after dark: the menu is thin newsprint, the photos are flash prints, the order is a thermal receipt, and everything sits on the black street.
+
+### Colour
+Dark street ground; paper is the only light surface; red is the stamp.
+
+| Token | Value | Role |
+|---|---|---|
+| `--street` / `--street-2` / `--street-line` | `#16120f` / `#1f1a16` / `#3a3129` | Page ground, raised strips, rules |
+| `--on-street` / `--on-street-2` | `#efe7da` / `#a99d8d` | Text on the street |
+| `--news` / `--news-ink` | `#e8e2d2` / `#2b2622` | The menu sheet (newsprint) |
+| `--receipt` / `--receipt-ink` | `#f6f4ee` / `#26231f` | Order drawer and booking slip (thermal paper) |
+| `--red` / `--red-dark` | `#c62a1f` / `#a3211a` | Prices, the seal, the main action |
+| `--veg`, `--hot-street`, `--open` | `#3f6f2c`, `#f08a74`, `#79c47e` | Vegetarian, spicy, the open sign |
+| `--date` | `#ff8a2a` | The camera's burnt-in date on prints |
+
+### Type
+- **Dela Gothic One** for signs and titles (uppercase in the hero).
+- **Zen Kaku Gothic New** for text.
+- **Martian Mono** for small print: captions, the open sign, the credit bar.
+
+### Signature components
+- **Bowl hero**: a Three.js bowl (GLB by cathole_1, CC BY) turns as you scroll and overlaps the two-line name; a flat SVG bowl stands in without WebGL.
+- **Crumpled menu** (`js/crumple.js`, `js/paper-menu.js`): Voronoi facets fold the sheet into a wad; scrolling through a pinned stage flattens it, then the printed menu takes over. The hint and button fade while it opens.
+- **Flash prints** (`js/stamp.js`): white-bordered photos with a hand tilt per id and a seven-segment date imprint; a print shows its subject in words when the photo fails.
+- **Open sign** (`.status-sign`): live open or closed state in Stockholm time; one per screen (header on wide screens, hero on narrow ones).
+- **Receipt drawer**: the order as a thermal receipt.
+
+### Motion
+GSAP ScrollTrigger: the bowl turn, the menu unfolding, a pinned horizontal gallery where the title rides with the strip, a slow drift on the story photo. Reduced motion shows every state finished.
+
+### Layout
+Max width 1200px, gutter `clamp(16px, 4vw, 48px)`. The menu is one sheet with tabs (a fading edge on phones shows they swipe) and two dish columns on desktop.
+
+## Velmont — a mechanical watch in the dark
+
+A watch house told by one watch: the first screen is the Nocturne under a moving gold-velvet sky, the scroll takes it apart and puts it back, and the boutique sits right underneath.
+
+### Colour
+Near-black ground, one gold, warm white text. No second accent.
+
+| Token / value | Role |
+|---|---|
+| `#070707` | Page ground |
+| `--gold` `#e4c185` | Kickers, rules, prices, outlined buttons |
+| `--line` `#cba86770` | Thin gold borders |
+| `#f7f1e8`, `#c7c1b6` | Text and secondary text |
+
+### Type
+- **Cormorant** for display: the model name, chapter titles, product names.
+- **Manrope** for everything else; kickers are uppercase with wide tracking and a 36px gold rule before them.
+- The signature is an SVG in two halves (`#sigL`, `#sigR`) that part around the watch when it faces you and close up behind it when it turns.
+
+### Signature components
+- **Live watch**: raw WebGL 2 with one hand-written shader (`w.vert`, `w.frag`) shared with the offline renderer, procedural meshes generated in Python (movement wheels share one tooth pitch and mesh in phase), an engraved caseback texture, and a canvas 1.7 times its box so turning never crops it.
+- **Scroll story**: five steps (Nocturne, Anatomy, Movement, Assembly, Collection) over 540vh; the dial slides back in the plane of the watch, raised above the movement, before it settles.
+- **Living velvet**: the background picture itself sways and glints in a small shader; the still image stays without WebGL.
+- **Onward rule**: the last chapter ends with a gold line drawn by the scroll and "Shop the collection" under it; the boutique follows directly.
+- **Boutique dialogs**: product, compare and bag open and close with a short rise; product tabs have a sliding gold bar.
+
+### Motion
+The wheel glides (half speed inside the story), the watch eases toward the pointer and keeps a flick, step dots and links tween the page. Reduced motion turns all of it off.
+
+### Layout
+Full-bleed sticky stage for the story; boutique max width 1800px with a three-column grid (one column on phones). Pre-rendered images in `velmont/` back every 3D view when WebGL is missing.
+
