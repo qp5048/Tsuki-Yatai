@@ -9,7 +9,7 @@ import { printMarkup, tiltFor, sevenSegment, dateStamp } from "./stamp.js";
 const TAG_LABELS = { hot: "Spicy", veg: "Vegetarian" };
 const ALLERGEN_LABELS = {
   gluten: "Gluten", egg: "Egg", soy: "Soy", sesame: "Sesame", fish: "Fish", crustaceans: "Crustaceans",
-  molluscs: "Molluscs", peanuts: "Peanuts", milk: "Milk",
+  molluscs: "Molluscs", peanuts: "Peanuts", nuts: "Tree nuts", milk: "Milk",
 };
 
 export function setupMenu({ gsap, ScrollTrigger, reduceMotion, openCart, openDialog }) {

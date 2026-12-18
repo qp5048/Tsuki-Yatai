@@ -93,7 +93,7 @@ export const MENU = [
         name: "Fresh Shrimp Rolls",
         desc: "Rice paper, prawns, mint, cucumber and vermicelli, with a peanut dipping sauce.",
         price: 7.9, spice: 0, tags: [], allergens: ["crustaceans", "peanuts"],
-        img: "photo-1623253083987-26681ce4a992",
+        img: "photo-1761315413785-0bf98364ceab",
       },
       {
         id: "bao",
@@ -114,7 +114,7 @@ export const MENU = [
         name: "Crispy Spring Rolls",
         desc: "Golden rolls with glass noodles, wood ear mushroom and cabbage. Sweet chili dip.",
         price: 7.5, spice: 1, tags: ["veg"], allergens: ["gluten", "soy"],
-        img: "photo-1515022376298-7333f33e704b",
+        img: "photo-1623253083987-26681ce4a992",
       },
       {
         id: "edamame",
@@ -186,10 +186,10 @@ export const MENU = [
       },
       {
         id: "sesame-ice",
-        name: "Black Sesame Ice Cream",
-        desc: "Deep, nutty house-made ice cream with toasted sesame crumble.",
-        price: 5.9, spice: 0, tags: ["veg"], allergens: ["milk", "sesame"],
-        img: "photo-1664138218128-2dcf791a9d27",
+        name: "Black Sesame Soup",
+        desc: "Warm, nutty black sesame soup beside a bowl of almond cream, both finished with osmanthus flowers.",
+        price: 5.9, spice: 0, tags: ["veg"], allergens: ["sesame", "nuts"],
+        img: "photo-1766761562994-da8fcf8adafc",
       },
     ],
   },
