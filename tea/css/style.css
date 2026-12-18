@@ -976,7 +976,8 @@ p { margin: 0; text-wrap: pretty; }
 .pour-intro__note:nth-child(3) { --tilt: -.6deg; margin-left: 6px; }
 .pour-intro.is-live .pour-intro__note { opacity: 0; translate: 0 14px; transition: opacity .35s, translate .35s; }
 .pour-intro.is-live .pour-intro__note.is-on { opacity: 1; translate: 0 0; }
-.pour-intro__hint { position: absolute; right: 22px; bottom: 18px; margin: 0; font: 700 .78rem/1.2 var(--type); letter-spacing: .08em; text-transform: uppercase; color: var(--on-roast-2); transition: opacity .3s; }
+/* the hint sits at the top of the board, so the first screen says what the empty stage is waiting for */
+.pour-intro__hint { position: absolute; right: 22px; top: 22px; margin: 0; font: 700 .78rem/1.2 var(--type); letter-spacing: .08em; text-transform: uppercase; color: var(--on-roast-2); transition: opacity .3s; }
 .pour-intro:not(.is-live) .pour-intro__hint, .pour-intro.is-started .pour-intro__hint { opacity: 0; }
 
 .table {
