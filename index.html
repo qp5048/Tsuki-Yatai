@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Zakharii — web projects</title>
-  <meta name="description" content="Web projects designed and built by Zakharii: Tsuki Yatai, a 3D night-market restaurant site, Hearthnet, a six-page studio site built as a teletext service, Valvskolan, a multi-page Stockholm school site, and Hui Ji, a Chinese tea house with interactive 3D brewing.">
+  <meta name="description" content="Web projects designed and built by Zakharii: Tsuki Yatai, a 3D night-market restaurant site, Hearthnet, a six-page studio site built as a teletext service, Valvskolan, a multi-page Stockholm school site, Hui Ji, a Chinese tea house with interactive 3D brewing, and Velmont, a watch boutique where a mechanical watch comes apart in WebGL.">
   <meta name="theme-color" content="#15110E">
   <link rel="icon" href="hub/favicon.svg" type="image/svg+xml">
 
@@ -90,7 +90,7 @@
       flex-direction: column;
       justify-content: flex-end;
       min-width: 0;
-      padding: 120px clamp(24px, 5vw, 72px) clamp(36px, 6vw, 72px);
+      padding: 120px clamp(24px, 3vw, 72px) clamp(36px, 6vw, 72px);
       overflow: hidden;
       text-decoration: none;
       isolation: isolate;
@@ -205,7 +205,7 @@
       background-image: linear-gradient(rgb(240 242 239 / .55), rgb(240 242 239 / .55)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .012' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='5'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
       color: #1b2023;
     }
-    .door--valv .door__title { font-size: clamp(2.4rem, 3.9vw, 4.4rem); font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
+    .door--valv .door__title { font-size: clamp(2.2rem, 2.6vw, 4.4rem); font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
     .door--valv .door__title span { display: inline-block; padding: .08em .3em .14em; border-radius: 12px; background: #163563; color: #fff; box-shadow: inset 0 0 0 4px rgb(255 255 255 / .92), inset 0 0 0 7px #163563; }
     .door--valv .door__tags li { background: #1b2023; color: #fff; font-weight: 600; }
     .door--valv .door__cta { background: #163563; color: #fff; border-radius: 8px; }
@@ -259,6 +259,15 @@
     .huiji__wrapper b { position: absolute; inset: 0; display: grid; place-items: center; color: #a6321f; font: 900 clamp(4rem, 9vw, 7rem)/1 "Songti SC", "SimSun", serif; }
     .huiji__seal { position: absolute; right: -4%; bottom: 6%; display: grid; place-items: center; width: 22%; aspect-ratio: 1; background: #a6321f; color: #f8ecd8; font: 900 1.3rem/1.05 "Songti SC", "SimSun", serif; writing-mode: vertical-rl; rotate: -6deg; }
     .door--huiji:hover .huiji__wrapper { rotate: 30deg; }
+    /* Door 5: Velmont — black velvet, gold leaf, a watch in the light */
+    @font-face { font-family: "Velmont Cormorant"; src: url("velmont/cormorant.ttf"); font-display: swap; }
+    .door--velmont { background: #070707 url("velmont/velvet.webp") 60% 50% / cover; color: #f5e9d2; }
+    .door--velmont .door__title { font-family: "Velmont Cormorant", Georgia, serif; font-weight: 400; letter-spacing: -.03em; color: #f5e5c4; font-size: clamp(2.8rem, 4.4vw, 5.2rem); }
+    .door--velmont .door__desc { color: #c7c1b6; opacity: 1; }
+    .door--velmont .door__tags li { border-radius: 0; background: none; box-shadow: 0 0 0 1px #cba86770 inset; color: #e4c185; letter-spacing: .04em; }
+    .door--velmont .door__cta { border-radius: 0; background: none; box-shadow: 0 0 0 1px #e4c185 inset; color: #e4c185; font-weight: 500; letter-spacing: .04em; }
+    .velmont__watch { position: absolute; z-index: -1; left: 50%; top: 24%; width: min(60%, 250px); height: auto; translate: -50% -50%; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .6)); transition: transform 1.2s var(--ease); }
+    .door--velmont:hover .velmont__watch { transform: rotate(-8deg) scale(1.05); }
 
     /* ---- phones and narrow tablets: doors stack ---- */
     @media (max-width: 960px) {
@@ -276,10 +285,11 @@
       .door--hearth > * { animation: rise .9s .15s var(--ease) backwards; }
       .door--valv > * { animation: rise .9s .3s var(--ease) backwards; }
       .door--huiji > * { animation: rise .9s .45s var(--ease) backwards; }
+      .door--velmont > * { animation: rise .9s .6s var(--ease) backwards; }
       @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
     }
     @media (prefers-reduced-motion: reduce) {
-      .door, .tsuki__bowl, .tsuki__kanji, .hearth__tv { transition: none; }
+      .door, .tsuki__bowl, .tsuki__kanji, .hearth__tv, .velmont__watch { transition: none; }
     }
   </style>
 </head>
@@ -364,6 +374,18 @@
           <li>Tea house, 4 pages</li><li>Three.js</li><li>3D brewing</li><li>Gift box</li>
         </ul>
         <span class="door__cta">Open the tea house
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <!-- Button 5: the watch boutique -->
+      <a class="door door--velmont" href="velmont/">
+        <img class="velmont__watch" src="velmont/v00.webp" alt="" width="1400" height="1400" loading="lazy">
+        <h2 class="door__title">Velmont</h2>
+        <p class="door__desc">A mechanical watch house. Scroll and the Nocturne comes apart down to its gear train, turn it by hand, then shop six watches in live 3D.</p>
+        <ul class="door__tags">
+          <li>Watch boutique</li><li>WebGL</li><li>Scroll story</li><li>6 3D models</li>
+        </ul>
+        <span class="door__cta">Open the boutique
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </span>
       </a>

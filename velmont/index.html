@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velmont — Nocturne | Mechanical watches</title>
+<meta name="description" content="Explore the Velmont Nocturne in 3D. See how its movement fits together and discover six distinctive mechanical watches.">
+<meta name="theme-color" content="#070707"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css">
+<link rel="preload" href="v00.webp" as="image"><link rel="preload" href="signature.svg" as="image">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4.6 7.5h14.8l1.2 13h-17zM8.5 10V6a3.5 3.5 0 1 1 7 0v4"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M4 20v-9h3v9zM10.5 20V4h3v16zM17 20V7h3v13z"/></symbol>
+</defs></svg>
+<main id="intro">
+<div id="screen">
+<div class="sky"></div><canvas id="flow" aria-hidden="true"></canvas><div class="spark"></div>
+<h1><img class="signature" src="signature.svg" alt="Velmont"></h1>
+<div id="display">
+<img id="poster" src="v00.webp" alt="Velmont Nocturne with a black dial and a fluted gold bezel">
+<canvas id="watch" aria-hidden="true"></canvas>
+</div>
+<div id="annotations"></div>
+<div id="drag" role="slider" aria-label="Rotate the watch" tabindex="0" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
+<header><a class="brand" href="#intro" aria-label="Velmont, back to the start"><img src="mark.svg" alt="">VELMONT</a>
+<div class="tools">
+<a class="pill" id="skip" href="#shop">Enter the boutique<svg><use href="#grid"/></svg></a></div>
+</header>
+<nav class="steps" aria-label="Explore the watch"></nav>
+<div class="chapter" id="mechanics">
+<span class="kicker">Movement</span><h2>Inside Nocturne</h2>
+<p>Look through the opening at six o’clock. The balance wheel swings back and forth, setting the pace for the gears that drive the hands.</p>
+</div>
+<div class="chapter" id="craft">
+<span class="kicker">Assembly and finishing</span><h2>A play of light</h2>
+<p>Each hour marker is set individually. The watchmaker then adjusts the clearance between the hands and the dial. Turn your wrist and the polished facets catch the light in sequence.</p>
+</div>
+<div class="chapter" id="choose"><span class="kicker">The Velmont collection</span><h2>Find your watch</h2>
+<p>From the open heart of Nocturne to the moonlit dial of Selene, explore six designs. Compare their proportions and choose a strap that feels like yours.</p>
+<div class="onward"><i></i><span>Shop the collection</span></div></div>
+<div class="lower">
+<div class="model"><div>Nocturne</div><small>Automatic <b></b> 41 mm</small></div>
+<button id="down"><span></span>Scroll to explore</button>
+<button id="turn" title="Rotate the watch"><svg viewBox="0 0 58 38"><path d="M9 17C-6 28 12 33 28 33S62 28 49 17M24 28l5 5-6 4"/><text x="11" y="20" fill="currentColor" stroke="none" font-family="Manrope,sans-serif" font-size="17">360°</text></svg><span>Rotate watch</span></button>
+</div>
+</div>
+</main>
+<main id="shop">
+<header><a class="brand" href="#intro" aria-label="Velmont, 3D experience"><img src="mark.svg" alt="">VELMONT</a>
+<nav id="shopnav"><a href="#intro">3D experience</a><button data-info="about">About</button><button data-info="partner">Partnerships</button><button data-info="privacy">Privacy</button></nav>
+<div class="tools"><button id="cart" class="pill"><svg><use href="#bag"/></svg>Bag (<span>0</span>)</button><button class="circle" id="hamb" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button></div></header>
+<section class="catalog">
+<div class="row heading"><div><span class="kicker">Mechanical watches</span><h1>The collection</h1></div><button class="pill" id="compareAll"><svg><use href="#compare"/></svg>Compare watches</button></div>
+<div class="items"></div>
+</section>
+<section class="tail"><img src="movement.webp" alt="Velmont Nocturne movement"><div><span class="kicker">Behind the dial</span><h2>Inside Nocturne</h2><p>Lift the crystal, follow the hands and see how the movement sits inside the case.</p><a class="pill" href="#parts">Explore in 3D</a></div></section>
+<footer><span>© Velmont</span><span>A fictional brand · Demo boutique · Made by Zakharii · <a href="../">All projects</a></span><button data-info="privacy">Privacy</button></footer>
+</main>
+<dialog id="modal"><button class="circle close" aria-label="Close"><svg><use href="#close"/></svg></button><div id="content"></div></dialog>
+<script src="watch.js" defer></script><script src="shop.js" defer></script>
+</body></html>
