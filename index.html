@@ -82,6 +82,8 @@
 
     /* ---- the two doors ---- */
     .doors { flex: 1; display: flex; min-height: 100vh; min-height: 100svh; }
+    /* five narrow doors need some height so each picture clears its title on short laptop screens */
+    @media (min-width: 961px) { .doors { min-height: max(100svh, 860px); } }
     .door {
       --grow: 1;
       position: relative;
@@ -142,8 +144,9 @@
       position: absolute;
       z-index: -1;
       left: 50%;
-      top: 28%;
-      width: min(52%, 360px);
+      top: 23%;
+      width: min(48%, 320px);
+      height: auto;
       translate: -50% -50%;
       transition: transform 1.4s var(--ease);
     }
@@ -245,8 +248,8 @@
       position: absolute;
       z-index: -1;
       left: 50%;
-      top: 30%;
-      width: min(70%, 300px);
+      top: 25%;
+      width: min(62%, 270px);
       aspect-ratio: 1;
       translate: -50% -50%;
       rotate: 8deg;

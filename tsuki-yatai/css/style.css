@@ -465,6 +465,10 @@ html { scrollbar-color: var(--street-line) var(--street); }
   scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
+/* when the tabs run past the edge, the last one fades out so it reads as a row you can swipe */
+@media (max-width: 760px) {
+  .tabs { padding-right: 44px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+}
 .tab {
   flex: 0 0 auto;
   padding: .4em 0 .35em;
