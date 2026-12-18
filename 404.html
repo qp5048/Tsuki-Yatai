@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Not found — Zakharii, web projects</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#15110E">
+  <link rel="icon" href="/Tsuki-Yatai/hub/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@700&family=League+Gothic&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* GitHub Pages serves this page at any depth, so every path is absolute. */
+    @font-face { font-family: "Bedstead Double"; src: url("/Tsuki-Yatai/hearthnet/assets/fonts/bedstead-double.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Velmont Cormorant"; src: url("/Tsuki-Yatai/velmont/cormorant.ttf"); font-display: swap; }
+    :root { --night: #15110e; --text: #f1e6d2; --ease: cubic-bezier(.2, .7, .2, 1); color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100%;
+      background: var(--night);
+      color: var(--text);
+      font-family: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    .top { display: flex; justify-content: center; padding: max(18px, env(safe-area-inset-top, 0px)) 16px 0; }
+    .id {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 8px 18px 8px 8px; border-radius: 999px;
+      box-shadow: 0 0 0 1px rgb(241 230 210 / .18) inset;
+      color: #fff8ec; text-decoration: none;
+    }
+    .id__mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #c2352b 50%, #5d7052 50%); font-weight: 600; }
+    .id__name { font-weight: 600; }
+    .id__role { color: rgb(255 248 236 / .7); font-size: .9rem; }
+
+    main { display: grid; align-content: center; gap: clamp(28px, 5vh, 48px); width: min(1100px, 100% - 32px); margin: 0 auto; padding: 48px 0; }
+    .code { margin: 0; font-weight: 600; font-size: clamp(4.5rem, 14vw, 9rem); line-height: .9; letter-spacing: -.04em; }
+    .lead { max-width: 40ch; margin: 0; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.5; color: rgb(241 230 210 / .82); }
+
+    /* the five doors from the hub, shut down to a row of narrow ones */
+    .doors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .doors a {
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+      min-height: 170px; padding: 18px; text-decoration: none; overflow: hidden;
+      transition: transform .5s var(--ease);
+    }
+    .doors a:hover, .doors a:focus-visible { transform: translateY(-6px); }
+    .doors a:focus-visible { outline: 3px solid #dda94b; outline-offset: 3px; }
+    .doors b { font-weight: 400; line-height: .95; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+    .doors small { font-size: .82rem; opacity: .8; }
+    .tsuki { background: #16120f; color: #efe7da; box-shadow: 0 0 0 1px #3a3129 inset; }
+    .tsuki b { font-family: "Dela Gothic One", sans-serif; text-transform: uppercase; }
+    .hearth { background: #000; color: #fff; box-shadow: 0 0 0 1px #333 inset; }
+    .hearth b { font-family: "Bedstead Double", "Courier New", monospace; color: #ff0; }
+    .valv { background: #eef0ed; color: #1b2023; border-radius: 12px; }
+    .valv b { font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 700; align-self: flex-start; padding: .08em .3em .14em; border-radius: 10px; background: #163563; color: #fff; font-size: clamp(1.2rem, 1.9vw, 1.7rem); }
+    .huiji { background: #ba8f62; color: #1f150e; }
+    .huiji b { font-family: "League Gothic", "Arial Narrow", sans-serif; text-transform: uppercase; align-self: flex-start; padding: .06em .22em 0; background: #a6321f; color: #f8ecd8; rotate: -1.5deg; font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+    .velmont { background: #070707 url("/Tsuki-Yatai/velmont/velvet.webp") 60% 50% / cover; color: #f5e9d2; box-shadow: 0 0 0 1px #cba86740 inset; }
+    .velmont b { font-family: "Velmont Cormorant", Georgia, serif; color: #f5e5c4; letter-spacing: -.02em; }
+
+    .back { justify-self: start; padding: .9em 1.6em; border-radius: 999px; background: #f1e6d2; color: var(--night); font-weight: 600; text-decoration: none; transition: transform .4s var(--ease); }
+    .back:hover { transform: translateY(-2px); }
+    footer { padding: 0 16px max(18px, env(safe-area-inset-bottom, 0px)); text-align: center; font-size: .82rem; color: rgb(241 230 210 / .6); }
+
+    @media (max-width: 760px) {
+      .doors { grid-template-columns: 1fr 1fr; }
+      .doors li:last-child { grid-column: span 2; }
+      .doors a { min-height: 120px; }
+      .id__role { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .doors a, .back { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="id" href="/Tsuki-Yatai/"><span class="id__mark" aria-hidden="true">Z</span><span class="id__name">by zakharii</span><span class="id__role">· web projects</span></a>
+  </header>
+  <main>
+    <h1 class="code">404</h1>
+    <p class="lead">No page lives at this address. It may have moved, or the link lost a letter. These five are still open:</p>
+    <ul class="doors" aria-label="Projects">
+      <li><a class="tsuki" href="/Tsuki-Yatai/tsuki-yatai/"><b>Tsuki Yatai</b><small>Night noodle bar</small></a></li>
+      <li><a class="hearth" href="/Tsuki-Yatai/hearthnet/"><b>Hearthnet</b><small>Teletext studio</small></a></li>
+      <li><a class="valv" href="/Tsuki-Yatai/skolan/"><b>Valvskolan</b><small>School under the rock</small></a></li>
+      <li><a class="huiji" href="/Tsuki-Yatai/tea/"><b>Hui Ji</b><small>Tea house</small></a></li>
+      <li><a class="velmont" href="/Tsuki-Yatai/velmont/"><b>Velmont</b><small>Watch boutique</small></a></li>
+    </ul>
+    <a class="back" href="/Tsuki-Yatai/">All projects</a>
+  </main>
+  <footer>Designed and built by Zakharii</footer>
+</body>
+</html>
