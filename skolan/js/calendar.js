@@ -114,6 +114,24 @@ function renderDetail() {
 }
 
 // ---------- .ics export: works with Google, Apple and Outlook calendars ----------
+// Events with a clock time go into the parent's calendar at that time (Stockholm time,
+// written in UTC); a whole-day or multi-day event stays a date.
+function icsWhen(e, startDate, endDate) {
+  const m = !e.end && /^(\d{2}):(\d{2})(?:–(\d{2}):(\d{2}))?$/.exec(e.time || "");
+  if (!m) return [`DTSTART;VALUE=DATE:${startDate}`, `DTEND;VALUE=DATE:${endDate}`];
+  const [y, mo, d] = e.date.split("-").map(Number);
+  const utc = (h, min) => {
+    const guess = Date.UTC(y, mo - 1, d, h, min);
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Stockholm", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      .formatToParts(new Date(guess)).map((x) => [x.type, x.value]));
+    const shown = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+    return new Date(guess - (shown - guess)).toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  };
+  const start = utc(+m[1], +m[2]);
+  const end = m[3] ? utc(+m[3], +m[4]) : utc(+m[1] + 1, +m[2]);
+  return [`DTSTART:${start}`, `DTEND:${end}`];
+}
+
 detail.addEventListener("click", (ev) => {
   const btn = ev.target.closest("[data-ics]");
   if (!btn) return;
@@ -126,8 +144,7 @@ detail.addEventListener("click", (ev) => {
     "BEGIN:VEVENT",
     `UID:${e.id}@valvskolan.example`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-    `DTSTART;VALUE=DATE:${ymd(e.date)}`,
-    `DTEND;VALUE=DATE:${ymd(endExclusive)}`,
+    ...icsWhen(e, ymd(e.date), ymd(endExclusive)),
     `SUMMARY:${escIcs(e.title)}`,
     `DESCRIPTION:${escIcs(`${e.time ? `${e.time}. ` : ""}${e.text}`)}`,
     e.place ? `LOCATION:${escIcs(e.place)}` : "",
